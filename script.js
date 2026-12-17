@@ -1,114 +1,44 @@
-const openButton = document.getElementById("openButton");
+const startDate = new Date("2026-06-14T00:00:00");
+const ids = ["days", "hours", "minutes", "seconds"];
 
-const story = document.getElementById("story");
-const reasons = document.getElementById("reasons");
-const photoPage = document.getElementById("photoPage");
-const finalPage = document.getElementById("finalPage");
-
-const showReasons = document.getElementById("showReasons");
-const nextPage = document.getElementById("nextPage");
-const finalButton = document.getElementById("finalButton");
-
-const typing = document.getElementById("typing");
-
-const message = `
-Я хочу, чтобы ты знала, насколько ты для меня важна.
-
-Ты стала очень родным человеком для меня.
-
-Мне дороги наши моменты и время, которое мы проводим вместе.
-
-Спасибо тебе за твою улыбку, тепло и заботу❤️
-`;
-
-let index = 0;
-
-function printText() {
-
-    if (index < message.length) {
-
-        typing.innerHTML += message[index];
-
-        index++;
-
-        setTimeout(printText, 40);
-
-    }
-
+function updateCounter() {
+  const now = new Date();
+  const elapsed = Math.max(0, now - startDate);
+  const values = [
+    Math.floor(elapsed / 86400000),
+    Math.floor(elapsed / 3600000) % 24,
+    Math.floor(elapsed / 60000) % 60,
+    Math.floor(elapsed / 1000) % 60
+  ];
+  ids.forEach((id, index) => {
+    const node = document.getElementById(id);
+    if (node) node.textContent = index === 0 ? values[index] : String(values[index]).padStart(2, "0");
+  });
 }
 
-openButton.onclick = function() {
+updateCounter();
+setInterval(updateCounter, 1000);
 
-    story.classList.remove("hidden");
+const lightbox = document.getElementById("lightbox");
+const openPhoto = document.getElementById("photoOpen");
+const closePhoto = document.getElementById("photoClose");
 
-    story.scrollIntoView({
-        behavior: "smooth"
-    });
-
-    setTimeout(printText, 500);
-
-};
-
-showReasons.onclick = function() {
-
-    reasons.classList.remove("hidden");
-
-    reasons.scrollIntoView({
-        behavior: "smooth"
-    });
-
-};
-
-nextPage.onclick = function() {
-
-    photoPage.classList.remove("hidden");
-
-    photoPage.scrollIntoView({
-        behavior: "smooth"
-    });
-
-};
-
-finalButton.onclick = function() {
-
-    finalPage.classList.remove("hidden");
-
-    finalPage.scrollIntoView({
-        behavior: "smooth"
-    });
-
-};
-
-// Таймер отношений
-
-function updateTimer() {
-
-    const startDate = new Date("2026-06-14T00:00:00");
-
-    const now = new Date();
-
-    const diff = now - startDate;
-
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-
-    const hours = Math.floor(diff / (1000 * 60 * 60) % 24);
-
-    const minutes = Math.floor(diff / (1000 * 60) % 60);
-
-    const seconds = Math.floor(diff / 1000 % 60);
-
-    const daysElement = document.getElementById("days");
-    const hoursElement = document.getElementById("hours");
-    const minutesElement = document.getElementById("minutes");
-    const secondsElement = document.getElementById("seconds");
-
-    if (daysElement) daysElement.textContent = days;
-    if (hoursElement) hoursElement.textContent = hours;
-    if (minutesElement) minutesElement.textContent = minutes;
-    if (secondsElement) secondsElement.textContent = seconds;
-
+function showPhoto() {
+  lightbox.classList.add("open");
+  lightbox.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+function hidePhoto() {
+  lightbox.classList.remove("open");
+  lightbox.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
 }
 
-updateTimer();
-
-setInterval(updateTimer, 1000);
+openPhoto.addEventListener("click", showPhoto);
+closePhoto.addEventListener("click", hidePhoto);
+lightbox.addEventListener("click", (event) => {
+  if (event.target === lightbox) hidePhoto();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") hidePhoto();
+});
