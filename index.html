@@ -1,241 +1,133 @@
 <!DOCTYPE html>
 <html lang="ru">
-
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Для Катеньки❤️</title>
-
-<link rel="stylesheet" href="style.css">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#211923">
+  <meta name="description" content="Маленькая вселенная, в которой есть только мы. Для Кати от Дани.">
+  <title>Наша маленькая вселенная ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-<div class="background"></div>
-
-<section class="hero">
-
-<div class="glass">
-
-<p class="mini">
-Для самой любимой девушки
-</p>
-
-<h1>
-Катюша❤️
-</h1>
-
-<p class="text">
-Этот сайт существует только для одного человека.
-<b
-
-<b>
-Сегодня я хочу показать,
-насколько сильно ты для меня важна.
-</b>
-
-</p>
-
-<button id="openButton">
-Открыть❤️
-</button>
-
-</div>
-
-</section>
-
-<section id="story" class="hidden">
-
-<div class="content">
-
-<h2>
-Привет, любимая.
-</h2>
-
-<p id="typing"></p>
-
-<div class="dates">
-
-<p>
-❤️ Мы познакомились:
-
-09.06.2026</b>
-</p>
-
-<p>
-❤️ Мы стали вместе:
-
-14.06.2026</b>
-</p>
-
-</div>
-
-<div class="timer">
-
-<h3>
-Мы вместе уже❤️
-</h3>
-
-<div class="time-box">
-
-<div>
-<span id="days">0</span>
-
-д
-</div>
-
-<div>
-<span id="hours">0</span>
-
-ч
-
-</div>
-
-<div>
-<span id="minutes">0</span>
-
-м
-
-</div>
-
-<div>
-<span id="seconds">0</span>
-
-с
-
-</div>
-
-</div>
-
-</div>
-
-<button id="showReasons">
-Дальше❤️
-</button>
-
-</div>
-
-</section>
-
-<section id="reasons" class="page hidden">
-
-<div class="content">
-
-<p class="mini">
-Почему именно ты?
-</p>
-
-<h2>
-Ты — мой самый любимый человек.
-</h2>
-
-<div class="cards">
-
-<div class="card">
-
-<span>❤️</span>
-
-<h3>
-Твоя улыбка
-</h3>
-
-<p>
-Она делает мои дни лучше.
-</p>
-
-</div>
-
-<div class="card">
-
-<span>💞</span>
-
-<h3>
-Рядом с тобой
-</h3>
-
-<p>
-С тобой я чувствую тепло и счастье.
-</p>
-
-</div>
-
-<div class="card">
-
-<span>✨</span>
-
-<h3>
-Спасибо тебе
-</h3>
-
-<p>
-Спасибо за то, что ты появилась в моей жизни.
-</p>
-
-</div>
-
-</div>
-
-<button id="nextPage">
-Дальше❤️
-</button>
-
-</div>
-
-</section>
-
-<section id="photoPage" class="page hidden">
-
-<div class="content">
-
-<h2>
-Наш момент❤️
-</h2>
-
-<img src="images/photo.jpg" class="love-photo" alt="Катя❤️">
-
-<button id="finalButton">
-Дальше❤️
-</button>
-
-</div>
-
-</section>
-
-<section id="finalPage" class="page hidden">
-
-<div class="content final">
-
-<h1>
-С Днем рождения, любимая❤️
-</h1>
-
-<p>
-Спасибо тебе за каждый день рядом.
-
-Спасибо за твою улыбку, тепло и заботу.
-
-Ты стала для меня очень родным и важным человеком.
-
-Я очень тебя люблю.
-
-Хочу, чтобы ты всегда была счастлива.
-
-Твой Даня❤️
-</p>
-
-</div>
-
-</section>
-
-<script src="script.js"></script>
-
+  <div class="grain"></div>
+  <header class="topbar">
+    <a class="brand" href="#home">d <span>♥</span> k</a>
+    <a class="top-link" href="#story">Наша история</a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-glow"></div>
+      <div class="hero-content reveal">
+        <p class="eyebrow"><span class="sparkle">✦</span> маленький сайт для одного человека</p>
+        <h1>В моей вселенной<br>есть <em>ты.</em></h1>
+        <p class="hero-copy">Катя, это место — про нас, наши моменты и всё то, что хочется сохранить.</p>
+        <a class="primary-btn" href="#story">Заглянуть внутрь <span>↓</span></a>
+      </div>
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      <span class="floating-heart heart-one">♥</span><span class="floating-heart heart-two">✦</span>
+      <div class="scroll-note">ЛИСТАЙ НЕ СПЕША</div>
+    </section>
+
+    <section class="intro section-wrap" id="story">
+      <div class="section-kicker">01 / САМОЕ ГЛАВНОЕ</div>
+      <div class="intro-grid">
+        <div>
+          <p class="script-word">Для тебя</p>
+          <h2>Есть люди,<br>которые становятся<br><em>целым миром.</em></h2>
+        </div>
+        <div class="intro-note">
+          <div class="tiny-heart">♥</div>
+          <p>И знаешь, Катюш, я просто хочу, чтобы ты иногда заходила сюда и вспоминала, как сильно ты мне дорога.</p>
+          <p class="signature">Твой Даня</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="moments section-wrap">
+      <div class="section-kicker">02 / В КАДРЕ — ТЫ</div>
+      <div class="section-heading">
+        <h2>Моменты,<br><em>которые хочется оставить.</em></h2>
+        <p>Некоторые фотографии говорят больше любых слов.</p>
+      </div>
+      <button class="photo-card" id="photoOpen" aria-label="Открыть фотографию">
+        <img src="images/photo.jpg" alt="Катя — мой любимый человек" class="main-photo">
+        <span class="photo-caption"><span>♥</span> Моя любимая Катя</span>
+        <span class="photo-expand">↗</span>
+      </button>
+      <p class="gallery-note">Это только первая страница нашего фотоальбома. Самые любимые моменты ещё впереди.</p>
+    </section>
+
+    <section class="timeline-section">
+      <div class="section-wrap">
+        <div class="section-kicker">03 / С ЧЕГО ВСЁ НАЧАЛОСЬ</div>
+        <h2>Наша история<br><em>только начинается.</em></h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div class="timeline-date">09 ИЮНЯ 2026</div>
+            <h3>Мы познакомились</h3>
+            <p>Обычный день, который стал началом чего-то особенного.</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div class="timeline-date">14 ИЮНЯ 2026</div>
+            <h3>Мы стали вместе</h3>
+            <p>И с этого дня у нашей истории появилась особенная дата.</p>
+          </div>
+          <div class="timeline-item future">
+            <span class="timeline-dot"></span>
+            <div class="timeline-date">ДАЛЬШЕ — БОЛЬШЕ</div>
+            <h3>Наши следующие главы</h3>
+            <p>Новые прогулки, объятия, поездки и тысячи маленьких воспоминаний.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="counter-section section-wrap">
+      <div class="counter-card">
+        <div class="section-kicker">04 / НАШЕ ВРЕМЯ</div>
+        <h2>Мы вместе уже</h2>
+        <div class="counter" aria-live="off">
+          <div><strong id="days">0</strong><span>дней</span></div>
+          <div><strong id="hours">00</strong><span>часов</span></div>
+          <div><strong id="minutes">00</strong><span>минут</span></div>
+          <div><strong id="seconds">00</strong><span>секунд</span></div>
+        </div>
+        <p>И каждую секунду я рад, что у нас есть друг друг.</p>
+      </div>
+    </section>
+
+    <section class="letter-section section-wrap">
+      <div class="section-kicker">05 / НЕБОЛЬШОЕ ПИСЬМО</div>
+      <div class="letter">
+        <div class="letter-top"><span>ЛИЧНО ДЛЯ ТЕБЯ</span><span>♥</span></div>
+        <h2>Катюш,</h2>
+        <p>Я не знаю, получится ли у меня когда-нибудь подобрать слова, которые полностью передадут, насколько ты для меня важна.</p>
+        <p>Мне хорошо рядом с тобой. Я ценю наши встречи, разговоры, объятия и даже самые обычные минуты вместе. Из них и складывается то, что я называю счастьем.</p>
+        <p>Спасибо, что ты есть в моей жизни. Я хочу создавать с тобой ещё много тёплых воспоминаний.</p>
+        <div class="letter-sign">Обнимаю. Твой Даня <span>♥</span></div>
+      </div>
+    </section>
+
+    <section class="ending">
+      <div class="ending-stars">✦　·　♥　·　✦</div>
+      <p class="eyebrow">И ЭТО ЕЩЁ НЕ ВСЁ</p>
+      <h2>Продолжение<br><em>будет у нас.</em></h2>
+      <p>Люблю тебя, Катя.</p>
+      <div class="big-heart">♥</div>
+      <a href="#home" class="back-top">Вернуться наверх ↑</a>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="photoClose" aria-label="Закрыть">×</button>
+    <img src="images/photo.jpg" alt="Катя">
+  </div>
+  <script src="script.js"></script>
 </body>
-
 </html>
-
-
-
-
