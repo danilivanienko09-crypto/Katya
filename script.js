@@ -42,7 +42,8 @@ lightbox.addEventListener("click", (event) => {
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") hidePhoto();
 });
-\n// Interactive 4x4 photo puzzle: tap two pieces or drag one onto another.
+
+// Interactive 4x4 photo puzzle: tap two pieces or drag one onto another.
 (() => {
   const board = document.getElementById("puzzleBoard");
   if (!board) return;
