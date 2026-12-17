@@ -42,3 +42,76 @@ lightbox.addEventListener("click", (event) => {
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") hidePhoto();
 });
+\n// Interactive 4x4 photo puzzle: tap two pieces or drag one onto another.
+(() => {
+  const board = document.getElementById("puzzleBoard");
+  if (!board) return;
+  const movesLabel = document.getElementById("puzzleMoves");
+  const status = document.getElementById("puzzleStatus");
+  const win = document.getElementById("puzzleWin");
+  const preview = document.getElementById("showPreview");
+  const size = 4;
+  let order = Array.from({length:size*size}, (_,i)=>i);
+  let selected = null, moves = 0, dragFrom = null;
+  const solved = () => order.every((value,index)=>value===index);
+  const position = index => ({x:index%size,y:Math.floor(index/size)});
+  function render() {
+    board.innerHTML = "";
+    order.forEach((piece,index) => {
+      const p=position(piece), tile=document.createElement("button");
+      tile.type="button";
+      tile.className="puzzle-piece"+(selected===index?" selected":"");
+      tile.setAttribute("aria-label","Кусочек "+(piece+1));
+      tile.style.backgroundPosition=(p.x/(size-1)*100)+"% "+(p.y/(size-1)*100)+"%";
+      tile.draggable=true;
+      tile.addEventListener("click",()=>choose(index));
+      tile.addEventListener("dragstart",e=>{dragFrom=index;e.dataTransfer.setData("text/plain",String(index));});
+      tile.addEventListener("dragover",e=>{e.preventDefault();tile.classList.add("drag-over");});
+      tile.addEventListener("dragleave",()=>tile.classList.remove("drag-over"));
+      tile.addEventListener("drop",e=>{e.preventDefault();tile.classList.remove("drag-over");swap(dragFrom,index);dragFrom=null;});
+      board.appendChild(tile);
+    });
+    movesLabel.textContent="ХОДЫ: "+moves;
+  }
+  function choose(index) {
+    if(selected===null){selected=index;render();return;}
+    if(selected===index){selected=null;render();return;}
+    swap(selected,index);
+  }
+  function swap(a,b) {
+    if(a===null||a===undefined||b===null||b===undefined||a===b)return;
+    [order[a],order[b]]=[order[b],order[a]];
+    selected=null;moves++;render();
+    if(solved()){
+      status.textContent="Фотография снова целая! 💗";
+      win.hidden=false;
+      win.scrollIntoView({behavior:"smooth",block:"center"});
+    } else status.textContent="Уже получается! Продолжай собирать ♥";
+  }
+  function shuffle() {
+    do {
+      for(let i=order.length-1;i>0;i--){
+        const k=Math.floor(Math.random()*(i+1));
+        [order[i],order[k]]=[order[k],order[i]];
+      }
+    } while(solved());
+    selected=null;moves=0;win.hidden=true;
+    status.textContent="Собери фотографию из 16 кусочков 💗";
+    board.style.backgroundImage="";
+    board.style.backgroundSize="";
+    board.querySelectorAll(".puzzle-piece").forEach(tile=>tile.style.visibility="visible");
+    preview.dataset.open="0";preview.textContent="Посмотреть фото";
+    render();
+  }
+  document.getElementById("shufflePuzzle").addEventListener("click",shuffle);
+  document.getElementById("playAgain").addEventListener("click",shuffle);
+  preview.addEventListener("click",()=>{
+    const opened=preview.dataset.open==="1";
+    preview.dataset.open=opened?"0":"1";
+    preview.textContent=opened?"Посмотреть фото":"Скрыть фото";
+    board.style.backgroundImage=opened?"":"url('images/photo.jpg')";
+    board.style.backgroundSize=opened?"":"100% 100%";
+    board.querySelectorAll(".puzzle-piece").forEach(tile=>tile.style.visibility=opened?"visible":"hidden");
+  });
+  shuffle();
+})();
