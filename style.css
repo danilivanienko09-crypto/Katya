@@ -972,3 +972,31 @@ body .lightbox .lightbox-next {right:10px!important}
  .envelope-open{font-size:9px;padding:12px 19px}
  .envelope-seal{width:50px;height:50px}
 }
+
+
+/* Final arrow treatment: floating blush chevrons, no heavy circles */
+body .lightbox .lightbox-nav {
+  width:38px!important;height:58px!important;
+  border:0!important;border-radius:0!important;
+  background:transparent!important;
+  color:#f0bfd0!important;
+  font-family:Georgia,serif!important;
+  font-size:43px!important;font-weight:400!important;
+  line-height:1!important;
+  text-shadow:0 0 8px rgba(238,174,199,.55),0 2px 12px rgba(0,0,0,.8)!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  opacity:.92!important;
+}
+body .lightbox .lightbox-nav:active {
+  background:transparent!important;
+  color:#ffe7f0!important;
+  transform:translateY(-50%) scale(.9)!important;
+}
+body .lightbox .lightbox-prev {left:8px!important}
+body .lightbox .lightbox-next {right:8px!important}
+@media(max-width:700px) {
+  body .lightbox .lightbox-nav {width:34px!important;height:54px!important;font-size:39px!important}
+  body .lightbox .lightbox-prev {left:7px!important}
+  body .lightbox .lightbox-next {right:7px!important}
+}
