@@ -406,143 +406,91 @@ if(atmosphere){
 })();
 
 
-/* Heart Rain arcade — difficulty, levels, power hearts and pause. */
+/* Love Dash — endless heart runner. */
 (() => {
-  const stage=document.getElementById("rainStage"),canvas=document.getElementById("rainCanvas");
-  const startButton=document.getElementById("rainStart"),overlay=document.getElementById("rainOverlay");
-  const overlayTitle=document.getElementById("rainOverlayTitle"),overlayText=document.getElementById("rainOverlayText");
-  const scoreNode=document.getElementById("rainScore"),bestNode=document.getElementById("rainBest"),livesNode=document.getElementById("rainLives");
-  const levelNode=document.getElementById("rainLevel"),status=document.getElementById("rainStatus"),pauseButton=document.getElementById("rainPause");
-  const modeButtons=[...document.querySelectorAll(".rain-mode")];
-  if(!stage||!canvas||!startButton||!overlay||!scoreNode||!bestNode||!livesNode||!levelNode||!pauseButton||!modeButtons.length)return;
-  if(stage.dataset.ready==="2")return;stage.dataset.ready="2";
+  const stage=document.getElementById("dashStage"),canvas=document.getElementById("dashCanvas");
+  const startButton=document.getElementById("dashStart"),overlay=document.getElementById("dashOverlay");
+  const title=document.getElementById("dashOverlayTitle"),copy=document.getElementById("dashOverlayText");
+  const scoreNode=document.getElementById("dashScore"),bestNode=document.getElementById("dashBest"),starsNode=document.getElementById("dashStars");
+  const pauseButton=document.getElementById("dashPause"),status=document.getElementById("dashStatus"),hint=document.getElementById("dashHint");
+  if(!stage||!canvas||!startButton||!overlay||!scoreNode||!bestNode||!starsNode||!pauseButton)return;
+  if(stage.dataset.ready==="1")return;stage.dataset.ready="1";
   const ctx=canvas.getContext("2d");if(!ctx)return;
-  const modes={
-    easy:{label:"Нежно",spawn:.92,speed:92,dark:.09,lives:5},
-    normal:{label:"Ритм",spawn:.72,speed:125,dark:.15,lives:3},
-    hard:{label:"Ураган",spawn:.53,speed:158,dark:.23,lives:3}
-  };
-  let mode="easy",width=0,height=0,dpr=1,raf=0,last=0,spawnClock=0,elapsed=0;
-  let running=false,paused=false,score=0,lives=5,streak=0,level=1,best=0;
-  let items=[],particles=[],basketX=0,targetX=0,shake=0;
-  const keys={left:false,right:false},store="katya-heart-rain-v2-";
-  const bestKey=()=>store+mode;
-  function loadBest(){try{return Number(localStorage.getItem(bestKey()))||0;}catch(e){return 0;}}
-  best=loadBest();bestNode.textContent=String(best);
-  function setMode(next){
-    if(running||paused)return;
-    mode=modes[next]?next:"easy";best=loadBest();bestNode.textContent=String(best);
-    modeButtons.forEach(b=>{const on=b.dataset.mode===mode;b.classList.toggle("is-active",on);b.setAttribute("aria-pressed",String(on));});
-    lives=modes[mode].lives;updateHud();
-    status.textContent=modes[mode].label+" — "+lives+" жизней. Рекорд отдельный для каждой сложности.";
-    overlayText.textContent="Лови розовые сердечки, избегай тёмных и хватай золотые бонусы. "+modes[mode].label+" режим.";
-  }
+  const bestKey="katya-love-dash-best";
+  let w=0,h=0,dpr=1,raf=0,last=0,elapsed=0,distance=0,score=0,stars=0,speed=255;
+  let running=false,paused=false,ground=0,obstacles=[],tokens=[],particles=[],spawnAt=0,tokenAt=0;
+  const player={x:65,y:0,vy:0,size:25,onGround:true,rotation:0};
+  let best=0;try{best=Number(localStorage.getItem(bestKey))||0;}catch(e){}
+  bestNode.textContent=String(best);
   function resize(){
-    const r=stage.getBoundingClientRect();width=Math.max(280,r.width);height=Math.max(260,r.height);
-    dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
-    ctx.setTransform(dpr,0,0,dpr,0,0);basketX=Math.max(38,Math.min(width-38,basketX||width/2));targetX=basketX;draw();
+    const r=stage.getBoundingClientRect();w=Math.max(280,r.width);h=Math.max(300,r.height);
+    dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);ground=h-55;player.x=Math.max(48,Math.min(75,w*.16));if(player.onGround)player.y=ground-player.size;draw();
   }
-  function heartPath(x,y,s){
-    ctx.beginPath();ctx.moveTo(x,y+s*.34);ctx.bezierCurveTo(x-s*1.25,y-s*.38,x-s*.58,y-s*1.12,x,y-s*.48);
-    ctx.bezierCurveTo(x+s*.58,y-s*1.12,x+s*1.25,y-s*.38,x,y+s*.34);ctx.closePath();
-  }
-  function heart(x,y,s,type="pink",alpha=1){
-    ctx.save();ctx.globalAlpha=alpha;
-    const colors=type==="dark"?["#a18ba0","#3c3042"]:type==="gold"?["#fff3b0","#d39b43"]:["#ffe5ee","#b85c83"];
-    const g=ctx.createRadialGradient(x-s*.25,y-s*.5,1,x,y,s*1.3);g.addColorStop(0,colors[0]);g.addColorStop(1,colors[1]);
-    heartPath(x,y,s);ctx.shadowColor=type==="dark"?"rgba(45,28,52,.3)":type==="gold"?"rgba(255,215,120,.8)":"rgba(244,161,193,.7)";
-    ctx.shadowBlur=type==="dark"?3:15;ctx.fillStyle=g;ctx.fill();ctx.lineWidth=1;ctx.strokeStyle="rgba(255,245,250,.55)";ctx.stroke();ctx.restore();
-  }
-  function drawBasket(){
-    const y=height-34;ctx.save();ctx.translate(basketX,y);ctx.shadowColor="rgba(239,160,190,.65)";ctx.shadowBlur=17;
-    ctx.beginPath();ctx.moveTo(-35,-13);ctx.quadraticCurveTo(-31,16,0,16);ctx.quadraticCurveTo(31,16,35,-13);
-    ctx.strokeStyle="#f3bfd0";ctx.lineWidth=5;ctx.lineCap="round";ctx.stroke();
-    ctx.beginPath();ctx.moveTo(-29,-9);ctx.quadraticCurveTo(0,-18,29,-9);ctx.strokeStyle="#fff0f6";ctx.lineWidth=2;ctx.stroke();ctx.restore();
+  function heart(x,y,s){
+    ctx.save();ctx.translate(x,y);ctx.beginPath();ctx.moveTo(0,s*.38);
+    ctx.bezierCurveTo(-s*1.25,-s*.35,-s*.58,-s*1.05,0,-s*.48);
+    ctx.bezierCurveTo(s*.58,-s*1.05,s*1.25,-s*.35,0,s*.38);
+    ctx.shadowColor="#f3a9c4";ctx.shadowBlur=15;const g=ctx.createLinearGradient(-s,-s,s,s);g.addColorStop(0,"#ffe9f1");g.addColorStop(1,"#d66f9b");ctx.fillStyle=g;ctx.fill();ctx.restore();
   }
   function draw(){
-    if(!ctx||!width)return;ctx.clearRect(0,0,width,height);
-    const bg=ctx.createLinearGradient(0,0,0,height);bg.addColorStop(0,"rgba(57,37,57,.25)");bg.addColorStop(1,"rgba(15,10,19,.12)");
-    ctx.fillStyle=bg;ctx.fillRect(0,0,width,height);
-    for(let i=0;i<30;i++){const x=(i*83+19)%width,y=(i*47+13)%height;ctx.fillStyle="rgba(255,220,235,"+(.1+(i%3)*.06)+")";ctx.beginPath();ctx.arc(x,y,i%3===0?1.5:1,0,Math.PI*2);ctx.fill();}
-    items.forEach(o=>heart(o.x,o.y,o.size,o.type));
-    particles.forEach(p=>heart(p.x,p.y,p.size,p.type,Math.max(0,p.life)));
-    drawBasket();
-    if(running){ctx.fillStyle="rgba(255,226,237,.55)";ctx.font="10px sans-serif";ctx.textAlign="center";ctx.fillText("УРОВЕНЬ "+level,width/2,19);}
-    if(shake>0){ctx.save();ctx.strokeStyle="rgba(255,190,210,.25)";ctx.lineWidth=2;ctx.strokeRect(4,4,width-8,height-8);ctx.restore();}
+    if(!w)return;ctx.clearRect(0,0,w,h);
+    const bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,"#39243b");bg.addColorStop(1,"#17101d");ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+    for(let i=0;i<34;i++){const x=(i*97-distance*.12)%(w+10),y=(i*53)%Math.max(1,ground-25);ctx.fillStyle="rgba(255,224,238,"+(.12+(i%3)*.06)+")";ctx.beginPath();ctx.arc((x+w+10)%(w+10),y,i%4===0?1.7:1,0,Math.PI*2);ctx.fill();}
+    ctx.strokeStyle="rgba(244,180,205,.38)";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,ground+3);ctx.lineTo(w,ground+3);ctx.stroke();
+    ctx.fillStyle="rgba(233,163,192,.12)";ctx.fillRect(0,ground+5,w,h-ground);
+    obstacles.forEach(o=>{ctx.save();ctx.translate(o.x,o.y);ctx.shadowColor="rgba(244,150,190,.35)";ctx.shadowBlur=12;ctx.fillStyle="#a65c83";ctx.strokeStyle="#f1bfd1";ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(-o.width/2,-o.height,o.width,o.height,7);ctx.fill();ctx.stroke();ctx.restore();});
+    tokens.forEach(t=>{ctx.save();ctx.translate(t.x,t.y);ctx.rotate(Math.sin(elapsed*5+t.phase)*.18);ctx.shadowColor="#ffe7a7";ctx.shadowBlur=18;ctx.fillStyle="#ffe7a7";ctx.font="22px serif";ctx.textAlign="center";ctx.fillText("✦",0,7);ctx.restore();});
+    particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.color;ctx.font="15px serif";ctx.fillText(p.char,p.x,p.y);ctx.globalAlpha=1;});
+    ctx.save();ctx.translate(player.x,player.y);ctx.rotate(player.rotation);heart(0,0,player.size);ctx.restore();
+    if(running){ctx.fillStyle="rgba(255,226,237,.65)";ctx.font="10px 'DM Sans',sans-serif";ctx.textAlign="left";ctx.fillText("ДАЛЬШЕ — БОЛЬШЕ ♥",14,20);}
   }
-  function updateHud(){
-    scoreNode.textContent=String(score);livesNode.textContent="♥ ".repeat(lives).trim()||"—";
-    livesNode.setAttribute("aria-label","Жизней: "+lives);levelNode.textContent=String(level);
+  function hud(){scoreNode.textContent=String(score);starsNode.textContent=String(stars);}
+  function burst(x,y,char="♥",color="#ffdce9"){for(let i=0;i<9;i++)particles.push({x,y,vx:(Math.random()-.5)*150,vy:(Math.random()-.8)*150,life:.8,char,color});}
+  function jump(){
+    if(!running)return;
+    if(player.onGround){player.vy=-570;player.onGround=false;burst(player.x,player.y+10,"✦","#f5bfd2");}
   }
-  function burst(x,y,type="pink",count=8){
-    for(let i=0;i<count;i++){const a=Math.PI*2*i/count,v=35+Math.random()*65;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,size:3+Math.random()*4,life:.85,type});}
-  }
-  function setBest(){if(score>best){best=score;bestNode.textContent=String(best);try{localStorage.setItem(bestKey(),String(best));}catch(e){}}}
-  function lose(reason){
-    lives=Math.max(0,lives-1);streak=0;shake=.18;updateHud();status.textContent=reason;
-    if(!lives)endGame();
-  }
-  function spawn(){
-    const cfg=modes[mode],roll=Math.random(),type=roll<cfg.dark+Math.min(.08,level*.008)?"dark":roll>.94?"gold":"pink";
-    items.push({x:25+Math.random()*(width-50),y:-26,size:type==="gold"?17:13+Math.random()*5,speed:cfg.speed+Math.random()*55+(level-1)*13, type,phase:Math.random()*6.28,drift:(Math.random()-.5)*25});
+  function spawnObstacle(){const tall=Math.random()<.28?54:34+Math.random()*15;obstacles.push({x:w+30,y:ground,width:22+Math.random()*13,height:tall});}
+  function spawnToken(){tokens.push({x:w+20,y:ground-65-Math.random()*75,phase:Math.random()*6});}
+  function end(){
+    running=false;paused=false;cancelAnimationFrame(raf);pauseButton.disabled=true;
+    const record=score>best;if(record){best=score;bestNode.textContent=String(best);try{localStorage.setItem(bestKey,String(best));}catch(e){}}
+    title.textContent=record?"Новый рекорд!":"Забег окончен";
+    copy.textContent="Ты пробежала "+score+" метров и собрала "+stars+" звёздочек. "+(record?"Это твой лучший результат! ":"") +"Попробуешь ещё раз?";
+    startButton.textContent="Ещё один забег ♥";overlay.hidden=false;hint.hidden=true;draw();
   }
   function frame(t){
-    if(!running)return;const dt=Math.min(.035,(t-last)/1000||0);last=t;elapsed+=dt;spawnClock+=dt;shake=Math.max(0,shake-dt);
-    const cfg=modes[mode],interval=Math.max(.29,cfg.spawn-(level-1)*.045);
-    while(spawnClock>=interval){spawnClock-=interval;spawn();}
-    if(keys.left)targetX-=340*dt;if(keys.right)targetX+=340*dt;
-    targetX=Math.max(38,Math.min(width-38,targetX));basketX+=(targetX-basketX)*Math.min(1,dt*15);
-    const by=height-34;
-    for(let i=items.length-1;i>=0;i--){
-      const o=items[i];o.y+=o.speed*dt;o.x+=Math.sin(elapsed*2+o.phase)*o.drift*dt;
-      if(Math.abs(o.x-basketX)<39&&o.y>by-42&&o.y<by+7){
-        items.splice(i,1);burst(o.x,o.y,o.type,o.type==="gold"?16:8);
-        if(o.type==="dark")lose("Тёмное сердечко! Осторожнее ♥");
-        else if(o.type==="gold"){
-          score+=50;lives=Math.min(modes[mode].lives+2,lives+1);streak+=2;
-          status.textContent="Золотое сердечко! +50 очков и дополнительная жизнь ✨";updateHud();setBest();
-        }else{
-          streak++;score+=10+Math.min(20,Math.floor(streak/3)*2);
-          status.textContent=streak>=3?"Серия x"+streak+"! Так держать ♥":"Поймала! Ещё одно ♥";
-          const nextLevel=Math.floor(score/100)+1;
-          if(nextLevel>level){level=nextLevel;status.textContent="Уровень "+level+"! Дождь ускоряется ♥";}
-          updateHud();setBest();
-        }
-      }else if(o.y>height+20){items.splice(i,1);if(o.type==="pink")lose("Сердечко улетело мимо. Ещё получится!");}
+    if(!running)return;const dt=Math.min(.035,(t-last)/1000||0);last=t;elapsed+=dt;distance+=speed*dt/10;score=Math.floor(distance);speed=Math.min(490,255+distance*.45);
+    player.vy+=1450*dt;player.y+=player.vy*dt;
+    if(player.y>=ground-player.size){player.y=ground-player.size;player.vy=0;player.onGround=true;player.rotation=0;}else player.rotation=Math.max(-.35,Math.min(.35,player.vy/1500));
+    spawnAt-=dt;tokenAt-=dt;if(spawnAt<=0){spawnObstacle();spawnAt=Math.max(.72,1.35-distance/1400)+Math.random()*.42;}
+    if(tokenAt<=0){spawnToken();tokenAt=1.1+Math.random()*1.25;}
+    for(let i=obstacles.length-1;i>=0;i--){const o=obstacles[i];o.x-=speed*dt;
+      if(Math.abs(o.x-player.x)<o.width/2+player.size*.62&&player.y+player.size*.65>o.y-o.height+5&&player.y-player.size*.65<o.y){burst(player.x,player.y,"♥","#ffb5ce");end();return;}
+      if(o.x<-40)obstacles.splice(i,1);
     }
-    particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt*1.65;});particles=particles.filter(p=>p.life>0);
-    draw();if(running)raf=requestAnimationFrame(frame);
-  }
-  function pause(){
-    if(!running)return;running=false;paused=true;cancelAnimationFrame(raf);pauseButton.textContent="▶ Продолжить";pauseButton.disabled=false;
-    overlayTitle.textContent="Небольшая передышка";overlayText.textContent="Твой счёт — "+score+". Сердечки подождут ♥";
-    startButton.textContent="Продолжить игру";overlay.hidden=false;draw();
-  }
-  function resume(){
-    if(!paused)return;paused=false;running=true;overlay.hidden=true;pauseButton.textContent="Ⅱ Пауза";last=0;raf=requestAnimationFrame(frame);
+    for(let i=tokens.length-1;i>=0;i--){const q=tokens[i];q.x-=speed*dt;
+      if(Math.hypot(q.x-player.x,q.y-player.y)<player.size+15){tokens.splice(i,1);stars++;distance+=12;burst(q.x,q.y,"✦","#ffe7a7");hud();}
+      else if(q.x<-30)tokens.splice(i,1);
+    }
+    particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;});particles=particles.filter(p=>p.life>0);
+    score=Math.floor(distance);scoreNode.textContent=String(score);draw();if(running)raf=requestAnimationFrame(frame);
   }
   function start(){
-    if(paused){resume();return;}
-    cancelAnimationFrame(raf);running=true;paused=false;score=0;lives=modes[mode].lives;streak=0;level=1;elapsed=0;spawnClock=0;items=[];particles=[];
-    basketX=width/2;targetX=basketX;last=0;updateHud();status.textContent="Лови розовые, избегай тёмных и не пропускай золотые ♥";
-    overlay.hidden=true;pauseButton.disabled=false;pauseButton.textContent="Ⅱ Пауза";raf=requestAnimationFrame(frame);
+    cancelAnimationFrame(raf);running=true;paused=false;elapsed=0;distance=0;score=0;stars=0;speed=255;spawnAt=.8;tokenAt=.5;
+    obstacles=[];tokens=[];particles=[];player.y=ground-player.size;player.vy=0;player.onGround=true;player.rotation=0;
+    hud();overlay.hidden=true;hint.hidden=false;pauseButton.disabled=false;pauseButton.textContent="Ⅱ";status.textContent="Прыгай через препятствия и собирай звёздочки ♥";last=0;raf=requestAnimationFrame(frame);
   }
-  function endGame(){
-    running=false;paused=false;cancelAnimationFrame(raf);pauseButton.disabled=true;pauseButton.textContent="Ⅱ Пауза";
-    const newRecord=score>best;
-    setBest();
-    overlayTitle.textContent="Дождь закончился";
-    overlayText.textContent="Ты набрала "+score+" очков и дошла до "+level+" уровня. "+(newRecord?"Новый рекорд! ":"")+"Попробуешь ещё раз?";
-    startButton.textContent="Играть ещё ♥";overlay.hidden=false;draw();
+  function pause(){
+    if(!running)return;running=false;paused=true;cancelAnimationFrame(raf);pauseButton.textContent="▶";title.textContent="Передохнём?";copy.textContent="Твой результат — "+Math.floor(distance)+". Когда будешь готова, продолжим ♥";startButton.textContent="Продолжить";overlay.hidden=false;
   }
-  function movePointer(e){const r=canvas.getBoundingClientRect();targetX=Math.max(38,Math.min(width-38,e.clientX-r.left));}
-  canvas.addEventListener("pointerdown",e=>{if(!running)return;canvas.setPointerCapture?.(e.pointerId);movePointer(e);});
-  canvas.addEventListener("pointermove",e=>{if(running&&(e.buttons>0||e.pointerType==="touch"))movePointer(e);});
-  canvas.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();keys[e.key==="ArrowLeft"?"left":"right"]=true;}});
-  canvas.addEventListener("keyup",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight")keys[e.key==="ArrowLeft"?"left":"right"]=false;});
-  modeButtons.forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
-  startButton.addEventListener("click",start);pauseButton.addEventListener("click",()=>paused?resume():pause());
+  function resume(){if(!paused)return;paused=false;running=true;overlay.hidden=true;pauseButton.textContent="Ⅱ";last=0;raf=requestAnimationFrame(frame);}
+  canvas.addEventListener("pointerdown",e=>{e.preventDefault();if(running)jump();});
+  stage.addEventListener("keydown",e=>{if(e.code==="Space"||e.code==="ArrowUp"){e.preventDefault();jump();}});
+  startButton.addEventListener("click",()=>paused?resume():start());
+  pauseButton.addEventListener("click",()=>paused?resume():pause());
   document.addEventListener("visibilitychange",()=>{if(document.hidden&&running)pause();});
   window.addEventListener("resize",resize);canvas.setAttribute("tabindex","0");
-  resize();setMode("easy");updateHud();
+  resize();hud();
 })();
