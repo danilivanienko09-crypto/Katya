@@ -20,10 +20,12 @@ updateCounter();
 setInterval(updateCounter, 1000);
 
 const lightbox = document.getElementById("lightbox");
-const openPhoto = document.getElementById("photoOpen");
+const openPhoto = document.querySelectorAll(".gallery-photo");
+const lightboxImage = document.getElementById("lightboxImage");
 const closePhoto = document.getElementById("photoClose");
 
-function showPhoto() {
+function showPhoto(src) {
+  if (src && lightboxImage) lightboxImage.src = src;
   lightbox.classList.add("open");
   lightbox.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
@@ -34,7 +36,7 @@ function hidePhoto() {
   document.body.style.overflow = "";
 }
 
-openPhoto.addEventListener("click", showPhoto);
+openPhoto.forEach((button) => button.addEventListener("click", () => showPhoto(button.dataset.photo)));
 closePhoto.addEventListener("click", hidePhoto);
 lightbox.addEventListener("click", (event) => {
   if (event.target === lightbox) hidePhoto();
@@ -110,7 +112,7 @@ document.addEventListener("keydown", (event) => {
     const opened=preview.dataset.open==="1";
     preview.dataset.open=opened?"0":"1";
     preview.textContent=opened?"Посмотреть фото":"Скрыть фото";
-    board.style.backgroundImage=opened?"":"url('images/photo.jpg')";
+    board.style.backgroundImage=opened?"":"url('images/photo-01.jpg')";
     board.style.backgroundSize=opened?"":"100% 100%";
     board.querySelectorAll(".puzzle-piece").forEach(tile=>tile.style.visibility=opened?"visible":"hidden");
   });
