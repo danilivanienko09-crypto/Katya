@@ -343,5 +343,17 @@
   <script src="script.js?v=heartgame08"></script>
   <script src="heart-game.js?v=touchfix02"></script>
   <script src="scratch.js?v=scratchsilver05"></script>
+  <script>
+    (() => {
+      const menu = document.querySelector(".dock-more");
+      if (!menu) return;
+      document.addEventListener("click", event => {
+        if (!menu.contains(event.target)) menu.open = false;
+      });
+      menu.querySelectorAll(".dock-menu a").forEach(link => {
+        link.addEventListener("click", () => { menu.open = false; });
+      });
+    })();
+  </script>
 </body>
 </html>
