@@ -718,3 +718,63 @@ body .moments.section-wrap .memory-wall.cinema-wall .cinema-frame .gallery-photo
 @media(max-width:700px) {
   body .moments.section-wrap .memory-wall.cinema-wall .cinema-frame .gallery-photo { padding: 7px !important; }
 }
+
+
+/* CINEMA 12 — intrinsic photo proportions: never crop */
+body .moments.section-wrap .photo-gallery.memory-wall.cinema-wall {
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-auto-rows:auto!important;
+  grid-auto-flow:row!important;
+  align-items:start!important;
+  gap:18px 12px!important;
+}
+body .moments.section-wrap .photo-gallery.memory-wall.cinema-wall .cinema-frame,
+body .moments.section-wrap .photo-gallery.memory-wall.cinema-wall .cinema-frame:nth-child(n) {
+  grid-column:span 1!important;
+  grid-row:auto!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:0!important;
+  align-self:start!important;
+}
+body .moments.section-wrap .photo-gallery.memory-wall.cinema-wall .cinema-frame .gallery-photo {
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:auto!important;
+  padding:8px 8px 34px!important;
+  overflow:visible!important;
+  background:linear-gradient(145deg,#f8edf0,#e7d8df)!important;
+  border:0!important;
+  border-radius:3px!important;
+}
+body .moments.section-wrap .photo-gallery.memory-wall.cinema-wall .cinema-frame .gallery-photo img {
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  transform:none!important;
+  filter:none!important;
+}
+body .moments.section-wrap .photo-gallery.memory-wall.cinema-wall .cinema-frame .gallery-photo:hover img {
+  transform:none!important;
+  filter:none!important;
+}
+body .moments.section-wrap .photo-gallery.memory-wall.cinema-wall .cinema-frame .gallery-photo:before {
+  content:none!important;
+  display:none!important;
+}
+body .moments.section-wrap .photo-gallery.memory-wall.cinema-wall .cinema-frame .gallery-photo:after {
+  inset:8px 8px 34px!important;
+  background:none!important;
+}
+@media(max-width:700px) {
+  body .moments.section-wrap .photo-gallery.memory-wall.cinema-wall {gap:14px 9px!important}
+  body .moments.section-wrap .photo-gallery.memory-wall.cinema-wall .cinema-frame .gallery-photo {padding:6px 6px 30px!important}
+  body .moments.section-wrap .photo-gallery.memory-wall.cinema-wall .cinema-frame .gallery-photo:after {inset:6px 6px 30px!important}
+}
