@@ -10,7 +10,7 @@
 
     const goal = 5;
     const count = 5;
-    const size = 62;
+    const size = 76;
     let caught = 0;
     let hearts = [];
     let frame = 0;
@@ -34,7 +34,8 @@
         vx: (Math.random() < .5 ? -1 : 1) * (1.5 + Math.random() * 1.3),
         vy: (Math.random() < .5 ? -1 : 1) * (1.1 + Math.random() * 1.4)
       };
-      button.addEventListener("click", () => {
+      button.addEventListener("pointerdown", (event) => {
+        event.preventDefault();
         if (caught >= goal) return;
         caught += 1;
         score.textContent = "ПОЙМАНО: " + caught + " / " + goal;
