@@ -1336,3 +1336,39 @@ body .moments .cinema-wall .gallery-photo img{
   transform:translateZ(0);
   -webkit-transform:translateZ(0);
 }
+
+
+/* iOS photo edge smoothing: avoid transformed raster layers that create jagged corners */
+@media (max-width:700px) {
+  body .moments .cinema-wall .cinema-frame,
+  body .moments .cinema-wall .cinema-frame.is-visible {
+    transform:none!important;
+    -webkit-transform:none!important;
+    backface-visibility:visible!important;
+    -webkit-backface-visibility:visible!important;
+    transition:opacity .7s ease!important;
+  }
+  body .moments .cinema-wall .gallery-photo {
+    overflow:hidden!important;
+    overflow:clip!important;
+    border-radius:10px!important;
+    -webkit-mask-image:none!important;
+    clip-path:inset(0 round 10px)!important;
+    transform:none!important;
+    -webkit-transform:none!important;
+    backface-visibility:visible!important;
+    -webkit-backface-visibility:visible!important;
+  }
+  body .moments .cinema-wall .gallery-photo img,
+  body .moments .cinema-wall .gallery-photo:hover img {
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    object-fit:cover!important;
+    image-rendering:auto!important;
+    transform:none!important;
+    -webkit-transform:none!important;
+    clip-path:inset(0 round 8px)!important;
+    transition:filter .35s ease!important;
+  }
+}
