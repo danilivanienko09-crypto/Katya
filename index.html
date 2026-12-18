@@ -53,23 +53,13 @@
         <h2>Моменты,<br><em>которые хочется оставить.</em></h2>
         <p>Некоторые фотографии говорят больше любых слов.</p>
       </div>
-      <div class="photo-gallery">
-        <button class="gallery-photo" type="button" data-photo="images/photo-01.jpg" aria-label="Открыть фотографию 1"><img src="images/photo-01.jpg" alt="Наш момент 1" loading="lazy"><span>♥</span></button>
-        <button class="gallery-photo" type="button" data-photo="images/photo-02.jpg" aria-label="Открыть фотографию 2"><img src="images/photo-02.jpg" alt="Наш момент 2" loading="lazy"><span>♥</span></button>
-        <button class="gallery-photo" type="button" data-photo="images/photo-03.jpg" aria-label="Открыть фотографию 3"><img src="images/photo-03.jpg" alt="Наш момент 3" loading="lazy"><span>♥</span></button>
-        <button class="gallery-photo" type="button" data-photo="images/photo-04.jpg" aria-label="Открыть фотографию 4"><img src="images/photo-04.jpg" alt="Наш момент 4" loading="lazy"><span>♥</span></button>
-        <button class="gallery-photo" type="button" data-photo="images/photo-05.jpg" aria-label="Открыть фотографию 5"><img src="images/photo-05.jpg" alt="Наш момент 5" loading="lazy"><span>♥</span></button>
-        <button class="gallery-photo" type="button" data-photo="images/photo-06.jpg" aria-label="Открыть фотографию 6"><img src="images/photo-06.jpg" alt="Наш момент 6" loading="lazy"><span>♥</span></button>
-        <button class="gallery-photo" type="button" data-photo="images/photo-07.jpg" aria-label="Открыть фотографию 7"><img src="images/photo-07.jpg" alt="Наш момент 7" loading="lazy"><span>♥</span></button>
-        <button class="gallery-photo" type="button" data-photo="images/photo-08.jpg" aria-label="Открыть фотографию 8"><img src="images/photo-08.jpg" alt="Наш момент 8" loading="lazy"><span>♥</span></button>
-        <button class="gallery-photo" type="button" data-photo="images/photo-09.jpg" aria-label="Открыть фотографию 9"><img src="images/photo-09.jpg" alt="Наш момент 9" loading="lazy"><span>♥</span></button>
-        <button class="gallery-photo" type="button" data-photo="images/photo-10.jpg" aria-label="Открыть фотографию 10"><img src="images/photo-10.jpg" alt="Наш момент 10" loading="lazy"><span>♥</span></button>
-        <button class="gallery-photo" type="button" data-photo="images/photo-11.jpg" aria-label="Открыть фотографию 11"><img src="images/photo-11.jpg" alt="Наш момент 11" loading="lazy"><span>♥</span></button>
-        <button class="gallery-photo" type="button" data-photo="images/photo-12.jpg" aria-label="Открыть фотографию 12"><img src="images/photo-12.jpg" alt="Наш момент 12" loading="lazy"><span>♥</span></button>
-      </div>
-      <p class="gallery-note">12 наших фотографий — маленькая коллекция моментов, которые хочется сохранить. ♥</p>
+      <button class="photo-card" id="photoOpen" type="button" aria-label="Открыть фотографию на весь экран">
+        <img src="images/photo.jpg" alt="Катя — мой любимый человек" class="main-photo">
+        <span class="photo-caption"><span>♥</span> Наш момент</span>
+        <span class="photo-expand">↗</span>
+      </button>
+      <p class="gallery-note">Один момент, который хочется сохранить. ♥</p>
     </section>
-
 
     <section class="puzzle-section section-wrap" id="game">
       <div class="section-kicker">03 / МАЛЕНЬКАЯ ИГРА ДЛЯ ТЕБЯ</div>
@@ -183,7 +173,7 @@
 
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <button class="lightbox-close" id="photoClose" aria-label="Закрыть">×</button>
-    <img src="images/photo-01.jpg" alt="Катя" id="lightboxImage">
+    <img src="images/photo.jpg" alt="Наш момент с Катей" id="lightboxImage">
   </div>
   <script src="script.js?v=stars7"></script>
 </body>
