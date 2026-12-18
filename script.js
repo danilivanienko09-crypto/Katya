@@ -240,37 +240,96 @@ if(atmosphere){
 })();
 
 
-// A small virtual hug for Katya.
+// Catch the hug — five gentle taps to win.
 (() => {
-  const button = document.getElementById("hugButton");
+  const startButton = document.getElementById("hugButton");
   const message = document.getElementById("hugMessage");
   const hearts = document.getElementById("hugHearts");
-  if (!button || !message || !hearts) return;
-  const notes = [
-    "Обнимаю крепко-крепко. И ещё чуточку крепче. ♥",
-    "Представь, что я рядом и целую тебя в макушку.",
-    "Пусть это объятие напомнит: ты мне очень дорога.",
-    "Одно большое объятие уже летит к тебе. Лови! ♡",
-    "Если бы мог, сейчас ни за что не отпускал бы тебя."
-  ];
-  let last = -1;
-  button.addEventListener("click", () => {
-    let next;
-    do { next = Math.floor(Math.random() * notes.length); } while (next === last);
-    last = next;
-    message.textContent = notes[next];
+  const arena = document.getElementById("hugGameArena");
+  const catcher = document.getElementById("hugCatcher");
+  const score = document.getElementById("hugGameScore");
+  const result = document.getElementById("hugGameResult");
+  if (!startButton || !message || !hearts || !arena || !catcher || !score || !result) return;
+
+  const goal = 5;
+  let caught = 0;
+  let running = false;
+  let moveTimer = 0;
+  let lastPosition = -1;
+
+  function moveHug() {
+    const maxX = Math.max(0, arena.clientWidth - catcher.offsetWidth);
+    const maxY = Math.max(0, arena.clientHeight - catcher.offsetHeight);
+    const positions = [
+      [0.18,0.22],[0.50,0.20],[0.82,0.24],
+      [0.22,0.72],[0.52,0.68],[0.80,0.72],
+      [0.50,0.45],[0.15,0.48],[0.85,0.48]
+    ];
+    let next = Math.floor(Math.random() * positions.length);
+    if (positions.length > 1 && next === lastPosition) next = (next + 3) % positions.length;
+    lastPosition = next;
+    const [px,py] = positions[next];
+    const x = Math.max(0, Math.min(maxX, arena.clientWidth * px - catcher.offsetWidth / 2));
+    const y = Math.max(0, Math.min(maxY, arena.clientHeight * py - catcher.offsetHeight / 2));
+    catcher.style.left = x + "px";
+    catcher.style.top = y + "px";
+    catcher.style.transform = "none";
+  }
+
+  function sparkle() {
     hearts.replaceChildren();
-    for (let i = 0; i < 13; i++) {
-      const heart = document.createElement("span");
-      heart.className = "hug-particle";
-      heart.textContent = i % 3 === 0 ? "♡" : "♥";
-      heart.style.left = (35 + Math.random() * 30) + "%";
-      heart.style.setProperty("--drift", (Math.random() * 180 - 90) + "px");
-      heart.style.setProperty("--turn", (Math.random() * 70 - 35) + "deg");
-      heart.style.animationDelay = (Math.random() * .35) + "s";
+    for (let i=0;i<12;i++) {
+      const heart=document.createElement("span");
+      heart.className="hug-particle";
+      heart.textContent=i%3===0?"♡":"♥";
+      heart.style.left=(35+Math.random()*30)+"%";
+      heart.style.setProperty("--drift",(Math.random()*180-90)+"px");
+      heart.style.setProperty("--turn",(Math.random()*70-35)+"deg");
+      heart.style.animationDelay=(Math.random()*.25)+"s";
       hearts.appendChild(heart);
     }
-    window.setTimeout(() => hearts.replaceChildren(), 2300);
-  });
-})();
+    window.setTimeout(()=>hearts.replaceChildren(),2100);
+  }
+
+  function finish() {
+    running=false;
+    window.clearInterval(moveTimer);
+    catcher.hidden=true;
+    result.hidden=false;
+    message.textContent="Это объятие никуда больше не убежит ♥";
+    sparkle();
+    startButton.innerHTML='<span aria-hidden="true">♥</span> Обнять ещё раз';
+  }
+
+  function begin() {
+    window.clearInterval(moveTimer);
+    caught=0;
+    lastPosition=-1;
+    running=true;
+    result.hidden=true;
+    catcher.hidden=false;
+    score.textContent="ПОЙМАНО: 0 / "+goal;
+    message.textContent="Есть! Лови его, пока не убежало ♥";
+    startButton.innerHTML='<span aria-hidden="true">♥</span> Игра началась';
+    moveHug();
+    moveTimer=window.setInterval(moveHug,1150);
+  }
+
+  function catchHug(event) {
+    event.preventDefault();
+    if (!running) return;
+    caught++;
+    score.textContent="ПОЙМАНО: "+caught+" / "+goal;
+    sparkle();
+    if(caught>=goal){finish();return;}
+    message.textContent=["Поймала! Но оно снова убегает ♥","Ещё одно! Ты почти у цели.","Вот так! Осталось совсем чуть-чуть.","Уже близко — лови последнее!"][Math.min(caught-1,3)];
+    moveHug();
+  }
+
+  startButton.addEventListener("click",begin);
+  catcher.addEventListener("click",catchHug);
+  catcher.addEventListener("pointerdown",event=>event.preventDefault());
+  window.addEventListener("resize",()=>{if(running)moveHug();});
+  catcher.hidden=true;
+})();;
 
