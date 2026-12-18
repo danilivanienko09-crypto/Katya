@@ -9,7 +9,7 @@
     stage.dataset.ready = "1";
 
     const goal = 5;
-    const count = 3;
+    const count = 5;
     const size = 62;
     let caught = 0;
     let hearts = [];
