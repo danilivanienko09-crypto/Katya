@@ -177,3 +177,19 @@ if(atmosphere){
     star.classList.add("chosen");
   });
 })();
+
+
+// Open the romantic letter from its envelope.
+(() => {
+  const envelope=document.getElementById("loveEnvelope");
+  const trigger=document.getElementById("envelopeOpen");
+  if(!envelope||!trigger)return;
+  trigger.addEventListener("click",()=>{
+    envelope.classList.add("is-open");
+    trigger.setAttribute("aria-expanded","true");
+    trigger.textContent="Письмо для тебя ♥";
+    window.setTimeout(()=>{
+      envelope.scrollIntoView({behavior:"smooth",block:"center"});
+    },450);
+  });
+})();
