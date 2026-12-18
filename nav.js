@@ -1,7 +1,7 @@
 (() => {
   const nav = document.querySelector(".quick-nav");
-  if (!nav || nav.dataset.ready === "v7") return;
-  nav.dataset.ready = "v7";
+  if (!nav || nav.dataset.ready === "v8") return;
+  nav.dataset.ready = "v8";
 
   const launcher = nav.querySelector(".nav-launcher");
   const panel = nav.querySelector(".nav-panel");
@@ -35,6 +35,36 @@
     launcher.setAttribute("aria-expanded", String(open));
     nav.classList.toggle("menu-open", open);
   });
+
+  // Route section taps explicitly; iOS Safari can leave smooth hash navigation mid-page.
+  nav.addEventListener("click", event => {
+    const item = event.target.closest(".nav-item[data-target]");
+    if (!item || !nav.contains(item)) return;
+    const targetId = item.dataset.target;
+    const target = document.getElementById(targetId);
+    if (!target) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    setCurrent(targetId);
+    closeMenu();
+
+    if (window.location.hash !== "#" + targetId) {
+      history.pushState(null, "", "#" + targetId);
+    }
+
+    window.setTimeout(() => {
+      const root = document.documentElement;
+      const previousBehavior = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+      const top = target.getBoundingClientRect().top + window.pageYOffset - 12;
+      window.scrollTo(0, Math.max(0, top));
+      requestAnimationFrame(() => {
+        root.style.scrollBehavior = previousBehavior;
+        setCurrent(targetId);
+      });
+    }, 60);
+  }, true);
 
   document.addEventListener("click", event => {
     if (!nav.contains(event.target)) closeMenu();
