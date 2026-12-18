@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=heartgame03">
+  <link rel="stylesheet" href="style.css?v=heartgame05">
 </head>
 <body>
   <div class="grain"></div>
@@ -258,10 +258,10 @@
       <div class="heart-game-card">
         <p class="script-word">Проверим твою ловкость?</p>
         <h2>Поймай пять<br><em>моих сердечек.</em></h2>
-        <p class="heart-game-copy">Нажимай на сердечко — оно будет менять место. Посмотрим, как быстро ты справишься!</p>
+        <p class="heart-game-copy">Лови сердечки, пока они летают по полю. Нужно поймать пять — успеешь?</p>
         <div class="heart-game-score" id="heartGameScore" aria-live="polite">ПОЙМАНО: 0 / 5</div>
         <div class="heart-game-stage" id="heartGameStage">
-          <button class="catch-heart" id="catchHeart" type="button" aria-label="Поймать сердечко">♥</button>
+          <div class="catch-hearts" id="catchHearts" aria-label="Лови движущиеся сердечки"></div>
           <div class="heart-game-win" id="heartGameWin" style="display:none" aria-hidden="true">Поймала! Все пять сердечек твои. А я — всё равно твой. ♥</div>
         </div>
         <button class="heart-game-reset" id="heartGameReset" type="button">Начать заново ↻</button>
@@ -306,7 +306,7 @@
     <div class="lightbox-count" id="photoCount"></div>
     <img src="images/photo.jpg" alt="Наш момент с Катей" id="lightboxImage">
   </div>
-  <script src="script.js?v=heartgame04"></script>
-  <script src="heart-game.js?v=heartgame04"></script>
+  <script src="script.js?v=heartgame05"></script>
+  <script src="heart-game.js?v=heartgame05"></script>
 </body>
 </html>
