@@ -210,3 +210,38 @@ if(atmosphere){
  });
  fold.addEventListener('click',close);
 })();
+
+
+// A small virtual hug for Katya.
+(() => {
+  const button = document.getElementById("hugButton");
+  const message = document.getElementById("hugMessage");
+  const hearts = document.getElementById("hugHearts");
+  if (!button || !message || !hearts) return;
+  const notes = [
+    "Обнимаю крепко-крепко. И ещё чуточку крепче. ♥",
+    "Представь, что я рядом и целую тебя в макушку.",
+    "Пусть это объятие напомнит: ты мне очень дорога.",
+    "Одно большое объятие уже летит к тебе. Лови! ♡",
+    "Если бы мог, сейчас ни за что не отпускал бы тебя."
+  ];
+  let last = -1;
+  button.addEventListener("click", () => {
+    let next;
+    do { next = Math.floor(Math.random() * notes.length); } while (next === last);
+    last = next;
+    message.textContent = notes[next];
+    hearts.replaceChildren();
+    for (let i = 0; i < 13; i++) {
+      const heart = document.createElement("span");
+      heart.className = "hug-particle";
+      heart.textContent = i % 3 === 0 ? "♡" : "♥";
+      heart.style.left = (35 + Math.random() * 30) + "%";
+      heart.style.setProperty("--drift", (Math.random() * 180 - 90) + "px");
+      heart.style.setProperty("--turn", (Math.random() * 70 - 35) + "deg");
+      heart.style.animationDelay = (Math.random() * .35) + "s";
+      hearts.appendChild(heart);
+    }
+    window.setTimeout(() => hearts.replaceChildren(), 2300);
+  });
+})();
