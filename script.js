@@ -328,7 +328,6 @@ if(atmosphere){
 
   startButton.addEventListener("click",begin);
   catcher.addEventListener("click",catchHug);
-  catcher.addEventListener("pointerdown",event=>event.preventDefault());
   window.addEventListener("resize",()=>{if(running)moveHug();});
   catcher.hidden=true;
 })();
