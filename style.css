@@ -1299,3 +1299,43 @@ body{padding-bottom:92px}
     display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;
   }
 }
+
+
+/* Mobile gallery: compact two-column grid, no horizontal clipping */
+@media(max-width:700px){
+  body .moments.section-wrap .photo-gallery.memory-wall.cinema-wall{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-auto-flow:row!important;
+    align-items:start!important;
+    gap:18px 12px!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    box-sizing:border-box!important;margin:0!important;padding:0!important;
+    overflow:visible!important;
+    transform:none!important;
+  }
+  body .moments.section-wrap .photo-gallery.memory-wall.cinema-wall .cinema-frame,
+  body .moments.section-wrap .photo-gallery.memory-wall.cinema-wall .cinema-frame:nth-child(n){
+    display:block!important;position:relative!important;
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    flex:none!important;grid-column:auto!important;
+    margin:0!important;transform:none!important;
+    left:auto!important;right:auto!important;
+    box-sizing:border-box!important;
+  }
+  body .moments.section-wrap .photo-gallery.memory-wall.cinema-wall .cinema-frame .gallery-photo{
+    display:block!important;position:relative!important;
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    aspect-ratio:4/5!important;box-sizing:border-box!important;
+    overflow:hidden!important;transform:none!important;
+  }
+  body .moments.section-wrap .photo-gallery.memory-wall.cinema-wall .cinema-frame .gallery-photo img{
+    display:block!important;width:100%!important;height:100%!important;
+    object-fit:cover!important;
+  }
+  body .moments.section-wrap .photo-gallery.memory-wall.cinema-wall .cinema-frame figcaption{
+    display:flex!important;justify-content:space-between!important;
+    gap:6px!important;max-width:100%!important;box-sizing:border-box!important;
+    font-size:clamp(10px,2.7vw,12px)!important;
+  }
+}
