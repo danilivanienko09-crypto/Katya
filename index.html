@@ -287,10 +287,19 @@
         <p class="script-word">Собирай всё хорошее</p>
         <h2>Сердечный<br><em>дождь.</em></h2>
         <p class="arcade-copy">Двигай корзинку пальцем и лови розовые сердечки. От тёмных сердечек уворачивайся — они забирают жизнь. Чем дольше играешь, тем быстрее дождь ♥</p>
+        <div class="rain-difficulty" role="group" aria-label="Выбор сложности">
+          <button type="button" class="rain-mode is-active" data-mode="easy" aria-pressed="true">Нежно</button>
+          <button type="button" class="rain-mode" data-mode="normal" aria-pressed="false">Ритм</button>
+          <button type="button" class="rain-mode" data-mode="hard" aria-pressed="false">Ураган</button>
+        </div>
         <div class="arcade-hud">
           <div><small>СЧЁТ</small><strong id="rainScore">0</strong></div>
           <div><small>РЕКОРД</small><strong id="rainBest">0</strong></div>
           <div><small>ЖИЗНИ</small><strong id="rainLives">♥ ♥ ♥</strong></div>
+          <div><small>УРОВЕНЬ</small><strong id="rainLevel">1</strong></div>
+        </div>
+        <div class="rain-actions">
+          <button type="button" id="rainPause" class="rain-pause" disabled>Ⅱ Пауза</button>
         </div>
         <div class="rain-stage" id="rainStage">
           <canvas id="rainCanvas" aria-label="Игра: лови розовые сердечки корзинкой, избегай тёмных"></canvas>
