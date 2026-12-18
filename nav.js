@@ -12,8 +12,18 @@
   const entries = items.map(item => {
     const id = item.getAttribute("data-target");
     const section = id ? document.getElementById(id) : null;
-    return section ? { item, section, label: item.querySelector("b")?.textContent?.trim() || "Раздел" } : null;
+    return section ? {
+      item,
+      section,
+      label: item.querySelector("b")?.textContent?.trim() || "Раздел"
+    } : null;
   }).filter(Boolean);
+
+  // Keep the reading order tied to the real document, not menu order.
+  const orderedSections = entries.slice().sort((a, b) =>
+    a.section.getBoundingClientRect().top + window.scrollY -
+    (b.section.getBoundingClientRect().top + window.scrollY)
+  );
 
   function setOpen(open) {
     panel.hidden = !open;
@@ -44,20 +54,17 @@
     setOpen(false);
   });
 
-  // Attach directly to each menu item. This avoids iOS Safari retargeting
-  // a tap to an underlying gallery element while the menu is animating.
   entries.forEach(entry => {
     entry.item.addEventListener("click", event => {
       event.preventDefault();
       event.stopPropagation();
       setOpen(false);
 
-      const top = window.scrollY + entry.section.getBoundingClientRect().top - 12;
+      // Use the section's own scroll target. This avoids calculating a stale
+      // offset while the mobile browser chrome is expanding or collapsing.
       history.replaceState(null, "", "#" + entry.section.id);
-      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-      // Update the label from the section actually reached, not from the tap.
-      window.setTimeout(updateCurrentFromScroll, 450);
-      window.setTimeout(updateCurrentFromScroll, 900);
+      entry.section.scrollIntoView({ behavior: "smooth", block: "start" });
+      setCurrent(entry);
     }, { passive: false });
   });
 
@@ -68,37 +75,36 @@
     if (event.key === "Escape") setOpen(false);
   });
 
-  // Determine the section physically underneath the reading line.
-  // This avoids stale labels when a long photo gallery occupies most of the screen.
-  let ticking = false;
+  // Track the section at the top of the visible content area.
+  let framePending = false;
   function updateCurrentFromScroll() {
-    ticking = false;
-    const y = Math.min(Math.max(120, window.innerHeight * 0.42), window.innerHeight - 100);
-    const x = Math.round(window.innerWidth * 0.5);
-    const hit = document.elementFromPoint(x, y);
-    const sectionNode = hit?.closest("section[id]");
-    let current = sectionNode ? entries.find(entry => entry.section === sectionNode) : null;
-
-    if (!current) {
-      const line = window.scrollY + y;
-      current = entries[0];
-      for (const entry of entries) {
-        const top = entry.section.getBoundingClientRect().top + window.scrollY;
-        if (top <= line + 2) current = entry;
-        else break;
-      }
+    framePending = false;
+    const line = window.scrollY + Math.min(150, window.innerHeight * 0.22);
+    let current = orderedSections[0];
+    for (const entry of orderedSections) {
+      const top = entry.section.getBoundingClientRect().top + window.scrollY;
+      if (top <= line + 4) current = entry;
+      else break;
     }
-    if (current) setCurrent(current);
+    setCurrent(current);
   }
+
   window.addEventListener("scroll", () => {
-    if (!ticking) {
-      ticking = true;
+    if (!framePending) {
+      framePending = true;
       window.requestAnimationFrame(updateCurrentFromScroll);
     }
   }, { passive: true });
   window.addEventListener("resize", updateCurrentFromScroll, { passive: true });
+  window.addEventListener("hashchange", updateCurrentFromScroll);
 
+  // Account for browser restoration and deep links after layout is ready.
   const initial = entries.find(entry => entry.section.id === location.hash.slice(1));
-  setCurrent(initial || entries[0]);
-  window.setTimeout(updateCurrentFromScroll, 80);
+  if (initial) {
+    setCurrent(initial);
+    requestAnimationFrame(() => initial.section.scrollIntoView({ block: "start" }));
+  } else {
+    updateCurrentFromScroll();
+  }
+  window.setTimeout(updateCurrentFromScroll, 250);
 })();
