@@ -1891,3 +1891,34 @@ body{padding-bottom:24px!important}
 }
 html{scroll-padding-top:12px!important}
 @media(max-width:700px){body{padding-bottom:18px!important}}
+
+
+/* Section selector: give the floating title its own clear surface on top of scrolling content. */
+.quick-nav{
+  top:calc(12px + env(safe-area-inset-top))!important;
+  z-index:2147483000!important;
+}
+.quick-nav .nav-launcher{
+  min-height:38px!important;height:38px!important;
+  padding:0 15px!important;gap:9px!important;
+  border:1px solid rgba(243,191,208,.42)!important;
+  border-radius:22px!important;
+  background:#211923!important;
+  color:#fff0f5!important;
+  box-shadow:0 5px 18px rgba(0,0,0,.42)!important;
+  text-shadow:none!important;
+}
+.quick-nav .nav-launcher-copy strong{
+  color:#fff0f5!important;font-size:13px!important;font-weight:600!important;
+  letter-spacing:.2px!important;text-shadow:none!important;
+}
+.quick-nav .nav-launcher-arrow{color:#f0a9c1!important}
+.quick-nav .nav-panel{
+  background:#211923!important;
+  border:1px solid rgba(243,191,208,.38)!important;
+  box-shadow:0 14px 36px rgba(0,0,0,.5)!important;
+}
+@media(max-width:700px){
+ .quick-nav{top:calc(12px + env(safe-area-inset-top))!important}
+ .quick-nav .nav-launcher{min-height:36px!important;height:36px!important;padding:0 13px!important}
+}
