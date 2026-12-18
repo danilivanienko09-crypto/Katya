@@ -1205,3 +1205,47 @@ html{scroll-padding-top:24px}
   .quick-nav a{padding:8px 9px;font-size:9px}
   body{padding-bottom:64px}
 }
+
+
+/* Redesigned floating navigation dock */
+.quick-nav{
+  position:fixed;z-index:100;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));
+  transform:translateX(-50%);display:flex;align-items:center;justify-content:space-around;
+  gap:4px;width:min(440px,calc(100vw - 28px));padding:7px;
+  border:1px solid rgba(238,190,208,.25);border-radius:24px;
+  background:rgba(31,23,33,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  box-shadow:0 10px 38px rgba(0,0,0,.38)
+}
+.quick-nav a,.dock-more summary{
+  min-width:0;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;padding:7px 5px;border-radius:16px;color:#e9dce3;text-decoration:none;
+  -webkit-tap-highlight-color:transparent
+}
+.quick-nav .dock-link>span,.dock-more summary>span{font-size:20px;line-height:1.1;color:#e8a9bc}
+.quick-nav small,.dock-more summary small{font-size:9px;letter-spacing:.02em;white-space:nowrap}
+.quick-nav a:active,.dock-more summary:active{background:rgba(232,169,188,.15)}
+.dock-more{position:relative;flex:1;min-width:0}
+.dock-more summary{list-style:none;cursor:pointer}
+.dock-more summary::-webkit-details-marker{display:none}
+.dock-menu{
+  position:absolute;right:-5px;bottom:calc(100% + 13px);width:190px;padding:8px;
+  display:flex;flex-direction:column;gap:3px;border:1px solid rgba(238,190,208,.22);
+  border-radius:18px;background:rgba(31,23,33,.96);backdrop-filter:blur(20px);
+  box-shadow:0 10px 35px rgba(0,0,0,.4)
+}
+.dock-menu a{display:block;flex:none;text-align:left;padding:11px 12px;border-radius:11px;
+  font-size:12px;color:#f0e5eb}
+.dock-menu a:active{background:rgba(232,169,188,.17)}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+body{padding-bottom:92px}
+@media(min-width:701px){
+ .quick-nav{bottom:22px}
+}
+@media(max-width:700px){
+ .quick-nav{bottom:calc(8px + env(safe-area-inset-bottom));width:calc(100vw - 24px);gap:2px;padding:6px}
+ .quick-nav a,.dock-more summary{padding:7px 3px}
+ .quick-nav .dock-link>span,.dock-more summary>span{font-size:19px}
+ .quick-nav small,.dock-more summary small{font-size:9px}
+ .dock-menu{width:180px;right:-4px}
+ body{padding-bottom:82px}
+}
