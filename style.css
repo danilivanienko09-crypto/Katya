@@ -322,3 +322,67 @@ body .moments .gallery-note span{color:#edabc4}
  body .moments .memory-wall .gallery-photo:nth-child(9){grid-column:span 3!important;grid-row:span 3!important}
  body .moments .memory-wall .gallery-photo:nth-child(10),body .moments .memory-wall .gallery-photo:nth-child(11){grid-column:span 3!important;grid-row:span 3!important}
 }
+
+
+/* A little animated love story gallery */
+body .moments{position:relative;isolation:isolate;padding-top:50px!important;padding-bottom:125px!important}
+body .moments:before{content:"";position:absolute;z-index:-1;left:50%;top:12%;width:min(95vw,850px);height:75%;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(132,75,111,.16),transparent 68%);pointer-events:none}
+body .moments .section-heading{margin-bottom:24px!important}
+body .moments .section-heading h2 em{ text-shadow:0 0 32px rgba(232,169,188,.15)}
+.gallery-intro{display:flex;align-items:center;justify-content:center;gap:15px;margin:12px auto 28px;color:#d9a8bd;font-size:9px;letter-spacing:4px;text-align:center}
+.gallery-sparkle{font-size:15px;color:#f5c5d7;animation:galleryTwinkle 2.8s ease-in-out infinite}
+.gallery-sparkle:last-child{animation-delay:1.3s}
+body .moments .memory-wall{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-auto-rows:clamp(72px,9vw,112px)!important;grid-auto-flow:dense!important;gap:17px!important;margin-top:0!important;position:relative}
+body .moments .memory-wall:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(transparent,rgba(238,175,199,.3),transparent);pointer-events:none}
+body .moments .memory-wall .gallery-photo{grid-column:span 2!important;grid-row:span 3!important;position:relative!important;display:block!important;width:100%!important;height:100%!important;min-height:0!important;padding:0!important;overflow:hidden!important;border:1px solid rgba(238,183,204,.42)!important;border-radius:8px!important;background:#241b28!important;box-shadow:0 17px 38px rgba(0,0,0,.3),0 0 0 5px rgba(238,183,204,.025)!important;cursor:zoom-in!important;opacity:0;transform:translateY(28px) scale(.975);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1),box-shadow .45s!important}
+body .moments .memory-wall .gallery-photo.is-visible{opacity:1;transform:translateY(0) scale(1)}
+body .moments .memory-wall .gallery-photo:nth-child(1){grid-column:span 4!important;grid-row:span 5!important}
+body .moments .memory-wall .gallery-photo:nth-child(2){grid-column:span 2!important;grid-row:span 4!important;margin-top:28px}
+body .moments .memory-wall .gallery-photo:nth-child(3){grid-column:span 2!important;grid-row:span 4!important;margin-top:-12px}
+body .moments .memory-wall .gallery-photo:nth-child(4){grid-column:span 3!important;grid-row:span 4!important}
+body .moments .memory-wall .gallery-photo:nth-child(5){grid-column:span 3!important;grid-row:span 4!important;margin-top:24px}
+body .moments .memory-wall .gallery-photo:nth-child(6){grid-column:span 2!important;grid-row:span 4!important}
+body .moments .memory-wall .gallery-photo:nth-child(7){grid-column:span 2!important;grid-row:span 4!important;margin-top:22px}
+body .moments .memory-wall .gallery-photo:nth-child(8){grid-column:span 2!important;grid-row:span 4!important}
+body .moments .memory-wall .gallery-photo:nth-child(9){grid-column:span 3!important;grid-row:span 4!important}
+body .moments .memory-wall .gallery-photo:nth-child(10){grid-column:span 3!important;grid-row:span 4!important;margin-top:24px}
+body .moments .memory-wall .gallery-photo:nth-child(11){grid-column:span 6!important;grid-row:span 4!important;width:78%!important;justify-self:center}
+body .moments .memory-wall .gallery-photo img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .7s!important}
+body .moments .memory-wall .gallery-photo:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,rgba(18,11,19,.78));pointer-events:none;opacity:.85}
+body .moments .memory-wall .gallery-photo:before{content:"";position:absolute;z-index:2;inset:8px;border:1px solid rgba(255,255,255,.13);border-radius:5px;pointer-events:none}
+body .moments .memory-wall .gallery-photo:hover{box-shadow:0 22px 48px rgba(0,0,0,.4),0 0 25px rgba(232,169,188,.13)!important;transform:translateY(-5px) scale(1.01)!important}
+body .moments .memory-wall .gallery-photo:hover img{transform:scale(1.07)!important;filter:saturate(1.12)!important}
+body .moments .memory-wall .gallery-heart{z-index:3;right:17px;bottom:13px;color:#ffd2e1;font-size:21px;text-shadow:0 2px 15px #160e18;animation:heartFloat 3s ease-in-out infinite}
+body .moments .memory-wall .gallery-photo:nth-child(odd) .gallery-heart{animation-delay:1s}
+body .moments .gallery-note{margin-top:35px!important;font-family:"Playfair Display",serif!important;font-size:17px!important;font-style:italic!important;letter-spacing:.2px!important;color:#d9b8c6!important}
+body .moments .gallery-note span{color:#edabc4}
+@keyframes galleryTwinkle{0%,100%{opacity:.45;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(45deg)}}
+@keyframes heartFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.lightbox{z-index:100!important;background:rgba(13,8,16,.97)!important;backdrop-filter:blur(14px);padding:60px 48px!important}
+.lightbox img{max-width:min(82vw,1050px)!important;max-height:82vh!important;border:1px solid rgba(238,183,204,.4);border-radius:7px;box-shadow:0 25px 90px rgba(0,0,0,.65),0 0 35px rgba(232,169,188,.1);animation:lightboxIn .35s ease both}
+.lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:35px;line-height:1;cursor:pointer;backdrop-filter:blur(8px)}
+.lightbox-prev{left:18px}.lightbox-next{right:18px}
+.lightbox-count{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);color:#e8c1d0;font-size:11px;letter-spacing:3px}
+@keyframes lightboxIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@media(max-width:700px){
+ body .moments{padding-top:30px!important;padding-bottom:90px!important}
+ .gallery-intro{font-size:8px;letter-spacing:2.5px;margin:8px auto 20px}
+ body .moments .memory-wall{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:clamp(105px,34vw,175px)!important;gap:11px!important}
+ body .moments .memory-wall:before{display:none}
+ body .moments .memory-wall .gallery-photo{grid-column:span 1!important;grid-row:span 2!important;margin:0!important;width:100%!important}
+ body .moments .memory-wall .gallery-photo:nth-child(1){grid-column:span 2!important;grid-row:span 3!important}
+ body .moments .memory-wall .gallery-photo:nth-child(2){grid-column:span 1!important;grid-row:span 2!important;margin-top:0!important}
+ body .moments .memory-wall .gallery-photo:nth-child(3){grid-column:span 1!important;grid-row:span 2!important;margin-top:17px!important}
+ body .moments .memory-wall .gallery-photo:nth-child(4){grid-column:span 1!important;grid-row:span 2!important}
+ body .moments .memory-wall .gallery-photo:nth-child(5){grid-column:span 1!important;grid-row:span 2!important;margin-top:18px!important}
+ body .moments .memory-wall .gallery-photo:nth-child(6){grid-column:span 1!important;grid-row:span 2!important}
+ body .moments .memory-wall .gallery-photo:nth-child(7){grid-column:span 1!important;grid-row:span 2!important;margin-top:16px!important}
+ body .moments .memory-wall .gallery-photo:nth-child(8){grid-column:span 1!important;grid-row:span 2!important}
+ body .moments .memory-wall .gallery-photo:nth-child(9){grid-column:span 1!important;grid-row:span 2!important}
+ body .moments .memory-wall .gallery-photo:nth-child(10){grid-column:span 1!important;grid-row:span 2!important;margin-top:15px!important}
+ body .moments .memory-wall .gallery-photo:nth-child(11){grid-column:span 2!important;grid-row:span 2!important;width:86%!important}
+ .lightbox{padding:55px 12px!important}.lightbox img{max-width:90vw!important;max-height:75vh!important}
+ .lightbox-nav{width:38px;height:38px;font-size:29px;background:rgba(20,12,22,.55)}
+ .lightbox-prev{left:7px}.lightbox-next{right:7px}
+}
+@media(prefers-reduced-motion:reduce){body .moments .memory-wall .gallery-photo,.gallery-heart,.gallery-sparkle{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}}
