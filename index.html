@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=navredesign02">
+  <link rel="stylesheet" href="style.css?v=navsheet01">
 </head>
 <body>
   <div class="grain"></div>
@@ -324,17 +324,27 @@
     <div class="lightbox-count" id="photoCount"></div>
     <img src="images/photo.jpg" alt="Наш момент с Катей" id="lightboxImage">
   </div>
-  <nav class="quick-nav" aria-label="Разделы сайта">
-    <button class="dock-link" type="button" data-target="home"><span class="dock-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10 8.5-7 8.5 7v10a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z"/><path d="M9 21v-7h6v7"/></svg></span><span>Главная</span></button>
-    <button class="dock-link" type="button" data-target="moments"><span class="dock-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></span><span>Фото</span></button>
-    <button class="dock-link" type="button" data-target="puzzle"><span class="dock-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.5 6.7 6.7 2.5-6.7 2.5-2.5 6.7-2.5-6.7-6.7-2.5 6.7-2.5z"/></svg></span><span>Пазл</span></button>
-    <button class="dock-link" type="button" data-target="letter"><span class="dock-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span>Письмо</span></button>
-    <details class="dock-more"><summary><span class="dock-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg></span><span>Ещё</span></summary>
-      <div class="dock-menu"><button type="button" data-target="story">Наша история</button><button type="button" data-target="sky">Звёздное небо</button><button type="button" data-target="little-hug">Объятие</button><button type="button" data-target="heart-game">Сердечки</button><button type="button" data-target="scratch">Маленький секрет</button></div>
-    </details>
+  <nav class="quick-nav" aria-label="Навигация по сайту">
+    <button class="nav-launcher" type="button" aria-expanded="false" aria-controls="navPanel">
+      <span class="nav-launcher-mark">♥</span>
+      <span class="nav-launcher-copy"><small>НАША ВСЕЛЕННАЯ</small><strong>Разделы</strong></span>
+      <span class="nav-launcher-arrow" aria-hidden="true">⌃</span>
+    </button>
+    <div class="nav-panel" id="navPanel" hidden>
+      <div class="nav-panel-head"><span>КУДА ОТПРАВИМСЯ?</span><button class="nav-close" type="button" aria-label="Закрыть меню">×</button></div>
+      <button class="nav-item" type="button" data-target="home"><i>⌂</i><span><b>Главная</b><small>Начало нашей истории</small></span><em>01</em></button>
+      <button class="nav-item" type="button" data-target="moments"><i>♡</i><span><b>Фотографии</b><small>Наши любимые моменты</small></span><em>02</em></button>
+      <button class="nav-item" type="button" data-target="puzzle"><i>✧</i><span><b>Пазл</b><small>Собери наше фото</small></span><em>03</em></button>
+      <button class="nav-item" type="button" data-target="letter"><i>✉</i><span><b>Письмо</b><small>Несколько слов для тебя</small></span><em>04</em></button>
+      <button class="nav-item" type="button" data-target="story"><i>∞</i><span><b>Наша история</b><small>С чего всё началось</small></span><em>05</em></button>
+      <button class="nav-item" type="button" data-target="sky"><i>✦</i><span><b>Звёздное небо</b><small>Маленькие напоминания</small></span><em>06</em></button>
+      <button class="nav-item" type="button" data-target="little-hug"><i>♡</i><span><b>Объятие</b><small>Если захочется тепла</small></span><em>07</em></button>
+      <button class="nav-item" type="button" data-target="heart-game"><i>♥</i><span><b>Сердечки</b><small>Небольшая игра</small></span><em>08</em></button>
+      <button class="nav-item" type="button" data-target="scratch"><i>✧</i><span><b>Маленький секрет</b><small>Там кое-что спрятано</small></span><em>09</em></button>
+    </div>
   </nav>
   <script src="script.js?v=navfix04"></script>
-  <script src="nav.js?v=navfix04"></script>
+  <script src="nav.js?v=navsheet01"></script>
   <script src="heart-game.js?v=touchfix02"></script>
   <script src="scratch.js?v=scratchsilver05"></script>
   
