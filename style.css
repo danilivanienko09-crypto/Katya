@@ -776,3 +776,45 @@ body .moments.section-wrap .photo-gallery.memory-wall.cinema-wall .cinema-frame 
   body .moments.section-wrap .photo-gallery.memory-wall.cinema-wall .cinema-frame .gallery-photo {padding:6px 6px 30px!important}
   body .moments.section-wrap .photo-gallery.memory-wall.cinema-wall .cinema-frame .gallery-photo:after {inset:6px 6px 30px!important}
 }
+
+
+/* CINEMA 16 — clear, tappable photo navigation */
+body .lightbox .lightbox-nav {
+  z-index: 120!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:52px!important;
+  height:52px!important;
+  padding:0!important;
+  border:1px solid rgba(255,220,235,.72)!important;
+  border-radius:50%!important;
+  background:rgba(38,23,36,.88)!important;
+  color:#fff!important;
+  font-size:38px!important;
+  line-height:1!important;
+  opacity:1!important;
+  visibility:visible!important;
+  box-shadow:0 5px 24px rgba(0,0,0,.5),0 0 18px rgba(232,169,188,.18)!important;
+  cursor:pointer!important;
+  -webkit-tap-highlight-color:transparent;
+}
+body .lightbox .lightbox-prev {left: max(14px, env(safe-area-inset-left))!important}
+body .lightbox .lightbox-next {right: max(14px, env(safe-area-inset-right))!important}
+body .lightbox .lightbox-nav:active {background:rgba(160,94,126,.95)!important;transform:translateY(-50%) scale(.94)!important}
+body .lightbox img {max-width: min(76vw,1050px)!important}
+@media(max-width:700px) {
+  body .lightbox {padding:56px 8px 64px!important}
+  body .lightbox img {max-width:94vw!important;max-height:72vh!important}
+  body .lightbox .lightbox-nav {
+    position:fixed!important;
+    top:50%!important;
+    width:42px!important;
+    height:42px!important;
+    font-size:31px!important;
+    background:rgba(35,21,34,.9)!important;
+  }
+  body .lightbox .lightbox-prev {left:8px!important}
+  body .lightbox .lightbox-next {right:8px!important}
+  body .lightbox .lightbox-count {bottom:max(18px,env(safe-area-inset-bottom))!important}
+}
