@@ -245,3 +245,32 @@ if(atmosphere){
     window.setTimeout(() => hearts.replaceChildren(), 2300);
   });
 })();
+
+
+// Draw a random little date ticket.
+(() => {
+  const button = document.getElementById("dateIdeaButton");
+  const ticket = document.getElementById("dateTicket");
+  const output = document.getElementById("dateIdea");
+  if (!button || !ticket || !output) return;
+  const ideas = [
+    "Устроить вечернюю прогулку и купить что-нибудь вкусное по дороге.",
+    "Найти новое уютное место и долго разговаривать обо всём.",
+    "Устроить домашний киносеанс с пледом и любимыми вкусностями.",
+    "Сфотографировать друг друга и сохранить новый общий кадр.",
+    "Съездить туда, где мы ещё ни разу не были.",
+    "Встретить закат вместе и никуда не торопиться.",
+    "Приготовить что-нибудь вместе, даже если получится немного смешно.",
+    "Устроить день без планов: просто быть рядом и делать, что захочется."
+  ];
+  let previous = -1;
+  button.addEventListener("click", () => {
+    let index;
+    do { index = Math.floor(Math.random() * ideas.length); } while (index === previous);
+    previous = index;
+    output.textContent = ideas[index];
+    ticket.classList.remove("is-new");
+    void ticket.offsetWidth;
+    ticket.classList.add("is-new");
+  });
+})();
