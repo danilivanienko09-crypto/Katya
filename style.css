@@ -621,3 +621,12 @@ body .moments .gallery-note{margin-top:42px!important;color:#e6bfd0!important;fo
  .memory-atmosphere>span{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){.memory-atmosphere *, .cinema-heading h2,.cinema-heading:before,.cinema-quote:after{animation:none!important}.cinema-frame,.cinema-quote{opacity:1!important;transform:none!important}}
+
+
+/* SAFETY FIX: never hide the gallery when JavaScript/reveal animation is unavailable */
+.cinema-wall .cinema-frame,
+.cinema-wall .cinema-quote {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
