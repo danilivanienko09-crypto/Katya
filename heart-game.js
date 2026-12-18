@@ -10,7 +10,7 @@
 
     const goal = 5;
     const count = 5;
-    const size = 76;
+    const size = 88;
     let caught = 0;
     let hearts = [];
     let frame = 0;
@@ -31,18 +31,23 @@
         el: button,
         x: Math.random() * area.w,
         y: Math.random() * area.h,
-        vx: (Math.random() < .5 ? -1 : 1) * (1.5 + Math.random() * 1.3),
-        vy: (Math.random() < .5 ? -1 : 1) * (1.1 + Math.random() * 1.4)
+        vx: (Math.random() < .5 ? -1 : 1) * (0.9 + Math.random() * 0.8),
+        vy: (Math.random() < .5 ? -1 : 1) * (0.8 + Math.random() * 0.8)
       };
-      button.addEventListener("pointerdown", (event) => {
-        event.preventDefault();
-        if (caught >= goal) return;
+      let alreadyCaught = false;
+      function catchHeart(event) {
+        if (event) event.preventDefault();
+        if (alreadyCaught || caught >= goal) return;
+        alreadyCaught = true;
         caught += 1;
         score.textContent = "ПОЙМАНО: " + caught + " / " + goal;
         button.remove();
         hearts = hearts.filter(h => h !== item);
         if (caught >= goal) finish();
-      });
+      }
+      button.addEventListener("pointerdown", catchHeart, { passive: false });
+      button.addEventListener("touchstart", catchHeart, { passive: false });
+      button.addEventListener("click", catchHeart);
       layer.appendChild(button);
       hearts.push(item);
       paint(item);
