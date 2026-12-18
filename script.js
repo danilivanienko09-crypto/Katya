@@ -121,6 +121,8 @@ if(atmosphere){
       tile.style.backgroundImage = 'url("' + imageUrl + '")';
       tile.style.backgroundSize = "300% 300%";
       tile.style.backgroundPosition = (sourceX * 50) + "% " + (sourceY * 50) + "%";
+      tile.style.setProperty("--piece-x", (sourceX * 50) + "%");
+      tile.style.setProperty("--piece-y", (sourceY * 50) + "%");
       tile.style.backgroundRepeat = "no-repeat";
       tile.style.visibility = previewOpen ? "hidden" : "visible";
       tile.draggable = false;
