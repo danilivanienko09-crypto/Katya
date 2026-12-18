@@ -179,17 +179,25 @@ if(atmosphere){
 })();
 
 
-// Open the romantic letter from its envelope.
+
+
+// Open the letter when the envelope itself is tapped.
 (() => {
   const envelope=document.getElementById("loveEnvelope");
-  const trigger=document.getElementById("envelopeOpen");
-  if(!envelope||!trigger)return;
-  trigger.addEventListener("click",()=>{
+  if(!envelope)return;
+  const open=()=>{
+    if(envelope.classList.contains("is-open"))return;
     envelope.classList.add("is-open");
-    trigger.setAttribute("aria-expanded","true");
-    trigger.textContent="Письмо для тебя ♥";
+    envelope.setAttribute("aria-expanded","true");
+    envelope.setAttribute("aria-label","Письмо открыто");
     window.setTimeout(()=>{
       envelope.scrollIntoView({behavior:"smooth",block:"center"});
-    },450);
+    },650);
+  };
+  envelope.addEventListener("click",open);
+  envelope.addEventListener("keydown",(event)=>{
+    if(event.key==="Enter"||event.key===" "){
+      event.preventDefault();open();
+    }
   });
 })();
