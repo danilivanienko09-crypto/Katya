@@ -1922,3 +1922,20 @@ html{scroll-padding-top:12px!important}
  .quick-nav{top:calc(12px + env(safe-area-inset-top))!important}
  .quick-nav .nav-launcher{min-height:36px!important;height:36px!important;padding:0 13px!important}
 }
+
+
+/* Catch the hug — interactive mini game */
+.hug-game-score{margin:22px 0 10px;color:var(--pink);font:700 10px "DM Sans",sans-serif;letter-spacing:2px}
+.hug-game-arena{position:relative;width:min(560px,100%);height:230px;margin:0 auto;border:1px solid rgba(243,191,208,.2);border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at center,rgba(232,169,188,.12),rgba(25,18,27,.24) 72%);touch-action:pan-y}
+.hug-catcher{position:absolute;left:50%;top:50%;width:82px;height:82px;display:grid;place-items:center;border:1px solid rgba(255,220,232,.65);border-radius:50%;background:radial-gradient(circle at 35% 25%,#f8d5e0,#b85e83 78%);color:#fff;font-size:48px;line-height:1;box-shadow:0 0 24px rgba(232,169,188,.55),inset 0 2px 8px rgba(255,255,255,.5);transform:translate(-50%,-50%);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;animation:hugCatchPulse 1s ease-in-out infinite alternate;z-index:2}
+.hug-catcher[hidden],.hug-game-result[hidden]{display:none!important}
+.hug-catcher:active{scale:.86}
+.hug-game-result{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px;background:radial-gradient(circle,rgba(105,54,78,.95),rgba(30,21,32,.97));color:var(--cream);text-align:center;z-index:3;animation:hugResultIn .55s ease both}
+.hug-game-result strong{font:italic 34px "Playfair Display",Georgia,serif;color:#f5c2d4}
+.hug-game-result>span:last-child{max-width:330px;font:italic 16px/1.65 "Playfair Display",Georgia,serif;color:#f4dce5}
+.hug-result-heart{font-size:48px;color:#f3bfd0;filter:drop-shadow(0 0 14px rgba(243,191,208,.8));animation:hugResultBeat .8s ease-in-out infinite alternate}
+@keyframes hugCatchPulse{from{box-shadow:0 0 12px rgba(232,169,188,.35),inset 0 2px 8px rgba(255,255,255,.4)}to{box-shadow:0 0 30px rgba(232,169,188,.8),inset 0 2px 8px rgba(255,255,255,.65)}}
+@keyframes hugResultIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+@keyframes hugResultBeat{from{transform:scale(.92)}to{transform:scale(1.12)}}
+@media(max-width:600px){.hug-game-arena{height:205px;border-radius:14px}.hug-catcher{width:74px;height:74px;font-size:43px}.hug-game-result strong{font-size:29px}.hug-game-result>span:last-child{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.hug-catcher,.hug-game-result,.hug-result-heart{animation:none!important}}
