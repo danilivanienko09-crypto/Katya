@@ -1,43 +1,36 @@
 (() => {
   const nav = document.querySelector(".quick-nav");
   if (!nav) return;
+  const launcher = nav.querySelector(".nav-launcher");
+  const panel = nav.querySelector(".nav-panel");
+  const closeButton = nav.querySelector(".nav-close");
+  if (!launcher || !panel) return;
 
-  const closeMenus = () => {
-    nav.querySelectorAll(".dock-more[open]").forEach(menu => { menu.open = false; });
-  };
-
-  function go(control, event) {
-    if (!control || !nav.contains(control)) return;
-    const id = control.getAttribute("data-target");
-    const section = id && document.getElementById(id);
-    if (!section) return;
-
-    if (event) {
-      event.preventDefault();
-      event.stopPropagation();
-      event.stopImmediatePropagation();
-    }
-
-    nav.querySelectorAll(".dock-link").forEach(button => {
-      button.classList.toggle("active", button === control);
-    });
-    closeMenus();
-
-    // Calculate the page position explicitly; this is more reliable than
-    // scrollIntoView for a fixed dock in iOS Safari.
-    const top = section.getBoundingClientRect().top + window.pageYOffset - 12;
-    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  function setOpen(open) {
+    panel.hidden = !open;
+    nav.classList.toggle("menu-open", open);
+    launcher.setAttribute("aria-expanded", String(open));
   }
+  launcher.addEventListener("click", () => setOpen(panel.hidden));
+  if (closeButton) closeButton.addEventListener("click", () => setOpen(false));
 
-  // Capture the click before gallery/photo handlers can receive it.
-  document.addEventListener("click", event => {
-    const control = event.target && event.target.closest
-      ? event.target.closest(".quick-nav [data-target]")
-      : null;
-    if (control) go(control, event);
-  }, true);
+  nav.addEventListener("click", event => {
+    const item = event.target.closest(".nav-item[data-target]");
+    if (!item || !nav.contains(item)) return;
+    const section = document.getElementById(item.dataset.target);
+    if (!section) return;
+    event.preventDefault();
+    event.stopPropagation();
+    nav.querySelectorAll(".nav-item").forEach(link => link.classList.toggle("active", link === item));
+    setOpen(false);
+    const top = section.getBoundingClientRect().top + window.pageYOffset - 14;
+    window.scrollTo({top: Math.max(0, top), behavior: "smooth"});
+  });
 
   document.addEventListener("click", event => {
-    if (!nav.contains(event.target)) closeMenus();
-  }, false);
+    if (!nav.contains(event.target)) setOpen(false);
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") setOpen(false);
+  });
 })();
