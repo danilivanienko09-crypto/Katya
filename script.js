@@ -246,25 +246,3 @@ if(atmosphere){
   });
 })();
 
-
-
-
-
-/* Explicit navigation: no hash links and no accidental gallery click-through */
-document.addEventListener("DOMContentLoaded", () => {
-  const nav = document.querySelector(".quick-nav");
-  if (!nav) return;
-  nav.addEventListener("click", event => {
-    const control = event.target.closest("[data-target]");
-    if (!control || !nav.contains(control)) return;
-    event.preventDefault();
-    event.stopPropagation();
-    const targetId = control.getAttribute("data-target");
-    const section = document.getElementById(targetId);
-    if (!section) return;
-    nav.querySelectorAll(".dock-link").forEach(item => item.classList.toggle("active", item === control));
-    const more = control.closest(".dock-more");
-    if (more) more.open = false;
-    section.scrollIntoView({behavior:"smooth",block:"start"});
-  }, true);
-});
