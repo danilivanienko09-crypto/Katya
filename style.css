@@ -1398,3 +1398,32 @@ body .moments .cinema-wall .gallery-photo img{
     object-fit:cover!important;
   }
 }
+
+
+/* Restore the gentle Polaroid tilt on mobile without jagged frame edges */
+@media (max-width:700px) {
+  body .moments .cinema-wall {
+    padding-left:7vw!important;
+    padding-right:7vw!important;
+  }
+  body .moments .cinema-wall .cinema-frame,
+  body .moments .cinema-wall .cinema-frame:nth-child(n) {
+    flex:0 0 86vw!important;
+    width:86vw!important;
+    max-width:390px!important;
+    transform:translate3d(0,0,0) rotate(-0.7deg)!important;
+    -webkit-transform:translate3d(0,0,0) rotate(-0.7deg)!important;
+    transform-origin:50% 50%!important;
+    -webkit-backface-visibility:hidden!important;
+    backface-visibility:hidden!important;
+  }
+  body .moments .cinema-wall .cinema-frame:nth-child(even) {
+    transform:translate3d(0,0,0) rotate(0.7deg)!important;
+    -webkit-transform:translate3d(0,0,0) rotate(0.7deg)!important;
+  }
+  body .moments .cinema-wall .gallery-photo {
+    border-radius:12px!important;
+    overflow:hidden!important;
+    -webkit-mask-image:-webkit-radial-gradient(white,black);
+  }
+}
