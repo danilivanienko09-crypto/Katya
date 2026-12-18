@@ -249,39 +249,3 @@ if(atmosphere){
 
 
 
-// Catch five hearts: each tap moves the heart to a new spot.
-(() => {
-  const stage = document.getElementById("heartGameStage");
-  const heart = document.getElementById("catchHeart");
-  const score = document.getElementById("heartGameScore");
-  const win = document.getElementById("heartGameWin");
-  const reset = document.getElementById("heartGameReset");
-  if (!stage || !heart || !score || !win || !reset) return;
-  let caught = 0;
-  function moveHeart() {
-    const x = 12 + Math.random() * 76;
-    const y = 18 + Math.random() * 64;
-    heart.style.left = x + "%";
-    heart.style.top = y + "%";
-  }
-  function restart() {
-    caught = 0;
-    score.textContent = "ПОЙМАНО: 0 / 5";
-    win.hidden = true;
-    heart.hidden = false;
-    heart.style.left = "50%";
-    heart.style.top = "50%";
-  }
-  heart.addEventListener("click", () => {
-    caught++;
-    score.textContent = "ПОЙМАНО: " + caught + " / 5";
-    if (caught >= 5) {
-      heart.hidden = true;
-      win.hidden = false;
-    } else {
-      moveHeart();
-    }
-  });
-  reset.addEventListener("click", restart);
-  restart();
-})();
