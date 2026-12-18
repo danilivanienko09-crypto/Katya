@@ -1,7 +1,7 @@
 (() => {
   const nav = document.querySelector(".quick-nav");
-  if (!nav || nav.dataset.ready === "v4") return;
-  nav.dataset.ready = "v4";
+  if (!nav || nav.dataset.ready === "v5") return;
+  nav.dataset.ready = "v5";
 
   const launcher = nav.querySelector(".nav-launcher");
   const panel = nav.querySelector(".nav-panel");
@@ -9,9 +9,6 @@
   const items = [...nav.querySelectorAll(".nav-item[data-target]")];
   if (!launcher || !panel || !label) return;
 
-  // Resolve targets at click time by their exact IDs. Do not derive a target
-  // from a sorted offsetTop list: offsetTop can be relative to different
-  // offset parents and can send taps to the wrong section.
   function closeMenu() {
     panel.hidden = true;
     launcher.setAttribute("aria-expanded", "false");
@@ -21,8 +18,7 @@
   function setCurrent(targetId) {
     const current = items.find(item => item.dataset.target === targetId);
     if (!current) return;
-    const name = current.querySelector("b")?.textContent.trim() || "Раздел";
-    label.textContent = name;
+    label.textContent = current.querySelector("b")?.textContent.trim() || "Раздел";
     items.forEach(item => {
       const active = item === current;
       item.classList.toggle("active", active);
@@ -40,21 +36,33 @@
     nav.classList.toggle("menu-open", open);
   });
 
-  items.forEach(item => {
-    item.addEventListener("click", event => {
-      event.preventDefault();
-      event.stopPropagation();
-      const targetId = item.dataset.target;
-      const section = document.getElementById(targetId);
-      if (!section) return;
+  // Handle section selection once, at the navigation container. This avoids
+  // iOS Safari treating the first tap as a panel interaction instead of a link.
+  nav.addEventListener("click", event => {
+    const item = event.target.closest(".nav-item[data-target]");
+    if (!item || !nav.contains(item)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
 
-      closeMenu();
+    const targetId = item.dataset.target;
+    const section = document.getElementById(targetId);
+    if (!section) return;
+
+    setCurrent(targetId);
+    closeMenu();
+    history.replaceState(null, "", "#" + targetId);
+
+    // Wait for the menu's hidden state to be applied before calculating the
+    // destination. Use the document coordinate, rather than scrollIntoView,
+    // which can be unreliable with nested/overflowing panels on iOS.
+    requestAnimationFrame(() => {
+      const top = window.scrollY + section.getBoundingClientRect().top - 14;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      // Keep the selected destination if scroll events arrive during animation.
       setCurrent(targetId);
-      // Scroll to the exact element selected by this menu item.
-      section.scrollIntoView({ behavior: "smooth", block: "start" });
-      history.replaceState(null, "", "#" + targetId);
     });
-  });
+  }, true);
 
   document.addEventListener("click", event => {
     if (!nav.contains(event.target)) closeMenu();
