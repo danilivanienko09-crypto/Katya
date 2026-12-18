@@ -222,3 +222,31 @@ h1 em, h2 em { color: var(--pink); font-weight: 500; }
     #211923!important;
 }
 @media(max-width:700px){.star-sky{height:310px!important;margin:24px auto 8px!important}}
+
+
+/* Absolutely no panel, oval, or pill behind the star field or name */
+.sky-section,
+main .sky-section{
+  background:var(--bg)!important;
+  background-image:none!important;
+}
+.sky-section .star-sky{
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+.sky-section .sky-constellation,
+.sky-section .sky-constellation span{
+  display:inline!important;
+  padding:0!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+}
