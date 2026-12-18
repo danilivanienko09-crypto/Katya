@@ -42,7 +42,7 @@
       let clear=0, total=0;
       for(let i=3;i<data.length;i+=4){total++;if(data[i]<80)clear++;}
       const progress = clear / total;
-      if(progress > .72 && !revealed){revealed=true;status.textContent="Сюрприз открыт. Это послание только для тебя ♥";}
+      if(progress > .985 && !revealed){revealed=true;status.textContent="Сюрприз открыт. Это послание только для тебя ♥";}
       else if(progress > .38 && !revealed){status.textContent="Ещё немного — ты почти открыла сюрприз ♥";}
     }
     canvas.addEventListener("pointerdown",e=>{drawing=true;canvas.setPointerCapture(e.pointerId);scratch(e);e.preventDefault();});
