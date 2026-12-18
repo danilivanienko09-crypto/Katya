@@ -1014,10 +1014,10 @@ body .lightbox .lightbox-next {right:8px!important}
 .heart-game-copy{max-width:440px;margin:0 auto;color:var(--muted);font-size:13px;line-height:1.9}
 .heart-game-score{margin:27px 0 12px;color:var(--pink);font-size:9px;font-weight:700;letter-spacing:2px}
 .heart-game-stage{position:relative;width:min(760px,100%);height:520px;min-height:420px;margin:0 auto;overflow:hidden;border:1px solid rgba(243,191,208,.16);background:radial-gradient(ellipse at center,rgba(232,169,188,.07),transparent 70%)}
-.catch-heart{position:absolute;left:50%;top:50%;width:58px;height:58px;transform:translate(-50%,-50%);border:0;background:transparent;color:#f3bfd0;font-size:43px;line-height:1;cursor:pointer;filter:drop-shadow(0 0 10px rgba(243,191,208,.65));transition:left .2s ease,top .2s ease,transform .2s ease;animation:catchPulse 1.15s ease-in-out infinite alternate}
-.catch-heart:active{transform:translate(-50%,-50%) scale(.78)}
-.heart-game-win[hidden]{display:none!important}\n.heart-game-win{position:absolute;inset:0;display:grid;place-items:center;padding:25px;color:var(--pink-bright);font:italic 24px/1.5 "Playfair Display",serif;background:rgba(33,25,35,.92)}
+.catch-hearts{position:absolute;inset:0;overflow:hidden;touch-action:pan-y}
+.catch-heart{position:absolute;display:grid;place-items:center;width:58px;height:58px;padding:0;border:0;background:transparent;color:#f3bfd0;font-size:43px;line-height:1;cursor:pointer;touch-action:manipulation;filter:drop-shadow(0 0 10px rgba(243,191,208,.7));animation:catchPulse 1.15s ease-in-out infinite alternate;z-index:2}
+.catch-heart:active{scale:.82}
 .heart-game-reset{margin-top:20px;padding:11px 20px;border:1px solid rgba(243,191,208,.4);border-radius:24px;background:transparent;color:var(--cream);font:500 10px "DM Sans",sans-serif;letter-spacing:1px;cursor:pointer}
 .heart-game-reset:hover{background:rgba(232,169,188,.12)}
 @keyframes catchPulse{from{filter:drop-shadow(0 0 5px rgba(243,191,208,.4))}to{filter:drop-shadow(0 0 15px rgba(243,191,208,.95))}}
-@media(max-width:600px){.heart-game-section{padding-bottom:95px}.heart-game-card{padding:55px 16px 42px}.heart-game-stage{height:470px;min-height:420px}}
+@media(max-width:600px){.heart-game-section{padding-bottom:95px}.heart-game-card{padding:55px 16px 42px}.heart-game-stage{height:470px;min-height:420px}.catch-heart{width:64px;height:64px;font-size:48px}.heart-game-win{font-size:clamp(23px,6vw,29px);padding:24px}}
