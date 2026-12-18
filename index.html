@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=compact02">
+  <link rel="stylesheet" href="style.css?v=navredesign01">
 </head>
 <body>
   <div class="grain"></div>
@@ -324,7 +324,22 @@
     <div class="lightbox-count" id="photoCount"></div>
     <img src="images/photo.jpg" alt="Наш момент с Катей" id="lightboxImage">
   </div>
-  <nav class="quick-nav" aria-label="Быстрая навигация"><a href="#moments">Фото</a><a href="#game">Пазл</a><a href="#sky">Звёзды</a><a href="#scratch">Секрет</a><a href="#letter">Письмо</a></nav>
+  <nav class="quick-nav" aria-label="Навигация по сайту">
+    <a class="dock-link" href="#home"><span>⌂</span><small>Главная</small></a>
+    <a class="dock-link" href="#moments"><span>♡</span><small>Фото</small></a>
+    <a class="dock-link" href="#game"><span>✧</span><small>Пазл</small></a>
+    <a class="dock-link" href="#letter"><span>✉</span><small>Письмо</small></a>
+    <details class="dock-more">
+      <summary><span>···</span><small>Ещё</small></summary>
+      <div class="dock-menu">
+        <a href="#story">Наша история</a>
+        <a href="#sky">Звёздное небо</a>
+        <a href="#little-hug">Объятие</a>
+        <a href="#heart-game">Сердечки</a>
+        <a href="#scratch">Маленький секрет</a>
+      </div>
+    </details>
+  </nav>
   <script src="script.js?v=heartgame08"></script>
   <script src="heart-game.js?v=touchfix02"></script>
   <script src="scratch.js?v=scratchsilver05"></script>
