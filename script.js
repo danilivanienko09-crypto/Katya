@@ -636,19 +636,77 @@ if(atmosphere){
   resize();hud();
 })();
 
+/* Memory pairs */
+(() => {
+  const grid=document.getElementById("memoryGrid"),reset=document.getElementById("memoryReset");
+  if(!grid||!reset)return;
+  const symbols=["💗","🌙","🌷","⭐","🧸","🍓"];
+  let first=null,lock=false,moves=0,pairs=0;
+  const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+  function start(){
+    first=null;lock=false;moves=0;pairs=0;
+    document.getElementById("memoryMoves").textContent="0";
+    document.getElementById("memoryPairs").textContent="0 / 6";
+    document.getElementById("memoryStatus").textContent="Ищи одинаковые карточки ♥";
+    grid.innerHTML="";
+    shuffle([...symbols,...symbols]).forEach((symbol,index)=>{
+      const b=document.createElement("button");b.type="button";b.className="memory-card";b.textContent="？";b.setAttribute("aria-label","Закрытая карточка "+(index+1));
+      b.dataset.symbol=symbol;
+      b.addEventListener("click",()=>{
+        if(lock||b.classList.contains("is-open")||b.classList.contains("is-matched"))return;
+        b.textContent=symbol;b.classList.add("is-open");b.setAttribute("aria-label",symbol);
+        if(!first){first=b;return;}
+        moves++;document.getElementById("memoryMoves").textContent=String(moves);
+        if(first.dataset.symbol===b.dataset.symbol){
+          first.classList.add("is-matched");b.classList.add("is-matched");first.disabled=true;b.disabled=true;first=null;pairs++;
+          document.getElementById("memoryPairs").textContent=pairs+" / 6";
+          if(pairs===6)document.getElementById("memoryStatus").textContent="Ура! Все пары найдены за "+moves+" ходов. Ты умница ♥";
+        }else{
+          lock=true;const previous=first;first=null;
+          setTimeout(()=>{[previous,b].forEach(x=>{x.classList.remove("is-open");x.textContent="？";x.setAttribute("aria-label","Закрытая карточка");});lock=false;},700);
+        }
+      });
+      grid.appendChild(b);
+    });
+  }
+  reset.addEventListener("click",start);start();
+})();
+
+/* 15 seconds of love */
+(() => {
+  const start=document.getElementById("clickStart"),heart=document.getElementById("clickHeart");
+  if(!start||!heart)return;
+  const timeNode=document.getElementById("clickTime"),scoreNode=document.getElementById("clickScore"),bestNode=document.getElementById("clickBest"),message=document.getElementById("clickMessage");
+  let time=15,score=0,timer=null,active=false,best=0;
+  try{best=Number(localStorage.getItem("katya-click-love-best"))||0;}catch(e){}
+  bestNode.textContent=String(best);
+  function finish(){
+    active=false;clearInterval(timer);heart.disabled=true;start.disabled=false;start.textContent="Ещё раз ♥";
+    if(score>best){best=score;bestNode.textContent=String(best);try{localStorage.setItem("katya-click-love-best",String(best));}catch(e){}}
+    message.textContent="Время! Ты отправила "+score+" поцелуев. "+(score>=best?"Новый рекорд! ":"")+"♥";
+  }
+  start.addEventListener("click",()=>{
+    if(active)return;time=15;score=0;active=true;heart.disabled=false;start.disabled=true;
+    timeNode.textContent="15";scoreNode.textContent="0";message.textContent="Поехали! Быстрее, быстрее ♥";start.textContent="Игра идёт…";
+    timer=setInterval(()=>{time--;timeNode.textContent=String(time);if(time<=0)finish();},1000);
+  });
+  heart.addEventListener("click",()=>{
+    if(!active)return;score++;scoreNode.textContent=String(score);
+    heart.style.transform="scale(.9)";setTimeout(()=>{heart.style.transform="";},80);
+  });
+})();
+
 /* Games hub tab switching */
 (() => {
-  const rain=document.getElementById("heart-rain"),dash=document.getElementById("love-dash");
-  const tabRain=document.getElementById("tabRain"),tabDash=document.getElementById("tabDash");
-  if(!rain||!dash||!tabRain||!tabDash)return;
-  function show(which){
-    const isRain=which==="rain";
-    rain.hidden=!isRain;dash.hidden=isRain;
-    tabRain.classList.toggle("is-active",isRain);tabDash.classList.toggle("is-active",!isRain);
-    tabRain.setAttribute("aria-selected",String(isRain));tabDash.setAttribute("aria-selected",String(!isRain));
+  const ids=["heart-rain","love-dash","love-memory","heart-click"];
+  const tabs=["tabRain","tabDash","tabMemory","tabClick"].map(id=>document.getElementById(id));
+  const panels=ids.map(id=>document.getElementById(id));
+  if(tabs.some(x=>!x)||panels.some(x=>!x))return;
+  function show(index){
+    panels.forEach((panel,i)=>panel.hidden=i!==index);
+    tabs.forEach((tab,i)=>{tab.classList.toggle("is-active",i===index);tab.setAttribute("aria-selected",String(i===index));});
     requestAnimationFrame(()=>window.dispatchEvent(new Event("resize")));
   }
-  tabRain.addEventListener("click",()=>show("rain"));
-  tabDash.addEventListener("click",()=>show("dash"));
-  show("rain");
+  tabs.forEach((tab,i)=>tab.addEventListener("click",()=>show(i)));
+  show(0);
 })();
