@@ -2060,3 +2060,21 @@ html{scroll-padding-top:12px!important}
 .games-content>.arcade-section[hidden]{display:none}
 .games-content>.arcade-section .section-kicker{display:none}
 @media(max-width:600px){.games-hub{padding-top:24px}.games-switcher{gap:5px;margin-bottom:16px}.games-tab{padding:11px 8px;font-size:11px}}
+
+
+/* Two extra games */
+.mini-game-card{text-align:center}
+.mini-hud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:20px 0}
+.mini-hud>div{padding:12px 7px;border:1px solid rgba(243,191,208,.2);border-radius:16px;background:rgba(255,255,255,.035);display:flex;flex-direction:column;gap:6px;align-items:center}
+.mini-hud small{font:700 9px "DM Sans",sans-serif;letter-spacing:1.3px;color:#bda6b6}
+.mini-hud strong{font:700 22px "DM Sans",sans-serif;color:#f3bfd0;font-variant-numeric:tabular-nums}
+.memory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:440px;margin:18px auto}
+.memory-card{aspect-ratio:1;border:1px solid rgba(243,191,208,.35);border-radius:17px;background:linear-gradient(145deg,#56364f,#2b1d30);color:#f8dce8;font-size:clamp(25px,7vw,38px);box-shadow:0 6px 16px rgba(0,0,0,.16);cursor:pointer;touch-action:manipulation;transition:transform .18s,background .18s}
+.memory-card:active{transform:scale(.95)}
+.memory-card.is-open,.memory-card.is-matched{background:linear-gradient(145deg,#f0c1d1,#c47e9c);color:#44283a}
+.memory-card.is-matched{opacity:.7;cursor:default}
+.click-game-area{min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:10px auto}
+.click-heart{width:142px;height:142px;border:1px solid rgba(255,230,240,.55);border-radius:50%;background:radial-gradient(circle at 35% 28%,#ffdce8,#d979a0 70%);color:#fff3f7;font-size:76px;text-shadow:0 5px 16px rgba(111,38,72,.28);box-shadow:0 10px 35px rgba(221,133,166,.25);cursor:pointer;touch-action:manipulation;transition:transform .08s}
+.click-heart:active:not(:disabled){transform:scale(.91)}
+.click-heart:disabled{opacity:.65;cursor:default}
+@media(max-width:600px){.memory-grid{gap:7px}.memory-card{border-radius:12px}.mini-hud{gap:6px}.mini-hud>div{padding:10px 4px}.mini-hud small{font-size:8px}.mini-hud strong{font-size:19px}}
