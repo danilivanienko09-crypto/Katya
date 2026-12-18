@@ -247,12 +247,17 @@
         <h2>Поймай моё<br><em>объятие.</em></h2>
         <p class="hug-copy">Лови убегающее объятие! Поймай его пять раз — и получишь кое-что от меня ♥</p>
         <div class="hug-game-score" id="hugGameScore" aria-live="polite">ПОЙМАНО: 0 / 5</div>
-        <div class="hug-game-arena" id="hugGameArena">
+        <div class="hug-progress" id="hugProgress" aria-label="Прогресс игры">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="hug-game-arena" id="hugGameArena" aria-label="Игровое поле">
+          <p class="hug-arena-hint" id="hugArenaHint">Нажми «Начать игру» — и лови объятие</p>
+          <div class="hug-countdown" id="hugCountdown" hidden aria-live="assertive"></div>
           <button class="hug-catcher" id="hugCatcher" type="button" aria-label="Поймать объятие" hidden>♡</button>
           <div class="hug-game-result" id="hugGameResult" hidden>
             <span class="hug-result-heart">♥</span>
             <strong>Поймала!</strong>
-            <span>Крепко-крепко обнимаю тебя. Даже если сейчас не рядом.</span>
+            <span>Если бы я был рядом, уже крепко-крепко обнял бы тебя. А пока отправляю это объятие через экран. ♥</span>
           </div>
         </div>
         <button class="hug-button" id="hugButton" type="button"><span aria-hidden="true">♥</span> Начать игру</button>
