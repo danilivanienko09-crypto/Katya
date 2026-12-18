@@ -1003,3 +1003,24 @@ body .lightbox .lightbox-next {right:8px!important}
 .hug-particle{position:absolute;bottom:25%;left:50%;color:#f3bfd0;font-size:20px;animation:hugFloat 1.8s ease-out forwards;filter:drop-shadow(0 0 8px rgba(243,191,208,.55))}
 @keyframes hugFloat{0%{opacity:0;transform:translate(-50%,10px) scale(.5)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--drift)), -150px) rotate(var(--turn)) scale(1.25)}}
 @media(max-width:600px){.hug-section{padding-bottom:95px}.hug-card{padding:62px 20px 46px}.hug-copy{font-size:13px}}
+
+
+/* A little date ticket generator */
+.date-idea-section{padding:0 0 135px}
+.date-idea-card{position:relative;text-align:center;padding:72px 24px 64px;overflow:hidden;border:1px solid rgba(232,169,188,.23);background:radial-gradient(ellipse at 50% 5%,rgba(176,105,139,.18),transparent 58%),linear-gradient(145deg,rgba(255,255,255,.025),rgba(232,169,188,.045))}
+.date-idea-card h2{font-size:clamp(39px,5.8vw,64px);line-height:1.12;margin:12px 0 18px}
+.date-idea-intro{max-width:460px;margin:0 auto;color:var(--muted);font-size:13px;line-height:1.9}
+.date-ticket{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;width:min(470px,100%);min-height:190px;margin:34px auto 0;padding:34px 25px;border:1px dashed rgba(232,169,188,.58);background:linear-gradient(120deg,rgba(243,191,208,.09),rgba(255,255,255,.025));box-shadow:0 18px 45px rgba(0,0,0,.14);transition:transform .35s,background .35s}
+.date-ticket:before,.date-ticket:after{content:"";position:absolute;top:50%;width:24px;height:24px;border-radius:50%;background:var(--bg);transform:translateY(-50%)}
+.date-ticket:before{left:-13px}.date-ticket:after{right:-13px}
+.date-ticket.is-new{animation:ticketArrive .55s cubic-bezier(.2,.8,.2,1)}
+.ticket-stamp{position:absolute;right:18px;top:13px;color:rgba(243,191,208,.5);font:italic 17px "Playfair Display",serif;transform:rotate(8deg)}
+.ticket-stamp i{color:var(--pink);font-style:normal}
+.ticket-label,.ticket-foot{color:var(--pink);font-size:8px;letter-spacing:2px}
+.date-ticket strong{max-width:340px;color:var(--cream);font:500 clamp(21px,3vw,29px)/1.3 "Playfair Display",serif}
+.ticket-foot{color:#a995a0;font-size:7px;letter-spacing:1.4px}
+.date-idea-button{display:inline-flex;align-items:center;gap:15px;margin-top:27px;padding:14px 23px;border:1px solid rgba(243,191,208,.5);border-radius:30px;background:rgba(232,169,188,.1);color:var(--cream);font:600 11px "DM Sans",sans-serif;letter-spacing:1px;cursor:pointer;transition:.25s}
+.date-idea-button:hover{transform:translateY(-3px);background:rgba(232,169,188,.2)}
+.date-idea-button span{color:var(--pink);font-size:16px}
+@keyframes ticketArrive{0%{opacity:.35;transform:translateY(12px) scale(.97)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){.date-idea-section{padding-bottom:95px}.date-idea-card{padding:58px 18px 48px}.date-ticket{min-height:180px;padding:32px 18px}.ticket-stamp{right:12px;top:10px}}
