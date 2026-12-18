@@ -118,3 +118,17 @@ document.addEventListener("keydown", (event) => {
   });
   shuffle();
 })();
+
+// Interactive starry sky: every star reveals a small message.
+(() => {
+  const sky = document.querySelector(".star-sky");
+  const output = document.getElementById("starMessage");
+  if (!sky || !output) return;
+  sky.addEventListener("click", (event) => {
+    const star = event.target.closest(".sky-star");
+    if (!star) return;
+    output.textContent = star.dataset.message;
+    sky.querySelectorAll(".sky-star").forEach(item => item.classList.remove("chosen"));
+    star.classList.add("chosen");
+  });
+})();
