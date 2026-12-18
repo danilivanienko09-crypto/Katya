@@ -62,7 +62,7 @@ h1 em, h2 em { color: var(--pink); font-weight: 500; }
 .timeline-item h3 { font-family: "Playfair Display", serif; font-weight: 500; font-size: 25px; margin-bottom: 9px; }
 .timeline-item p { color: var(--muted); font-size: 13px; line-height: 1.8; }
 .timeline-item.future .timeline-dot { background: transparent; border: 1px solid var(--pink); box-shadow: none; }
-.counter-section { padding-top: 130px; padding-bottom: 130px; }
+.counter-section { padding-top: 48px; padding-bottom: 90px; }
 .counter-card { text-align: center; padding: 65px 25px; border: 1px solid var(--line); background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(232,169,188,.035)); }
 .counter-card h2 { margin: 25px 0 40px; font-size: clamp(36px, 5vw, 55px); }
 .counter { display: flex; justify-content: center; gap: clamp(16px, 4vw, 55px); flex-wrap: wrap; }
@@ -108,7 +108,7 @@ h1 em, h2 em { color: var(--pink); font-weight: 500; }
   .main-photo { max-height: 560px; }
   .timeline-section { padding: 95px 0; }
   .timeline { margin-top: 45px; }
-  .counter-section { padding-top: 90px; padding-bottom: 90px; }
+  .counter-section { padding-top: 24px; padding-bottom: 90px; }
   .counter-card { padding: 45px 14px; }
   .counter { gap: 24px 18px; }
   .counter div { min-width: 68px; }
