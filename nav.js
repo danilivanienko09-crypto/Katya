@@ -1,7 +1,7 @@
 (() => {
   const nav = document.querySelector(".quick-nav");
-  if (!nav || nav.dataset.ready === "v6") return;
-  nav.dataset.ready = "v6";
+  if (!nav || nav.dataset.ready === "v7") return;
+  nav.dataset.ready = "v7";
 
   const launcher = nav.querySelector(".nav-launcher");
   const panel = nav.querySelector(".nav-panel");
@@ -36,33 +36,14 @@
     nav.classList.toggle("menu-open", open);
   });
 
-  // Handle section selection once, at the navigation container. This avoids
-  // iOS Safari treating the first tap as a panel interaction instead of a link.
+  // Use native anchor navigation to avoid custom scroll conflicts on iOS Safari.
   nav.addEventListener("click", event => {
     const item = event.target.closest(".nav-item[data-target]");
     if (!item || !nav.contains(item)) return;
-    event.preventDefault();
-    event.stopPropagation();
-    event.stopImmediatePropagation();
-
     const targetId = item.dataset.target;
-    const section = document.getElementById(targetId);
-    if (!section) return;
-
-    navigationTarget = targetId;
+    if (!document.getElementById(targetId)) return;
     setCurrent(targetId);
-    closeMenu();
-    history.replaceState(null, "", "#" + targetId);
-
-    // Wait for the menu's hidden state to be applied before calculating the
-    // destination. Use the document coordinate, rather than scrollIntoView,
-    // which can be unreliable with nested/overflowing panels on iOS.
-    requestAnimationFrame(() => {
-      const top = window.scrollY + section.getBoundingClientRect().top - 14;
-      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-      // Keep the selected destination if scroll events arrive during animation.
-      setCurrent(targetId);
-    });
+    requestAnimationFrame(closeMenu);
   }, true);
 
   document.addEventListener("click", event => {
@@ -73,21 +54,12 @@
   });
 
   let ticking = false;
-  let navigationTarget = null;
   function syncOnScroll() {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => {
       ticking = false;
       const marker = Math.min(220, Math.max(100, window.innerHeight * 0.28));
-      if (navigationTarget) {
-        const destination = document.getElementById(navigationTarget);
-        if (destination && destination.getBoundingClientRect().top > marker + 2) {
-          setCurrent(navigationTarget);
-          return;
-        }
-        navigationTarget = null;
-      }
       let currentId = items[0]?.dataset.target;
       let bestTop = -Infinity;
       for (const item of items) {
@@ -105,6 +77,6 @@
 
   window.addEventListener("scroll", syncOnScroll, { passive: true });
   window.addEventListener("resize", syncOnScroll, { passive: true });
-  window.addEventListener("hashchange", syncOnScroll);
+  window.addEventListener("hashchange", () => { closeMenu(); syncOnScroll(); });
   syncOnScroll();
 })();
