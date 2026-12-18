@@ -1775,3 +1775,12 @@ body{padding-bottom:24px!important}
  .quick-nav .nav-launcher-copy strong{font-size:10px!important;max-width:105px!important}
  .quick-nav .nav-panel{width:min(310px,calc(100vw - 20px))!important;max-height:62vh!important}
 }
+
+
+/* Mobile: the floating section switcher replaces the topbar story link.
+   Keep the heading unobstructed instead of stacking two controls in the same corner. */
+@media(max-width:700px){
+  .topbar .top-link{display:none!important}
+  .topbar{padding-right:150px!important}
+  .quick-nav{top:calc(10px + env(safe-area-inset-top))!important;right:10px!important}
+}
