@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=gameshub01">
+  <link rel="stylesheet" href="style.css?v=gamesplus02">
 </head>
 <body>
   <div class="grain"></div>
@@ -290,6 +290,8 @@
       <div class="games-switcher" role="tablist" aria-label="Выбор игры">
         <button type="button" class="games-tab is-active" id="tabRain" role="tab" aria-selected="true" aria-controls="heart-rain">Сердечный дождь</button>
         <button type="button" class="games-tab" id="tabDash" role="tab" aria-selected="false" aria-controls="love-dash">Love Dash</button>
+        <button type="button" class="games-tab" id="tabMemory" role="tab" aria-selected="false" aria-controls="love-memory">Найди пары</button>
+        <button type="button" class="games-tab" id="tabClick" role="tab" aria-selected="false" aria-controls="heart-click">15 секунд любви</button>
       </div>
       <div class="games-content">
     <section class="arcade-section section-wrap" id="heart-rain">
@@ -347,6 +349,32 @@
           <div class="dash-hint" id="dashHint">КАСАЙСЯ, ЧТОБЫ ПРЫГАТЬ</div>
         </div>
         <p class="arcade-status" id="dashStatus" aria-live="polite">Рекорд сохраняется на этом устройстве.</p>
+      </div>
+    </section>
+    <section class="arcade-section section-wrap" id="love-memory" hidden>
+      <div class="section-kicker">11 / НАША ПАМЯТЬ</div>
+      <div class="arcade-card mini-game-card">
+        <p class="script-word">Немного внимательности</p>
+        <h2>Найди <em>пары.</em></h2>
+        <p class="arcade-copy">Открывай карточки по две и находи одинаковые символы. Постарайся собрать все пары за меньшее число ходов ♥</p>
+        <div class="mini-hud"><div><small>ХОДЫ</small><strong id="memoryMoves">0</strong></div><div><small>ПАРЫ</small><strong id="memoryPairs">0 / 6</strong></div></div>
+        <div class="memory-grid" id="memoryGrid" aria-label="Карточки игры Найди пары"></div>
+        <p class="arcade-status" id="memoryStatus" aria-live="polite">Нажми «Перемешать» и найди все пары.</p>
+        <button class="rain-start" id="memoryReset" type="button">Перемешать ♥</button>
+      </div>
+    </section>
+    <section class="arcade-section section-wrap" id="heart-click" hidden>
+      <div class="section-kicker">12 / МАЛЕНЬКИЙ ЧЕЛЛЕНДЖ</div>
+      <div class="arcade-card mini-game-card">
+        <p class="script-word">Проверим скорость реакции</p>
+        <h2>15 секунд <em>любви.</em></h2>
+        <p class="arcade-copy">Когда начнётся отсчёт, нажимай на большое сердечко как можно быстрее. Сколько поцелуев успеешь отправить? ♥</p>
+        <div class="mini-hud"><div><small>ОСТАЛОСЬ</small><strong id="clickTime">15</strong></div><div><small>ПОЦЕЛУЕВ</small><strong id="clickScore">0</strong></div><div><small>РЕКОРД</small><strong id="clickBest">0</strong></div></div>
+        <div class="click-game-area">
+          <button type="button" id="clickHeart" class="click-heart" disabled aria-label="Нажми на сердечко">♥</button>
+          <p id="clickMessage" class="arcade-status" aria-live="polite">Готова? Жми «Начать»!</p>
+        </div>
+        <button class="rain-start" id="clickStart" type="button">Начать ♥</button>
       </div>
     </section>
       </div>
@@ -427,7 +455,7 @@
       <a class="nav-item" href="#scratch" data-target="scratch"><b>Маленький секрет</b></a>
     </div>
   </nav>
-  <script src="script.js?v=gameshub01"></script>
+  <script src="script.js?v=gamesplus02"></script>
   <script src="nav.js?v=navroute09"></script>
   <script src="heart-game.js?v=touchfix02"></script>
   <script src="scratch.js?v=scratchsilver05"></script>
