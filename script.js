@@ -574,6 +574,43 @@ if(atmosphere){
     ctx.bezierCurveTo(s*.58,-s*1.05,s*1.25,-s*.35,0,s*.38);
     ctx.shadowColor="#f3a9c4";ctx.shadowBlur=15;const g=ctx.createLinearGradient(-s,-s,s,s);g.addColorStop(0,"#ffe9f1");g.addColorStop(1,"#d66f9b");ctx.fillStyle=g;ctx.fill();ctx.restore();
   }
+  function drawGirl(x,feetY,tilt=0){
+    const run=Math.sin(elapsed*13),air=!player.onGround;
+    ctx.save();ctx.translate(x,feetY-27);ctx.rotate(tilt*.35);
+    // Shadow
+    ctx.fillStyle="rgba(8,5,12,.28)";ctx.beginPath();ctx.ellipse(0,29,17,4,0,0,Math.PI*2);ctx.fill();
+    // Legs and little shoes
+    ctx.strokeStyle="#f1c2b5";ctx.lineWidth=5;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(-5,12);ctx.lineTo(-7+(air?run*3:run*5),23);ctx.lineTo(-11+(air?run*4:run*7),27);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(5,12);ctx.lineTo(7-(air?run*3:run*5),23);ctx.lineTo(11-(air?run*4:run*7),27);ctx.stroke();
+    ctx.fillStyle="#f5bfd0";
+    ctx.beginPath();ctx.ellipse(-11+(air?run*4:run*7),28,5,2.7,-.15,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.ellipse(11-(air?run*4:run*7),28,5,2.7,.15,0,Math.PI*2);ctx.fill();
+    // Arms
+    ctx.strokeStyle="#f4c8bd";ctx.lineWidth=4;ctx.beginPath();
+    ctx.moveTo(-8,-5);ctx.lineTo(-14,1+run*3);ctx.lineTo(-12,7+run*3);
+    ctx.moveTo(8,-5);ctx.lineTo(14,1-run*3);ctx.lineTo(12,7-run*3);ctx.stroke();
+    // Pink dress
+    ctx.fillStyle="#df91b0";ctx.strokeStyle="#f8cddd";ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(-7,-8);ctx.quadraticCurveTo(0,-12,7,-8);ctx.lineTo(12,12);ctx.quadraticCurveTo(0,17,-12,12);ctx.closePath();ctx.fill();ctx.stroke();
+    // Collar
+    ctx.fillStyle="#fff0f5";ctx.beginPath();ctx.moveTo(-4,-9);ctx.lineTo(0,-4);ctx.lineTo(4,-9);ctx.closePath();ctx.fill();
+    // Neck and face
+    ctx.fillStyle="#f5c9b9";ctx.fillRect(-3,-16,6,7);
+    ctx.fillStyle="#f7d1c4";ctx.beginPath();ctx.arc(0,-22,10,0,Math.PI*2);ctx.fill();
+    // Hair behind the face
+    ctx.fillStyle="#694052";ctx.beginPath();ctx.arc(0,-25,11,Math.PI,Math.PI*2);ctx.lineTo(11,-12);ctx.quadraticCurveTo(7,-7,5,-12);ctx.lineTo(5,-18);ctx.lineTo(-7,-16);ctx.lineTo(-10,-11);ctx.lineTo(-11,-22);ctx.closePath();ctx.fill();
+    // Face and fringe
+    ctx.fillStyle="#f7d1c4";ctx.beginPath();ctx.arc(0,-21,8.5,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#694052";ctx.beginPath();ctx.moveTo(-9,-24);ctx.quadraticCurveTo(-3,-35,7,-27);ctx.quadraticCurveTo(3,-27,0,-23);ctx.quadraticCurveTo(-4,-20,-9,-22);ctx.closePath();ctx.fill();
+    // Eyes, smile and rosy cheeks
+    ctx.fillStyle="#503342";ctx.beginPath();ctx.arc(-3,-20,1,0,Math.PI*2);ctx.arc(3,-20,1,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle="#b86e7d";ctx.lineWidth=1;ctx.beginPath();ctx.arc(0,-17,2.3,.15,Math.PI-.15);ctx.stroke();
+    ctx.fillStyle="rgba(232,137,157,.55)";ctx.beginPath();ctx.arc(-6,-17,2,0,Math.PI*2);ctx.arc(6,-17,2,0,Math.PI*2);ctx.fill();
+    // Hair bow
+    ctx.fillStyle="#f7c5d7";ctx.beginPath();ctx.moveTo(6,-31);ctx.quadraticCurveTo(11,-37,13,-31);ctx.quadraticCurveTo(12,-27,7,-29);ctx.moveTo(7,-31);ctx.quadraticCurveTo(2,-37,1,-32);ctx.quadraticCurveTo(2,-27,7,-29);ctx.fill();
+    ctx.restore();
+  }
   function draw(){
     if(!w)return;ctx.clearRect(0,0,w,h);
     const bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,"#39243b");bg.addColorStop(1,"#17101d");ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
@@ -583,7 +620,8 @@ if(atmosphere){
     obstacles.forEach(o=>{ctx.save();ctx.translate(o.x,o.y);ctx.shadowColor="rgba(244,150,190,.35)";ctx.shadowBlur=12;ctx.fillStyle="#a65c83";ctx.strokeStyle="#f1bfd1";ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(-o.width/2,-o.height,o.width,o.height,7);ctx.fill();ctx.stroke();ctx.restore();});
     tokens.forEach(t=>{ctx.save();ctx.translate(t.x,t.y);ctx.rotate(Math.sin(elapsed*5+t.phase)*.18);ctx.shadowColor="#ffe7a7";ctx.shadowBlur=18;ctx.fillStyle="#ffe7a7";ctx.font="22px serif";ctx.textAlign="center";ctx.fillText("✦",0,7);ctx.restore();});
     particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.color;ctx.font="15px serif";ctx.fillText(p.char,p.x,p.y);ctx.globalAlpha=1;});
-    ctx.save();ctx.translate(player.x,player.y);ctx.rotate(player.rotation);heart(0,0,player.size);ctx.restore();
+    drawGirl(player.x,player.y+player.size,player.rotation);
+
     if(running){ctx.fillStyle="rgba(255,226,237,.65)";ctx.font="10px 'DM Sans',sans-serif";ctx.textAlign="left";ctx.fillText("ДАЛЬШЕ — БОЛЬШЕ ♥",14,20);}
   }
   function hud(){scoreNode.textContent=String(score);starsNode.textContent=String(stars);}
