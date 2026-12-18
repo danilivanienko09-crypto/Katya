@@ -20,12 +20,12 @@ updateCounter();
 setInterval(updateCounter, 1000);
 
 const lightbox = document.getElementById("lightbox");
-const openPhoto = document.querySelectorAll(".gallery-photo");
+const openPhoto = document.getElementById("photoOpen");
 const lightboxImage = document.getElementById("lightboxImage");
 const closePhoto = document.getElementById("photoClose");
 
-function showPhoto(src) {
-  if (src && lightboxImage) lightboxImage.src = src;
+function showPhoto() {
+  if (lightboxImage) lightboxImage.src = "images/photo.jpg";
   lightbox.classList.add("open");
   lightbox.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
@@ -36,9 +36,9 @@ function hidePhoto() {
   document.body.style.overflow = "";
 }
 
-openPhoto.forEach((button) => button.addEventListener("click", () => showPhoto(button.dataset.photo)));
-closePhoto.addEventListener("click", hidePhoto);
-lightbox.addEventListener("click", (event) => {
+if (openPhoto) openPhoto.addEventListener("click", showPhoto);
+if (closePhoto) closePhoto.addEventListener("click", hidePhoto);
+if (lightbox) lightbox.addEventListener("click", (event) => {
   if (event.target === lightbox) hidePhoto();
 });
 document.addEventListener("keydown", (event) => {
