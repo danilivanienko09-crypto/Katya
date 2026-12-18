@@ -1,7 +1,7 @@
 (() => {
   const nav = document.querySelector(".quick-nav");
-  if (!nav || nav.dataset.ready === "v5") return;
-  nav.dataset.ready = "v5";
+  if (!nav || nav.dataset.ready === "v6") return;
+  nav.dataset.ready = "v6";
 
   const launcher = nav.querySelector(".nav-launcher");
   const panel = nav.querySelector(".nav-panel");
@@ -49,6 +49,7 @@
     const section = document.getElementById(targetId);
     if (!section) return;
 
+    navigationTarget = targetId;
     setCurrent(targetId);
     closeMenu();
     history.replaceState(null, "", "#" + targetId);
@@ -72,12 +73,21 @@
   });
 
   let ticking = false;
+  let navigationTarget = null;
   function syncOnScroll() {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => {
       ticking = false;
       const marker = Math.min(220, Math.max(100, window.innerHeight * 0.28));
+      if (navigationTarget) {
+        const destination = document.getElementById(navigationTarget);
+        if (destination && destination.getBoundingClientRect().top > marker + 2) {
+          setCurrent(navigationTarget);
+          return;
+        }
+        navigationTarget = null;
+      }
       let currentId = items[0]?.dataset.target;
       let bestTop = -Infinity;
       for (const item of items) {
