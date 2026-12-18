@@ -843,3 +843,46 @@ body .lightbox img {max-width: min(76vw,1050px)!important}
   body .lightbox .lightbox-prev {left:7px!important}
   body .lightbox .lightbox-next {right:7px!important}
 }
+
+
+/* CINEMA 18 — delicate rose-gold gallery arrows */
+body .lightbox .lightbox-nav {
+  width:38px!important;
+  height:38px!important;
+  padding:0!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  border:1px solid rgba(232,169,188,.42)!important;
+  border-radius:50%!important;
+  background:rgba(48,31,45,.48)!important;
+  color:#edbfd0!important;
+  font-family:Georgia,serif!important;
+  font-size:27px!important;
+  font-weight:400!important;
+  line-height:1!important;
+  box-shadow:0 3px 14px rgba(0,0,0,.2)!important;
+  backdrop-filter:blur(8px)!important;
+  -webkit-backdrop-filter:blur(8px)!important;
+  opacity:.88!important;
+  transition:background .2s ease,border-color .2s ease,opacity .2s ease,transform .2s ease!important;
+}
+body .lightbox .lightbox-nav:active {
+  background:rgba(112,67,91,.72)!important;
+  border-color:rgba(244,194,213,.72)!important;
+  transform:translateY(-50%) scale(.92)!important;
+}
+body .lightbox .lightbox-prev {left:10px!important}
+body .lightbox .lightbox-next {right:10px!important}
+@media(max-width:700px) {
+  body .lightbox .lightbox-nav {
+    width:34px!important;
+    height:34px!important;
+    font-size:24px!important;
+    background:rgba(48,31,45,.42)!important;
+    border-color:rgba(232,169,188,.36)!important;
+    opacity:.9!important;
+  }
+  body .lightbox .lightbox-prev {left:10px!important}
+  body .lightbox .lightbox-next {right:10px!important}
+}
