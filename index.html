@@ -333,20 +333,10 @@
       <div class="dock-menu"><button type="button" data-target="story">Наша история</button><button type="button" data-target="sky">Звёздное небо</button><button type="button" data-target="little-hug">Объятие</button><button type="button" data-target="heart-game">Сердечки</button><button type="button" data-target="scratch">Маленький секрет</button></div>
     </details>
   </nav>
-  <script src="script.js?v=navredesign02"></script>
+  <script src="script.js?v=navfix03"></script>
+  <script src="nav.js?v=navfix03"></script>
   <script src="heart-game.js?v=touchfix02"></script>
   <script src="scratch.js?v=scratchsilver05"></script>
-  <script>
-    (() => {
-      const menu = document.querySelector(".dock-more");
-      if (!menu) return;
-      document.addEventListener("click", event => {
-        if (!menu.contains(event.target)) menu.open = false;
-      });
-      menu.querySelectorAll(".dock-menu a").forEach(link => {
-        link.addEventListener("click", () => { menu.open = false; });
-      });
-    })();
-  </script>
+  
 </body>
 </html>
