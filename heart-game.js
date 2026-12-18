@@ -41,7 +41,6 @@
         button.remove();
         hearts = hearts.filter(h => h !== item);
         if (caught >= goal) finish();
-        else addHeart();
       });
       layer.appendChild(button);
       hearts.push(item);
