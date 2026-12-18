@@ -20,26 +20,36 @@ updateCounter();
 setInterval(updateCounter, 1000);
 
 const lightbox = document.getElementById("lightbox");
-const openPhoto = document.getElementById("photoOpen");
 const lightboxImage = document.getElementById("lightboxImage");
 const closePhoto = document.getElementById("photoClose");
 
-function showPhoto() {
-  if (lightboxImage) lightboxImage.src = "images/photo.jpg";
+function showPhoto(src, alt) {
+  if (!lightbox || !lightboxImage) return;
+  lightboxImage.src = src;
+  lightboxImage.alt = alt || "Наш момент с Катей";
   lightbox.classList.add("open");
   lightbox.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
 }
 function hidePhoto() {
+  if (!lightbox) return;
   lightbox.classList.remove("open");
   lightbox.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
 }
 
-if (openPhoto) openPhoto.addEventListener("click", showPhoto);
+document.querySelectorAll(".gallery-photo").forEach((photo) => {
+  photo.addEventListener("click", () => {
+    const image = photo.querySelector("img");
+    showPhoto(photo.dataset.photo, image ? image.alt : "");
+  });
+});
 if (closePhoto) closePhoto.addEventListener("click", hidePhoto);
 if (lightbox) lightbox.addEventListener("click", (event) => {
   if (event.target === lightbox) hidePhoto();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") hidePhoto();
 });
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") hidePhoto();
