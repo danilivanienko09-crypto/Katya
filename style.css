@@ -250,3 +250,11 @@ main .sky-section{
   box-shadow:none!important;
   backdrop-filter:none!important;
 }
+
+/* Photo gallery */
+.photo-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.gallery-photo { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; padding: 0; overflow: hidden; border: 1px solid rgba(232,169,188,.28); border-radius: 7px; background: #30232e; cursor: zoom-in; box-shadow: 0 14px 35px rgba(0,0,0,.2); }
+.gallery-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .55s ease; }
+.gallery-photo:hover img { transform: scale(1.045); }
+.gallery-heart { position: absolute; right: 13px; bottom: 11px; color: #f0b5ca; font-size: 23px; text-shadow: 0 2px 9px rgba(0,0,0,.45); }
+@media (max-width: 700px) { .photo-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
