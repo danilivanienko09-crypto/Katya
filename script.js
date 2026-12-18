@@ -22,38 +22,58 @@ setInterval(updateCounter, 1000);
 const lightbox = document.getElementById("lightbox");
 const lightboxImage = document.getElementById("lightboxImage");
 const closePhoto = document.getElementById("photoClose");
+const photoButtons = Array.from(document.querySelectorAll(".gallery-photo"));
+const photoPrev = document.getElementById("photoPrev");
+const photoNext = document.getElementById("photoNext");
+const photoCount = document.getElementById("photoCount");
+let currentPhoto = 0;
 
-function showPhoto(src, alt) {
-  if (!lightbox || !lightboxImage) return;
-  lightboxImage.src = src;
-  lightboxImage.alt = alt || "Наш момент с Катей";
+function showPhotoAt(index) {
+  if (!lightbox || !lightboxImage || !photoButtons.length) return;
+  currentPhoto = (index + photoButtons.length) % photoButtons.length;
+  const button = photoButtons[currentPhoto];
+  const image = button.querySelector("img");
+  lightboxImage.src = button.dataset.photo;
+  lightboxImage.alt = image ? image.alt : "Наш момент с Катей";
+  if (photoCount) photoCount.textContent = String(currentPhoto + 1).padStart(2,"0") + " / " + String(photoButtons.length).padStart(2,"0");
   lightbox.classList.add("open");
-  lightbox.setAttribute("aria-hidden", "false");
+  lightbox.setAttribute("aria-hidden","false");
   document.body.style.overflow = "hidden";
 }
 function hidePhoto() {
   if (!lightbox) return;
   lightbox.classList.remove("open");
-  lightbox.setAttribute("aria-hidden", "true");
+  lightbox.setAttribute("aria-hidden","true");
   document.body.style.overflow = "";
 }
-
-document.querySelectorAll(".gallery-photo").forEach((photo) => {
-  photo.addEventListener("click", () => {
-    const image = photo.querySelector("img");
-    showPhoto(photo.dataset.photo, image ? image.alt : "");
+photoButtons.forEach((photo,index) => photo.addEventListener("click",() => showPhotoAt(index)));
+if (photoPrev) photoPrev.addEventListener("click",() => showPhotoAt(currentPhoto-1));
+if (photoNext) photoNext.addEventListener("click",() => showPhotoAt(currentPhoto+1));
+if (closePhoto) closePhoto.addEventListener("click",hidePhoto);
+if (lightbox) lightbox.addEventListener("click",(event) => { if(event.target===lightbox) hidePhoto(); });
+document.addEventListener("keydown",(event) => {
+ if(event.key==="Escape") hidePhoto();
+ if(event.key==="ArrowLeft" && lightbox?.classList.contains("open")) showPhotoAt(currentPhoto-1);
+ if(event.key==="ArrowRight" && lightbox?.classList.contains("open")) showPhotoAt(currentPhoto+1);
+});
+let touchStartX=0;
+if(lightbox){
+ lightbox.addEventListener("touchstart",(event)=>{touchStartX=event.changedTouches[0].screenX;},{passive:true});
+ lightbox.addEventListener("touchend",(event)=>{
+  const dx=event.changedTouches[0].screenX-touchStartX;
+  if(Math.abs(dx)>45) showPhotoAt(currentPhoto+(dx<0?1:-1));
+  },{passive:true});
+}
+const revealPhotos = document.querySelectorAll(".memory-wall .gallery-photo");
+if("IntersectionObserver" in window){
+ const observer=new IntersectionObserver((entries)=>{
+  entries.forEach((entry)=>{
+   if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target);}
   });
-});
-if (closePhoto) closePhoto.addEventListener("click", hidePhoto);
-if (lightbox) lightbox.addEventListener("click", (event) => {
-  if (event.target === lightbox) hidePhoto();
-});
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") hidePhoto();
-});
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") hidePhoto();
-});
+ },{threshold:.12});
+ revealPhotos.forEach((photo,index)=>{photo.style.transitionDelay=(Math.min(index,6)*75)+"ms";observer.observe(photo);});
+}else{revealPhotos.forEach(photo=>photo.classList.add("is-visible"));}
+
 
 // Interactive 4x4 photo puzzle: tap two pieces or drag one onto another.
 (() => {
