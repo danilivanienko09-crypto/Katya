@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=cinema18">
+  <link rel="stylesheet" href="style.css?v=letter01">
 </head>
 <body>
   <div class="grain"></div>
@@ -242,13 +242,20 @@
 
     <section class="letter-section section-wrap">
       <div class="section-kicker">07 / НЕБОЛЬШОЕ ПИСЬМО</div>
-      <div class="letter">
-        <div class="letter-top"><span>ЛИЧНО ДЛЯ ТЕБЯ</span><span>♥</span></div>
-        <h2>Катюш,</h2>
-        <p>Я не знаю, получится ли у меня когда-нибудь подобрать слова, которые полностью передадут, насколько ты для меня важна.</p>
-        <p>Мне хорошо рядом с тобой. Я ценю наши встречи, разговоры, объятия и даже самые обычные минуты вместе. Из них и складывается то, что я называю счастьем.</p>
-        <p>Спасибо, что ты есть в моей жизни. Я хочу создавать с тобой ещё много тёплых воспоминаний.</p>
-        <div class="letter-sign">Обнимаю. Твой Даня <span>♥</span></div>
+      <div class="envelope" id="loveEnvelope">
+        <div class="envelope-back"></div>
+        <div class="letter">
+          <div class="letter-top"><span>ЛИЧНО ДЛЯ ТЕБЯ</span><span>♥</span></div>
+          <h2>Катюш,</h2>
+          <p>Я не знаю, получится ли у меня когда-нибудь подобрать слова, которые полностью передадут, насколько ты для меня важна.</p>
+          <p>Мне хорошо рядом с тобой. Я ценю наши встречи, разговоры, объятия и даже самые обычные минуты вместе. Из них и складывается то, что я называю счастьем.</p>
+          <p>Спасибо, что ты есть в моей жизни. Я хочу создавать с тобой ещё много тёплых воспоминаний.</p>
+          <div class="letter-sign">Обнимаю. Твой Даня <span>♥</span></div>
+        </div>
+        <div class="envelope-front"></div>
+        <div class="envelope-flap"></div>
+        <button class="envelope-open" id="envelopeOpen" type="button" aria-expanded="false">♥　Открыть письмо　♥</button>
+        <span class="envelope-seal" aria-hidden="true">D ♥ K</span>
       </div>
     </section>
 
@@ -269,6 +276,6 @@
     <div class="lightbox-count" id="photoCount"></div>
     <img src="images/photo.jpg" alt="Наш момент с Катей" id="lightboxImage">
   </div>
-  <script src="script.js?v=cinema18"></script>
+  <script src="script.js?v=letter01"></script>
 </body>
 </html>
