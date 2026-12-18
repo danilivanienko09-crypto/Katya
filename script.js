@@ -247,30 +247,41 @@ if(atmosphere){
 })();
 
 
-// Draw a random little date ticket.
+
+
+// Catch five hearts: each tap moves the heart to a new spot.
 (() => {
-  const button = document.getElementById("dateIdeaButton");
-  const ticket = document.getElementById("dateTicket");
-  const output = document.getElementById("dateIdea");
-  if (!button || !ticket || !output) return;
-  const ideas = [
-    "Устроить вечернюю прогулку и купить что-нибудь вкусное по дороге.",
-    "Найти новое уютное место и долго разговаривать обо всём.",
-    "Устроить домашний киносеанс с пледом и любимыми вкусностями.",
-    "Сфотографировать друг друга и сохранить новый общий кадр.",
-    "Съездить туда, где мы ещё ни разу не были.",
-    "Встретить закат вместе и никуда не торопиться.",
-    "Приготовить что-нибудь вместе, даже если получится немного смешно.",
-    "Устроить день без планов: просто быть рядом и делать, что захочется."
-  ];
-  let previous = -1;
-  button.addEventListener("click", () => {
-    let index;
-    do { index = Math.floor(Math.random() * ideas.length); } while (index === previous);
-    previous = index;
-    output.textContent = ideas[index];
-    ticket.classList.remove("is-new");
-    void ticket.offsetWidth;
-    ticket.classList.add("is-new");
+  const stage = document.getElementById("heartGameStage");
+  const heart = document.getElementById("catchHeart");
+  const score = document.getElementById("heartGameScore");
+  const win = document.getElementById("heartGameWin");
+  const reset = document.getElementById("heartGameReset");
+  if (!stage || !heart || !score || !win || !reset) return;
+  let caught = 0;
+  function moveHeart() {
+    const x = 12 + Math.random() * 76;
+    const y = 18 + Math.random() * 64;
+    heart.style.left = x + "%";
+    heart.style.top = y + "%";
+  }
+  function restart() {
+    caught = 0;
+    score.textContent = "ПОЙМАНО: 0 / 5";
+    win.hidden = true;
+    heart.hidden = false;
+    heart.style.left = "50%";
+    heart.style.top = "50%";
+  }
+  heart.addEventListener("click", () => {
+    caught++;
+    score.textContent = "ПОЙМАНО: " + caught + " / 5";
+    if (caught >= 5) {
+      heart.hidden = true;
+      win.hidden = false;
+    } else {
+      moveHeart();
+    }
   });
+  reset.addEventListener("click", restart);
+  restart();
 })();
