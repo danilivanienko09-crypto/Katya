@@ -987,3 +987,19 @@ body .lightbox .lightbox-next {right:8px!important}
   body .lightbox .lightbox-prev {left:7px!important}
   body .lightbox .lightbox-next {right:7px!important}
 }
+
+
+/* A little interactive hug */
+.hug-section{padding:10px 0 135px}
+.hug-card{position:relative;overflow:hidden;isolation:isolate;text-align:center;padding:76px 24px 58px;border:1px solid rgba(232,169,188,.24);background:radial-gradient(ellipse at 50% 0%,rgba(176,105,139,.2),transparent 58%),linear-gradient(145deg,rgba(255,255,255,.035),rgba(232,169,188,.045))}
+.hug-card h2{font-size:clamp(42px,6vw,68px);line-height:1.08;margin:12px 0 20px}
+.hug-copy{max-width:470px;margin:0 auto;color:var(--muted);font-size:14px;line-height:1.9}
+.hug-orbit{position:absolute;z-index:-1;top:20px;left:50%;transform:translateX(-50%);width:230px;height:230px;border:1px solid rgba(243,191,208,.12);border-radius:50%;display:grid;place-items:center;color:rgba(243,191,208,.08);font-size:150px;pointer-events:none}
+.hug-button{display:inline-flex;align-items:center;gap:12px;margin:30px auto 0;padding:15px 25px;border:1px solid rgba(243,191,208,.55);border-radius:40px;background:rgba(232,169,188,.12);color:var(--cream);font:600 12px "DM Sans",sans-serif;letter-spacing:1px;cursor:pointer;transition:transform .25s,background .25s,box-shadow .25s}
+.hug-button:hover{transform:translateY(-3px);background:rgba(232,169,188,.22);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.hug-button span{color:var(--pink);font-size:17px}
+.hug-message{min-height:28px;margin:22px auto 0;color:var(--pink-bright);font-family:"Playfair Display",serif;font-size:19px;font-style:italic;opacity:.9}
+.hug-hearts{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hug-particle{position:absolute;bottom:25%;left:50%;color:#f3bfd0;font-size:20px;animation:hugFloat 1.8s ease-out forwards;filter:drop-shadow(0 0 8px rgba(243,191,208,.55))}
+@keyframes hugFloat{0%{opacity:0;transform:translate(-50%,10px) scale(.5)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--drift)), -150px) rotate(var(--turn)) scale(1.25)}}
+@media(max-width:600px){.hug-section{padding-bottom:95px}.hug-card{padding:62px 20px 46px}.hug-copy{font-size:13px}}
