@@ -110,7 +110,7 @@ if(atmosphere){
       tile.type="button";
       tile.className="puzzle-piece"+(selected===index?" selected":"");
       tile.setAttribute("aria-label","Кусочек "+(piece+1));
-      tile.style.backgroundImage="url(\"images/photo-01.jpg\")"; tile.style.backgroundSize="300% 300%"; tile.style.backgroundPosition=(p.x*50)+"% "+(p.y*50)+"%"; tile.style.backgroundRepeat="no-repeat"; tile.style.backgroundColor="#211923";
+      tile.style.backgroundImage="url(\"images/photo-01.jpg\")"; tile.style.backgroundSize="300% 300%"; tile.style.setProperty("--piece-x",(p.x*50)+"%"); tile.style.setProperty("--piece-y",(p.y*50)+"%"); tile.style.backgroundPosition=(p.x*50)+"% "+(p.y*50)+"%"; tile.style.backgroundRepeat="no-repeat"; tile.style.backgroundColor="#211923";
       tile.draggable=true;
       tile.addEventListener("click",()=>choose(index));
       tile.addEventListener("dragstart",e=>{dragFrom=index;e.dataTransfer.setData("text/plain",String(index));});
