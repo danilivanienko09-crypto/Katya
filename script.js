@@ -64,15 +64,30 @@ if(lightbox){
   if(Math.abs(dx)>45) showPhotoAt(currentPhoto+(dx<0?1:-1));
   },{passive:true});
 }
-const revealPhotos = document.querySelectorAll(".memory-wall .gallery-photo");
+const revealFrames = document.querySelectorAll(".cinema-wall .cinema-frame, .cinema-wall .cinema-quote");
 if("IntersectionObserver" in window){
  const observer=new IntersectionObserver((entries)=>{
   entries.forEach((entry)=>{
    if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target);}
   });
  },{threshold:.12});
- revealPhotos.forEach((photo,index)=>{photo.style.transitionDelay=(Math.min(index,6)*75)+"ms";observer.observe(photo);});
-}else{revealPhotos.forEach(photo=>photo.classList.add("is-visible"));}
+ revealFrames.forEach((frame,index)=>{frame.style.setProperty("--delay",(Math.min(index,7)*85)+"ms");observer.observe(frame);});
+}else{revealFrames.forEach(frame=>frame.classList.add("is-visible"));}
+
+const atmosphere=document.querySelector(".memory-atmosphere");
+if(atmosphere){
+ for(let i=0;i<18;i++){
+  const spark=document.createElement("span");
+  spark.className="ambient-spark";
+  spark.textContent=i%4===0?"♥":"✦";
+  spark.style.setProperty("--x",(4+(i*37)%92)+"%");
+  spark.style.setProperty("--y",(5+(i*53)%88)+"%");
+  spark.style.setProperty("--duration",(7+(i%6)*2)+"s");
+  spark.style.setProperty("--delay",(-i*.8)+"s");
+  atmosphere.appendChild(spark);
+ }
+}
+
 
 
 // Interactive 4x4 photo puzzle: tap two pieces or drag one onto another.
