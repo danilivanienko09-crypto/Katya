@@ -386,3 +386,51 @@ body .moments .gallery-note span{color:#edabc4}
  .lightbox-prev{left:7px}.lightbox-next{right:7px}
 }
 @media(prefers-reduced-motion:reduce){body .moments .memory-wall .gallery-photo,.gallery-heart,.gallery-sparkle{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}}
+
+
+/* Romantic scrapbook album — visible design, not just photo sizing */
+body .moments .gallery-intro{margin:28px auto 34px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:14px!important;color:#e7b6c8!important;font-size:9px!important;letter-spacing:4px!important}
+body .moments .memory-wall{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-auto-rows:clamp(75px,9vw,112px)!important;gap:17px!important;align-items:stretch!important}
+body .moments .memory-wall .gallery-photo{grid-column:span 2!important;grid-row:span 3!important;position:relative!important;overflow:hidden!important;border:1px solid rgba(238,183,204,.42)!important;border-radius:8px!important;background:#241b28!important;box-shadow:0 15px 34px rgba(0,0,0,.3)!important;opacity:1!important;animation:albumReveal .85s both!important;animation-delay:calc(var(--album-i,0)*90ms)!important;transition:transform .45s,box-shadow .45s!important}
+body .moments .memory-wall .gallery-photo:nth-of-type(1){grid-column:span 4!important;grid-row:span 5!important}
+body .moments .memory-wall .gallery-photo:nth-of-type(2){grid-column:span 2!important;grid-row:span 4!important;margin-top:25px!important}
+body .moments .memory-wall .gallery-photo:nth-of-type(3){grid-column:span 2!important;grid-row:span 4!important}
+body .moments .memory-wall .gallery-photo:nth-of-type(4){grid-column:span 3!important;grid-row:span 4!important}
+body .moments .memory-wall .gallery-photo:nth-of-type(5){grid-column:span 3!important;grid-row:span 4!important;margin-top:22px!important}
+body .moments .memory-wall .gallery-photo:nth-of-type(6){grid-column:span 2!important;grid-row:span 4!important}
+body .moments .memory-wall .gallery-photo:nth-of-type(7){grid-column:span 2!important;grid-row:span 4!important;margin-top:20px!important}
+body .moments .memory-wall .gallery-photo:nth-of-type(8){grid-column:span 2!important;grid-row:span 4!important}
+body .moments .memory-wall .gallery-photo:nth-of-type(9){grid-column:span 3!important;grid-row:span 4!important}
+body .moments .memory-wall .gallery-photo:nth-of-type(10){grid-column:span 3!important;grid-row:span 4!important;margin-top:20px!important}
+body .moments .memory-wall .gallery-photo:nth-of-type(11){grid-column:span 6!important;grid-row:span 4!important;width:78%!important;justify-self:center!important}
+body .moments .memory-wall .gallery-photo img{width:100%!important;height:100%!important;object-fit:cover!important;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .7s!important}
+body .moments .memory-wall .gallery-photo:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(17,10,19,.58));pointer-events:none}
+body .moments .memory-wall .gallery-photo:hover{transform:translateY(-6px) rotate(-.5deg)!important;box-shadow:0 24px 48px rgba(0,0,0,.42),0 0 25px rgba(232,169,188,.18)!important}
+body .moments .memory-wall .gallery-photo:hover img{transform:scale(1.07)!important;filter:saturate(1.12)!important}
+body .moments .memory-wall .gallery-heart{z-index:2;right:14px;bottom:12px;color:#ffd2e1;font-size:22px;text-shadow:0 2px 12px #160e18;animation:heartBob 3s ease-in-out infinite}
+body .moments .memory-wall .memory-note{position:relative;grid-column:span 2!important;grid-row:span 3!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;text-align:center!important;padding:20px 17px!important;overflow:hidden!important;border:1px solid rgba(232,169,188,.28)!important;border-radius:7px!important;background:radial-gradient(ellipse at 50% 0%,rgba(232,169,188,.13),transparent 68%),linear-gradient(145deg,#332532,#211923)!important;box-shadow:inset 0 0 35px rgba(232,169,188,.045),0 16px 35px rgba(0,0,0,.18)!important;animation:albumReveal 1s both!important}
+body .moments .memory-wall .memory-note:before{content:"";position:absolute;inset:8px;border:1px solid rgba(232,169,188,.13);pointer-events:none}
+body .moments .memory-wall .memory-note small{color:#e6aec2;font-size:8px;letter-spacing:2.4px;line-height:1.6}
+body .moments .memory-wall .memory-note p{font-family:"Playfair Display",Georgia,serif!important;font-size:clamp(17px,2.1vw,25px)!important;line-height:1.45!important;color:#f5e9ee!important;margin:17px 0!important}
+body .moments .memory-wall .note-ornament{color:#f2c4d5;font-size:22px;margin-bottom:12px;animation:twinkle 3s ease-in-out infinite}
+body .moments .memory-wall .note-heart{color:#e9a9c0;font-size:22px;margin-top:8px;animation:heartBob 3s ease-in-out infinite}
+body .moments .memory-wall .memory-note-two{grid-row:span 3!important;background:radial-gradient(ellipse at 50% 100%,rgba(160,105,143,.16),transparent 70%),#29202d!important}
+body .moments .memory-wall .memory-note-three{grid-column:span 3!important;grid-row:span 3!important}
+body .moments .gallery-note{margin-top:38px!important;font-family:"Playfair Display",Georgia,serif!important;font-style:italic!important;font-size:18px!important;color:#dfb7c7!important}
+@keyframes albumReveal{from{opacity:0;transform:translateY(25px) scale(.97);filter:blur(4px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes heartBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes twinkle{0%,100%{opacity:.55;transform:rotate(0) scale(.9)}50%{opacity:1;transform:rotate(35deg) scale(1.2)}}
+@media(max-width:700px){
+ body .moments .gallery-intro{font-size:8px!important;letter-spacing:2.5px!important;margin:22px auto 25px!important}
+ body .moments .memory-wall{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:clamp(100px,32vw,155px)!important;gap:11px!important}
+ body .moments .memory-wall .gallery-photo{grid-column:span 1!important;grid-row:span 2!important;margin:0!important;width:100%!important}
+ body .moments .memory-wall .gallery-photo:nth-of-type(1){grid-column:span 2!important;grid-row:span 3!important}
+ body .moments .memory-wall .gallery-photo:nth-of-type(2),body .moments .memory-wall .gallery-photo:nth-of-type(3){grid-column:span 1!important;grid-row:span 2!important}
+ body .moments .memory-wall .gallery-photo:nth-of-type(4),body .moments .memory-wall .gallery-photo:nth-of-type(5){grid-column:span 1!important;grid-row:span 2!important}
+ body .moments .memory-wall .gallery-photo:nth-of-type(6),body .moments .memory-wall .gallery-photo:nth-of-type(7),body .moments .memory-wall .gallery-photo:nth-of-type(8),body .moments .memory-wall .gallery-photo:nth-of-type(9),body .moments .memory-wall .gallery-photo:nth-of-type(10){grid-column:span 1!important;grid-row:span 2!important}
+ body .moments .memory-wall .gallery-photo:nth-of-type(11){grid-column:span 2!important;grid-row:span 2!important;width:88%!important}
+ body .moments .memory-wall .memory-note{grid-column:span 2!important;grid-row:span 2!important;min-height:180px!important;padding:24px!important}
+ body .moments .memory-wall .memory-note p{font-size:22px!important}
+ body .moments .memory-wall .memory-note-three{grid-column:span 2!important}
+}
+@media(prefers-reduced-motion:reduce){body .moments .memory-wall *{animation:none!important;transition:none!important}}
