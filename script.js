@@ -331,5 +331,4 @@ if(atmosphere){
   catcher.addEventListener("pointerdown",event=>event.preventDefault());
   window.addEventListener("resize",()=>{if(running)moveHug();});
   catcher.hidden=true;
-})();;
-
+})();
