@@ -528,9 +528,11 @@ if(atmosphere){
     overlay.hidden=true;pauseButton.disabled=false;pauseButton.textContent="Ⅱ Пауза";raf=requestAnimationFrame(frame);
   }
   function endGame(){
-    running=false;paused=false;cancelAnimationFrame(raf);pauseButton.disabled=true;pauseButton.textContent="Ⅱ Пауза";setBest();
+    running=false;paused=false;cancelAnimationFrame(raf);pauseButton.disabled=true;pauseButton.textContent="Ⅱ Пауза";
+    const newRecord=score>best;
+    setBest();
     overlayTitle.textContent="Дождь закончился";
-    overlayText.textContent="Ты набрала "+score+" очков и дошла до "+level+" уровня. "+(score>=best&&score>0?"Новый рекорд! ":"")+"Попробуешь ещё раз?";
+    overlayText.textContent="Ты набрала "+score+" очков и дошла до "+level+" уровня. "+(newRecord?"Новый рекорд! ":"")+"Попробуешь ещё раз?";
     startButton.textContent="Играть ещё ♥";overlay.hidden=false;draw();
   }
   function movePointer(e){const r=canvas.getBoundingClientRect();targetX=Math.max(38,Math.min(width-38,e.clientX-r.left));}
