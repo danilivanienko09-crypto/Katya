@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=heart-rain03">
+  <link rel="stylesheet" href="style.css?v=lovedash01">
 </head>
 <body>
   <div class="grain"></div>
@@ -283,34 +283,27 @@
 
     <section class="arcade-section section-wrap" id="heart-rain">
       <div class="section-kicker">09 / НАШ МАЛЕНЬКИЙ АРКАДНЫЙ МИР</div>
-      <div class="arcade-card">
-        <p class="script-word">Собирай всё хорошее</p>
-        <h2>Сердечный<br><em>дождь.</em></h2>
-        <p class="arcade-copy">Двигай корзинку пальцем и лови розовые сердечки. От тёмных сердечек уворачивайся — они забирают жизнь. Чем дольше играешь, тем быстрее дождь ♥</p>
-        <div class="rain-difficulty" role="group" aria-label="Выбор сложности">
-          <button type="button" class="rain-mode is-active" data-mode="easy" aria-pressed="true">Нежно</button>
-          <button type="button" class="rain-mode" data-mode="normal" aria-pressed="false">Ритм</button>
-          <button type="button" class="rain-mode" data-mode="hard" aria-pressed="false">Ураган</button>
+      <div class="arcade-card dash-card">
+        <p class="script-word">Беги навстречу мечте</p>
+        <h2>Love<br><em>Dash.</em></h2>
+        <p class="arcade-copy">Помоги маленькому сердечку добраться как можно дальше. Прыгай через препятствия, собирай звёздочки и не теряй темп ♥</p>
+        <div class="dash-hud">
+          <div><small>СЧЁТ</small><strong id="dashScore">0</strong></div>
+          <div><small>РЕКОРД</small><strong id="dashBest">0</strong></div>
+          <div><small>СОБРАНО ЗВЁЗД</small><strong id="dashStars">0</strong></div>
         </div>
-        <div class="arcade-hud">
-          <div><small>СЧЁТ</small><strong id="rainScore">0</strong></div>
-          <div><small>РЕКОРД</small><strong id="rainBest">0</strong></div>
-          <div><small>ЖИЗНИ</small><strong id="rainLives">♥ ♥ ♥</strong></div>
-          <div><small>УРОВЕНЬ</small><strong id="rainLevel">1</strong></div>
-        </div>
-        <div class="rain-stage" id="rainStage">
-          <div class="rain-actions">
-            <button type="button" id="rainPause" class="rain-pause" disabled>Ⅱ Пауза</button>
+        <div class="dash-stage" id="dashStage">
+          <canvas id="dashCanvas" aria-label="Love Dash: нажимай, чтобы перепрыгивать препятствия и собирать звёздочки"></canvas>
+          <div class="dash-overlay" id="dashOverlay">
+            <span class="dash-overlay-heart">♥</span>
+            <strong id="dashOverlayTitle">Готова к забегу?</strong>
+            <p id="dashOverlayText">Нажимай на экран, чтобы прыгать. Собирай звёздочки и перепрыгивай всё на пути.</p>
+            <button class="rain-start" id="dashStart" type="button">Начать забег ♥</button>
           </div>
-          <canvas id="rainCanvas" aria-label="Игра: лови розовые сердечки корзинкой, избегай тёмных"></canvas>
-          <div class="rain-overlay" id="rainOverlay">
-            <span class="rain-overlay-heart">♡</span>
-            <strong id="rainOverlayTitle">Лови наши сердечки</strong>
-            <p id="rainOverlayText">Передвигай корзинку пальцем или мышкой. Розовые сердечки дают очки, тёмные отнимают жизнь.</p>
-            <button class="rain-start" id="rainStart" type="button">Начать игру ♥</button>
-          </div>
+          <button type="button" class="dash-pause" id="dashPause" aria-label="Пауза" disabled>Ⅱ</button>
+          <div class="dash-hint" id="dashHint">КАСАЙСЯ, ЧТОБЫ ПРЫГАТЬ</div>
         </div>
-        <p class="arcade-status" id="rainStatus" aria-live="polite">Твой рекорд сохранится на этом устройстве.</p>
+        <p class="arcade-status" id="dashStatus" aria-live="polite">Рекорд сохраняется на этом устройстве.</p>
       </div>
     </section>
 
@@ -385,11 +378,11 @@
       <a class="nav-item" href="#sky" data-target="sky"><b>Звёздное небо</b></a>
       <a class="nav-item" href="#little-hug" data-target="little-hug"><b>Объятие</b></a>
       <a class="nav-item" href="#heart-game" data-target="heart-game"><b>Сердечки</b></a>
-      <a class="nav-item" href="#heart-rain" data-target="heart-rain"><b>Сердечный дождь</b></a>
+      <a class="nav-item" href="#heart-rain" data-target="heart-rain"><b>Love Dash</b></a>
       <a class="nav-item" href="#scratch" data-target="scratch"><b>Маленький секрет</b></a>
     </div>
   </nav>
-  <script src="script.js?v=heart-rain02"></script>
+  <script src="script.js?v=lovedash01"></script>
   <script src="nav.js?v=navroute09"></script>
   <script src="heart-game.js?v=touchfix02"></script>
   <script src="scratch.js?v=scratchsilver05"></script>
