@@ -173,3 +173,22 @@ h1 em, h2 em { color: var(--pink); font-weight: 500; }
 .star-message{min-height:54px;max-width:540px;margin:0 auto;padding:15px 20px;border:1px solid rgba(243,191,208,.22);border-radius:40px;color:var(--pink-bright);font-family:"Playfair Display",serif;font-size:16px;line-height:1.6;background:rgba(255,255,255,.025)}
 @keyframes starTwinkle{from{opacity:.55;filter:brightness(.8)}to{opacity:1;filter:brightness(1.5)}}
 @media(max-width:700px){.sky-section{padding:90px 6vw 95px}.star-sky{height:270px}.star-message{font-size:14px;border-radius:18px}}
+
+
+/* Polished constellation scene */
+.sky-section{padding:105px 6vw 115px;background:radial-gradient(ellipse at 50% 40%,#35263d 0%,#211923 54%,#17121b 100%)}
+.sky-inner{max-width:920px}
+.sky-inner .section-kicker{display:inline-block;padding:9px 16px;border:1px solid rgba(243,191,208,.25);border-radius:30px;background:rgba(255,255,255,.025)}
+.sky-inner .script-word{margin-top:24px}
+.sky-inner h2{max-width:760px;margin:18px auto 16px}
+.sky-intro{font-size:14px}
+.star-sky{height:320px!important;max-width:760px!important;margin:35px auto 16px!important;border:1px solid rgba(243,191,208,.17);box-shadow:inset 0 0 55px rgba(177,118,167,.13),0 18px 55px rgba(0,0,0,.24);background:radial-gradient(ellipse at 50% 50%,rgba(107,73,112,.56),rgba(40,28,49,.92) 53%,#17131f 100%)!important}
+.sky-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.72}
+.sky-dust{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 8% 75%,#fff 98%,transparent),radial-gradient(1px 1px at 18% 26%,#f3bfd0 98%,transparent),radial-gradient(1.5px 1.5px at 37% 83%,#fff 98%,transparent),radial-gradient(1px 1px at 56% 15%,#fff 98%,transparent),radial-gradient(1px 1px at 72% 48%,#f3bfd0 98%,transparent),radial-gradient(1.5px 1.5px at 91% 76%,#fff 98%,transparent),radial-gradient(1px 1px at 84% 21%,#fff 98%,transparent);background-size:100% 100%;opacity:.8}
+.sky-star{z-index:2;filter:drop-shadow(0 0 8px #f4aeca);animation:skyPulse 2.4s ease-in-out infinite alternate}
+.sky-star:nth-of-type(3n){animation-delay:.7s}
+.sky-star:active{filter:drop-shadow(0 0 15px white) brightness(1.5)}
+.sky-constellation{z-index:3;top:50%;padding:12px 19px;border:1px solid rgba(243,191,208,.35);border-radius:50px;background:rgba(29,20,34,.58);backdrop-filter:blur(8px);font-size:clamp(23px,5vw,36px);letter-spacing:7px;box-shadow:0 0 35px rgba(232,169,188,.18)}
+.star-message{position:relative;max-width:590px;min-height:62px;padding:17px 22px;border-radius:18px;border:1px solid rgba(243,191,208,.27);background:linear-gradient(135deg,rgba(255,255,255,.055),rgba(232,169,188,.07));box-shadow:0 12px 35px rgba(0,0,0,.16)}
+@keyframes skyPulse{from{opacity:.68;filter:drop-shadow(0 0 4px #f4aeca)}to{opacity:1;filter:drop-shadow(0 0 13px #fff) brightness(1.25)}}
+@media(max-width:700px){.sky-section{padding:82px 5vw 90px}.star-sky{height:290px!important;margin-top:27px!important}.sky-inner h2{font-size:clamp(34px,8vw,46px)}.sky-constellation{letter-spacing:5px;padding:10px 14px}.star-message{font-size:14px}}
