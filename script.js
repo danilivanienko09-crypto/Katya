@@ -617,7 +617,7 @@ if(atmosphere){
     obstacles.forEach(o=>{ctx.save();ctx.translate(o.x,o.y);ctx.shadowColor="rgba(244,150,190,.35)";ctx.shadowBlur=12;ctx.fillStyle="#a65c83";ctx.strokeStyle="#f1bfd1";ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(-o.width/2,-o.height,o.width,o.height,7);ctx.fill();ctx.stroke();ctx.restore();});
     tokens.forEach(t=>{ctx.save();ctx.translate(t.x,t.y);ctx.rotate(Math.sin(elapsed*5+t.phase)*.18);ctx.shadowColor="#ffe7a7";ctx.shadowBlur=18;ctx.fillStyle="#ffe7a7";ctx.font="22px serif";ctx.textAlign="center";ctx.fillText("✦",0,7);ctx.restore();});
     particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.color;ctx.font="15px serif";ctx.fillText(p.char,p.x,p.y);ctx.globalAlpha=1;});
-    drawGirl(player.x,player.y+player.size,player.rotation);
+    ctx.save();ctx.translate(player.x,player.y);ctx.rotate(player.rotation);heart(0,0,player.size);ctx.restore();
 
     if(running){ctx.fillStyle="rgba(255,226,237,.65)";ctx.font="10px 'DM Sans',sans-serif";ctx.textAlign="left";ctx.fillText("ДАЛЬШЕ — БОЛЬШЕ ♥",14,20);}
   }
@@ -733,8 +733,8 @@ if(atmosphere){
 
 /* Games hub tab switching */
 (() => {
-  const ids=["heart-rain","love-dash","love-memory","heart-click"];
-  const tabs=["tabRain","tabDash","tabMemory","tabClick"].map(id=>document.getElementById(id));
+  const ids=["heart-rain","love-dash","love-memory","heart-click","puzzle","heart-game"];
+  const tabs=["tabRain","tabDash","tabMemory","tabClick","tabPuzzle","tabCatch"].map(id=>document.getElementById(id));
   const panels=ids.map(id=>document.getElementById(id));
   if(tabs.some(x=>!x)||panels.some(x=>!x))return;
   function show(index){
