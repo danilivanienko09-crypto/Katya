@@ -1308,3 +1308,31 @@ body{padding-bottom:92px}
     overflow-wrap:anywhere!important;
   }
 }
+
+
+/* Softer, cleaner photo edges on iPhone and other high-density screens */
+body .moments .cinema-wall .cinema-frame{
+  -webkit-transform:translateZ(0);
+  transform:translateZ(0);
+  -webkit-backface-visibility:hidden;
+  backface-visibility:hidden;
+}
+body .moments .cinema-wall .gallery-photo{
+  overflow:hidden!important;
+  border-radius:11px!important;
+  -webkit-mask-image:-webkit-radial-gradient(white,black);
+  transform:translateZ(0);
+  -webkit-transform:translateZ(0);
+  -webkit-backface-visibility:hidden;
+  backface-visibility:hidden;
+}
+body .moments .cinema-wall .gallery-photo img{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  image-rendering:auto!important;
+  -webkit-backface-visibility:hidden;
+  backface-visibility:hidden;
+  transform:translateZ(0);
+  -webkit-transform:translateZ(0);
+}
