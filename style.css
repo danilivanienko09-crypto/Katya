@@ -1275,23 +1275,36 @@ body{padding-bottom:92px}
 }
 
 
-/* Let the original tilted Polaroid frames breathe instead of clipping their edges */
+/* Mobile: keep the original tilted Polaroid carousel, but give each frame safe side gutters */
 @media(max-width:700px){
-  body .moments,
-  body .cinema-moments{
-    overflow:visible!important;
-  }
-  body .moments.section-wrap .photo-gallery.memory-wall.cinema-wall{
+  body .moments .cinema-wall{
+    display:flex!important;
     box-sizing:border-box!important;
-    width:calc(100% - 24px)!important;
+    width:100%!important;
     max-width:100%!important;
-    margin-left:auto!important;
-    margin-right:auto!important;
-    padding-left:7px!important;
-    padding-right:7px!important;
-    overflow:visible!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    padding:12px 10vw 22px!important;
+    gap:16px!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    scroll-padding-left:10vw!important;
+    scroll-padding-right:10vw!important;
+    scroll-snap-type:x mandatory!important;
   }
-  body .moments.section-wrap .photo-gallery.memory-wall.cinema-wall .cinema-frame{
+  body .moments .cinema-wall .cinema-frame,
+  body .moments .cinema-wall .cinema-frame:nth-child(n){
+    box-sizing:border-box!important;
+    flex:0 0 78vw!important;
+    width:78vw!important;
+    max-width:320px!important;
     min-width:0!important;
+    margin:0!important;
+    scroll-snap-align:center!important;
+  }
+  body .moments .cinema-wall .cinema-frame figcaption{
+    max-width:100%!important;
+    box-sizing:border-box!important;
+    overflow-wrap:anywhere!important;
   }
 }
