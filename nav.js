@@ -36,9 +36,8 @@
     if (currentLabel) currentLabel.textContent = entry.label;
     for (const candidate of entries) {
       const active = candidate === entry;
-      candidate.item.classList.toggle("active", active);
-      if (active) candidate.item.setAttribute("aria-current", "location");
-      else candidate.item.removeAttribute("aria-current");
+      candidate.item.classList.remove("active");
+      candidate.item.removeAttribute("aria-current");
     }
   }
 
