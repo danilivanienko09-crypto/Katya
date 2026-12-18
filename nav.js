@@ -1,109 +1,74 @@
 (() => {
   const nav = document.querySelector(".quick-nav");
   if (!nav) return;
-
   const launcher = nav.querySelector(".nav-launcher");
   const panel = nav.querySelector(".nav-panel");
-  const closeButton = nav.querySelector(".nav-close");
-  const currentLabel = nav.querySelector(".nav-launcher-copy strong");
+  const label = nav.querySelector(".nav-launcher-copy strong");
   const items = [...nav.querySelectorAll(".nav-item[data-target]")];
-  if (!launcher || !panel) return;
+  if (!launcher || !panel || !label) return;
 
-  const entries = items.map(item => {
-    const id = item.getAttribute("data-target");
-    const section = id ? document.getElementById(id) : null;
-    return section ? {
-      item,
-      section,
-      label: item.querySelector("b")?.textContent?.trim() || "Раздел"
-    } : null;
+  const sections = items.map(item => {
+    const id = item.dataset.target;
+    const section = document.getElementById(id);
+    return section ? { item, section, label: item.querySelector("b")?.textContent.trim() || "Раздел" } : null;
   }).filter(Boolean);
 
-  // Keep the reading order tied to the real document, not menu order.
-  const orderedSections = entries.slice().sort((a, b) =>
-    a.section.getBoundingClientRect().top + window.scrollY -
-    (b.section.getBoundingClientRect().top + window.scrollY)
-  );
-
-  function setOpen(open) {
-    panel.hidden = !open;
-    nav.classList.toggle("menu-open", open);
-    launcher.setAttribute("aria-expanded", String(open));
+  function closeMenu() {
+    panel.hidden = true;
+    launcher.setAttribute("aria-expanded", "false");
   }
-
-  function setCurrent(entry) {
-    if (!entry) return;
-    if (currentLabel) currentLabel.textContent = entry.label;
-    for (const candidate of entries) {
-      const active = candidate === entry;
-      candidate.item.classList.remove("active");
-      candidate.item.removeAttribute("aria-current");
-    }
+  function openMenu() {
+    panel.hidden = false;
+    launcher.setAttribute("aria-expanded", "true");
   }
-
   launcher.addEventListener("click", event => {
     event.preventDefault();
     event.stopPropagation();
-    setOpen(panel.hidden);
+    panel.hidden ? openMenu() : closeMenu();
   });
 
-  closeButton?.addEventListener("click", event => {
-    event.preventDefault();
-    event.stopPropagation();
-    setOpen(false);
-  });
-
-  entries.forEach(entry => {
-    entry.item.addEventListener("click", event => {
+  // Navigate directly to the exact section ID; don't rely on a cached section order.
+  items.forEach(item => {
+    item.addEventListener("click", event => {
       event.preventDefault();
       event.stopPropagation();
-      setOpen(false);
-
-      // Use the section's own scroll target. This avoids calculating a stale
-      // offset while the mobile browser chrome is expanding or collapsing.
-      history.replaceState(null, "", "#" + entry.section.id);
-      entry.section.scrollIntoView({ behavior: "smooth", block: "start" });
-      setCurrent(entry);
-    }, { passive: false });
+      const target = document.getElementById(item.dataset.target);
+      if (!target) return;
+      closeMenu();
+      history.replaceState(null, "", "#" + target.id);
+      const top = target.getBoundingClientRect().top + window.scrollY - 12;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      label.textContent = item.querySelector("b")?.textContent.trim() || "Раздел";
+    });
   });
 
   document.addEventListener("click", event => {
-    if (!nav.contains(event.target)) setOpen(false);
+    if (!nav.contains(event.target)) closeMenu();
   });
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape") setOpen(false);
+    if (event.key === "Escape") closeMenu();
   });
 
-  // Track the section at the top of the visible content area.
-  let framePending = false;
-  function updateCurrentFromScroll() {
-    framePending = false;
-    const line = window.scrollY + Math.min(150, window.innerHeight * 0.22);
-    let current = orderedSections[0];
-    for (const entry of orderedSections) {
-      const top = entry.section.getBoundingClientRect().top + window.scrollY;
-      if (top <= line + 4) current = entry;
-      else break;
+  // The visible title follows the section actually occupying the reading area.
+  let ticking = false;
+  function syncLabel() {
+    ticking = false;
+    const marker = Math.min(170, window.innerHeight * 0.28);
+    let current = sections[0];
+    for (const entry of sections) {
+      const top = entry.section.getBoundingClientRect().top;
+      if (top <= marker) current = entry;
     }
-    setCurrent(current);
+    if (current) label.textContent = current.label;
   }
-
   window.addEventListener("scroll", () => {
-    if (!framePending) {
-      framePending = true;
-      window.requestAnimationFrame(updateCurrentFromScroll);
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(syncLabel);
     }
   }, { passive: true });
-  window.addEventListener("resize", updateCurrentFromScroll, { passive: true });
-  window.addEventListener("hashchange", updateCurrentFromScroll);
-
-  // Account for browser restoration and deep links after layout is ready.
-  const initial = entries.find(entry => entry.section.id === location.hash.slice(1));
-  if (initial) {
-    setCurrent(initial);
-    requestAnimationFrame(() => initial.section.scrollIntoView({ block: "start" }));
-  } else {
-    updateCurrentFromScroll();
-  }
-  window.setTimeout(updateCurrentFromScroll, 250);
+  window.addEventListener("resize", syncLabel, { passive: true });
+  window.addEventListener("hashchange", syncLabel);
+  syncLabel();
+  setTimeout(syncLabel, 350);
 })();
