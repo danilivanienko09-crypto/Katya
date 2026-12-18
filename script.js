@@ -133,7 +133,7 @@ if(atmosphere){
     if(solved()){
       status.textContent="Фотография снова целая! 💗";
       win.hidden=false;
-      win.scrollIntoView({behavior:"smooth",block:"center"});
+      win.scrollIntoView({behavior:"smooth",block:"start"});
     } else status.textContent="Уже получается! Продолжай собирать ♥";
   }
   function shuffle() {
