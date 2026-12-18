@@ -181,18 +181,32 @@ if(atmosphere){
 
 
 
-// Open letter by tapping the envelope; avoid forced scrolling during animation.
+// Tap the envelope to open; use the fold control to close it again.
 (() => {
-  const envelope=document.getElementById('loveEnvelope');
-  if(!envelope)return;
-  const open=()=>{
-    if(envelope.classList.contains('is-open'))return;
-    envelope.classList.add('is-open');
-    envelope.setAttribute('aria-expanded','true');
-    envelope.setAttribute('aria-label','Письмо открыто');
-  };
-  envelope.addEventListener('click',open);
-  envelope.addEventListener('keydown',event=>{
-    if(event.key==='Enter'||event.key===' '){event.preventDefault();open();}
-  });
+ const wrap=document.getElementById('letterWrap');
+ const envelope=document.getElementById('loveEnvelope');
+ const fold=document.getElementById('letterFold');
+ if(!wrap||!envelope||!fold)return;
+ const open=()=>{
+   if(wrap.classList.contains('is-open'))return;
+   wrap.classList.remove('is-closing');
+   wrap.classList.add('is-open');
+   envelope.setAttribute('aria-expanded','true');
+   envelope.setAttribute('aria-label','Письмо открыто');
+   fold.hidden=false;
+ };
+ const close=()=>{
+   if(!wrap.classList.contains('is-open'))return;
+   wrap.classList.remove('is-open');
+   wrap.classList.add('is-closing');
+   envelope.setAttribute('aria-expanded','false');
+   envelope.setAttribute('aria-label','Открыть письмо для Кати');
+   fold.hidden=true;
+   window.setTimeout(()=>wrap.classList.remove('is-closing'),1200);
+ };
+ envelope.addEventListener('click',open);
+ envelope.addEventListener('keydown',event=>{
+   if(event.key==='Enter'||event.key===' '){event.preventDefault();open();}
+ });
+ fold.addEventListener('click',close);
 })();
