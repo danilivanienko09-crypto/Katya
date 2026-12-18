@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=memorywall3">
+  <link rel="stylesheet" href="style.css?v=storygallery4">
 </head>
 <body>
   <div class="grain"></div>
@@ -53,6 +53,7 @@
         <h2>Моменты,<br><em>которые хочется оставить.</em></h2>
         <p>Маленькая история о нас — в фотографиях, к которым хочется возвращаться.</p>
       </div>
+      <div class="gallery-intro"><span class="gallery-sparkle">✦</span><span>НАША МАЛЕНЬКАЯ ИСТОРИЯ</span><span class="gallery-sparkle">✦</span></div>
       <div class="photo-gallery memory-wall">
         <button class="gallery-photo" type="button" data-photo="images/photo-01.jpg" aria-label="Открыть фотографию 1 на весь экран">
           <img src="images/photo-01.jpg" alt="Наш момент 1" loading="lazy">
@@ -214,8 +215,11 @@
 
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <button class="lightbox-close" id="photoClose" aria-label="Закрыть">×</button>
+    <button class="lightbox-nav lightbox-prev" id="photoPrev" aria-label="Предыдущее фото">‹</button>
+    <button class="lightbox-nav lightbox-next" id="photoNext" aria-label="Следующее фото">›</button>
+    <div class="lightbox-count" id="photoCount"></div>
     <img src="images/photo.jpg" alt="Наш момент с Катей" id="lightboxImage">
   </div>
-  <script src="script.js?v=gallery1"></script>
+  <script src="script.js?v=storygallery4"></script>
 </body>
 </html>
