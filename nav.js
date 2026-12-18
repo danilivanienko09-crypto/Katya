@@ -1,41 +1,43 @@
 (() => {
-  const targets = {
-    home: "home",
-    moments: "moments",
-    puzzle: "puzzle",
-    letter: "letter",
-    story: "story",
-    sky: "sky",
-    "little-hug": "little-hug",
-    "heart-game": "heart-game",
-    scratch: "scratch"
+  const nav = document.querySelector(".quick-nav");
+  if (!nav) return;
+
+  const closeMenus = () => {
+    nav.querySelectorAll(".dock-more[open]").forEach(menu => { menu.open = false; });
   };
-  function navigate(event) {
-    const nav = document.querySelector(".quick-nav");
-    if (!nav) return;
-    const control = event.target && event.target.closest ? event.target.closest("[data-target]") : null;
+
+  function go(control, event) {
     if (!control || !nav.contains(control)) return;
-    const id = targets[control.getAttribute("data-target")];
+    const id = control.getAttribute("data-target");
     const section = id && document.getElementById(id);
-    event.preventDefault();
-    event.stopPropagation();
-    if (event.stopImmediatePropagation) event.stopImmediatePropagation();
     if (!section) return;
-    nav.querySelectorAll(".dock-link").forEach(button => button.classList.toggle("active", button === control));
-    const details = control.closest(".dock-more");
-    if (details) details.open = false;
-    section.scrollIntoView({behavior:"smooth",block:"start"});
+
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      event.stopImmediatePropagation();
+    }
+
+    nav.querySelectorAll(".dock-link").forEach(button => {
+      button.classList.toggle("active", button === control);
+    });
+    closeMenus();
+
+    // Calculate the page position explicitly; this is more reliable than
+    // scrollIntoView for a fixed dock in iOS Safari.
+    const top = section.getBoundingClientRect().top + window.pageYOffset - 12;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
   }
-  // Capture before gallery/lightbox handlers so a dock tap can never activate a photo beneath it.
-  document.addEventListener("click", navigate, true);
-  document.addEventListener("touchend", event => {
-    const control = event.target && event.target.closest ? event.target.closest(".quick-nav [data-target]") : null;
-    if (!control) return;
-    // Let the synthesized click perform the navigation; suppress any underlying touch action.
-    event.stopPropagation();
-  }, true);
+
+  // Capture the click before gallery/photo handlers can receive it.
   document.addEventListener("click", event => {
-    const menu = document.querySelector(".dock-more");
-    if (menu && !menu.contains(event.target)) menu.open = false;
-  });
+    const control = event.target && event.target.closest
+      ? event.target.closest(".quick-nav [data-target]")
+      : null;
+    if (control) go(control, event);
+  }, true);
+
+  document.addEventListener("click", event => {
+    if (!nav.contains(event.target)) closeMenus();
+  }, false);
 })();
