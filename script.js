@@ -635,3 +635,20 @@ if(atmosphere){
   window.addEventListener("resize",resize);canvas.setAttribute("tabindex","0");
   resize();hud();
 })();
+
+/* Games hub tab switching */
+(() => {
+  const rain=document.getElementById("heart-rain"),dash=document.getElementById("love-dash");
+  const tabRain=document.getElementById("tabRain"),tabDash=document.getElementById("tabDash");
+  if(!rain||!dash||!tabRain||!tabDash)return;
+  function show(which){
+    const isRain=which==="rain";
+    rain.hidden=!isRain;dash.hidden=isRain;
+    tabRain.classList.toggle("is-active",isRain);tabDash.classList.toggle("is-active",!isRain);
+    tabRain.setAttribute("aria-selected",String(isRain));tabDash.setAttribute("aria-selected",String(!isRain));
+    requestAnimationFrame(()=>window.dispatchEvent(new Event("resize")));
+  }
+  tabRain.addEventListener("click",()=>show("rain"));
+  tabDash.addEventListener("click",()=>show("dash"));
+  show("rain");
+})();
