@@ -1670,3 +1670,12 @@ html{scroll-behavior:smooth;scroll-padding-top:18px}
   text-align:left!important;padding:11px 12px!important;border-radius:10px!important;font-size:12px!important}
  .quick-nav .dock-menu button:active{background:rgba(232,169,188,.14)!important}
 }
+
+/* Navigation hit-area fix: keep the dock above all page content and clickable on iOS */
+.quick-nav{position:fixed!important;z-index:2147483000!important;pointer-events:auto!important;isolation:isolate!important}
+.quick-nav *{pointer-events:auto!important}
+.quick-nav .dock-link,.quick-nav .dock-more summary{position:relative!important;z-index:2!important;touch-action:manipulation!important;cursor:pointer!important}
+@media(max-width:700px){
+ .quick-nav{left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;width:auto!important}
+ body{padding-bottom:115px!important}
+}
