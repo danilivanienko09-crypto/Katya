@@ -90,76 +90,102 @@ if(atmosphere){
 
 
 
-// Interactive 4x4 photo puzzle: tap two pieces or drag one onto another.
+// Stable 3x3 photo puzzle: tap one piece, then another to swap them.
 (() => {
   const board = document.getElementById("puzzleBoard");
-  if (!board) return;
+  if (!board || board.dataset.initialized === "1") return;
+  board.dataset.initialized = "1";
   const movesLabel = document.getElementById("puzzleMoves");
   const status = document.getElementById("puzzleStatus");
   const win = document.getElementById("puzzleWin");
   const preview = document.getElementById("showPreview");
+  const shuffleButton = document.getElementById("shufflePuzzle");
+  const againButton = document.getElementById("playAgain");
   const size = 3;
-  let order = Array.from({length:size*size}, (_,i)=>i);
-  let selected = null, moves = 0, dragFrom = null;
-  const solved = () => order.every((value,index)=>value===index);
-  const position = index => ({x:index%size,y:Math.floor(index/size)});
+  const imageUrl = "images/photo-01.jpg";
+  let order = Array.from({ length: size * size }, (_, i) => i);
+  let selected = -1;
+  let moves = 0;
+  let previewOpen = false;
+  const solved = () => order.every((piece, index) => piece === index);
+
   function render() {
-    board.innerHTML = "";
-    order.forEach((piece,index) => {
-      const p=position(piece), tile=document.createElement("button");
-      tile.type="button";
-      tile.className="puzzle-piece"+(selected===index?" selected":"");
-      tile.setAttribute("aria-label","Кусочек "+(piece+1));
-      tile.style.backgroundImage="url(\"images/photo-01.jpg\")"; tile.style.backgroundSize="300% 300%"; tile.style.setProperty("--piece-x",(p.x*50)+"%"); tile.style.setProperty("--piece-y",(p.y*50)+"%"); tile.style.backgroundPosition=(p.x*50)+"% "+(p.y*50)+"%"; tile.style.backgroundRepeat="no-repeat"; tile.style.backgroundColor="#211923";
-      tile.draggable=true;
-      tile.addEventListener("click",()=>choose(index));
-      tile.addEventListener("dragstart",e=>{dragFrom=index;e.dataTransfer.setData("text/plain",String(index));});
-      tile.addEventListener("dragover",e=>{e.preventDefault();tile.classList.add("drag-over");});
-      tile.addEventListener("dragleave",()=>tile.classList.remove("drag-over"));
-      tile.addEventListener("drop",e=>{e.preventDefault();tile.classList.remove("drag-over");swap(dragFrom,index);dragFrom=null;});
+    board.replaceChildren();
+    order.forEach((piece, slot) => {
+      const tile = document.createElement("button");
+      const sourceX = piece % size;
+      const sourceY = Math.floor(piece / size);
+      tile.type = "button";
+      tile.className = "puzzle-piece" + (selected === slot ? " selected" : "");
+      tile.setAttribute("aria-label", "Фрагмент " + (piece + 1) + (selected === slot ? ", выбран" : ""));
+      tile.style.backgroundImage = 'url("' + imageUrl + '")';
+      tile.style.backgroundSize = "300% 300%";
+      tile.style.backgroundPosition = (sourceX * 50) + "% " + (sourceY * 50) + "%";
+      tile.style.backgroundRepeat = "no-repeat";
+      tile.style.visibility = previewOpen ? "hidden" : "visible";
+      tile.draggable = false;
+      tile.addEventListener("click", () => choose(slot));
       board.appendChild(tile);
     });
-    movesLabel.textContent="ХОДЫ: "+moves;
+    if (movesLabel) movesLabel.textContent = "ХОДЫ: " + moves;
+    board.style.backgroundImage = previewOpen ? 'url("' + imageUrl + '")' : "none";
+    board.style.backgroundSize = previewOpen ? "100% 100%" : "";
   }
-  function choose(index) {
-    if(selected===null){selected=index;render();return;}
-    if(selected===index){selected=null;render();return;}
-    swap(selected,index);
-  }
-  function swap(a,b) {
-    if(a===null||a===undefined||b===null||b===undefined||a===b)return;
-    [order[a],order[b]]=[order[b],order[a]];
-    selected=null;moves++;render();
-    if(solved()){
-      status.textContent="Фотография снова целая! 💗";
-      win.hidden=false;
-      win.scrollIntoView({behavior:"smooth",block:"start"});
-    } else status.textContent="Уже получается! Продолжай собирать ♥";
-  }
-  function shuffle() {
-    do {
-      for(let i=order.length-1;i>0;i--){
-        const k=Math.floor(Math.random()*(i+1));
-        [order[i],order[k]]=[order[k],order[i]];
+
+  function choose(slot) {
+    if (previewOpen) return;
+    if (selected < 0) {
+      selected = slot;
+      render();
+      return;
+    }
+    if (selected === slot) {
+      selected = -1;
+      render();
+      return;
+    }
+    [order[selected], order[slot]] = [order[slot], order[selected]];
+    selected = -1;
+    moves++;
+    render();
+    if (solved()) {
+      if (status) status.textContent = "Фотография снова целая! 💗";
+      if (win) {
+        win.hidden = false;
+        win.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
-    } while(solved());
-    selected=null;moves=0;win.hidden=true;
-    status.textContent="Собери наше фото из 9 крупных кусочков 💗";
-    board.style.backgroundImage="";
-    board.style.backgroundSize="";
-    board.querySelectorAll(".puzzle-piece").forEach(tile=>tile.style.visibility="visible");
-    preview.dataset.open="0";preview.textContent="Посмотреть фото";
+    } else if (status) status.textContent = "Уже получается! Продолжай собирать ♥";
+  }
+
+  function shuffle() {
+    // Start from the solved state and perform valid swaps so every layout is solvable.
+    order = Array.from({ length: size * size }, (_, i) => i);
+    for (let i = 0; i < 36; i++) {
+      const a = Math.floor(Math.random() * order.length);
+      let b = Math.floor(Math.random() * order.length);
+      if (a === b) b = (b + 1) % order.length;
+      [order[a], order[b]] = [order[b], order[a]];
+    }
+    if (solved()) [order[0], order[1]] = [order[1], order[0]];
+    selected = -1;
+    moves = 0;
+    previewOpen = false;
+    if (win) win.hidden = true;
+    if (status) status.textContent = "Собери наше фото из 9 крупных кусочков 💗";
+    if (preview) {
+      preview.dataset.open = "0";
+      preview.textContent = "Посмотреть фото";
+    }
     render();
   }
-  document.getElementById("shufflePuzzle").addEventListener("click",shuffle);
-  document.getElementById("playAgain").addEventListener("click",shuffle);
-  preview.addEventListener("click",()=>{
-    const opened=preview.dataset.open==="1";
-    preview.dataset.open=opened?"0":"1";
-    preview.textContent=opened?"Посмотреть фото":"Скрыть фото";
-    board.style.backgroundImage=opened?"":"url('images/photo-01.jpg')";
-    board.style.backgroundSize=opened?"":"100% 100%";
-    board.querySelectorAll(".puzzle-piece").forEach(tile=>tile.style.visibility=opened?"visible":"hidden");
+
+  if (shuffleButton) shuffleButton.addEventListener("click", shuffle);
+  if (againButton) againButton.addEventListener("click", shuffle);
+  if (preview) preview.addEventListener("click", () => {
+    previewOpen = !previewOpen;
+    preview.dataset.open = previewOpen ? "1" : "0";
+    preview.textContent = previewOpen ? "Скрыть фото" : "Посмотреть фото";
+    render();
   });
   shuffle();
 })();
