@@ -406,6 +406,147 @@ if(atmosphere){
 })();
 
 
+/* Heart Rain arcade — difficulty, levels, power hearts and pause. */
+(() => {
+  const stage=document.getElementById("rainStage"),canvas=document.getElementById("rainCanvas");
+  const startButton=document.getElementById("rainStart"),overlay=document.getElementById("rainOverlay");
+  const overlayTitle=document.getElementById("rainOverlayTitle"),overlayText=document.getElementById("rainOverlayText");
+  const scoreNode=document.getElementById("rainScore"),bestNode=document.getElementById("rainBest"),livesNode=document.getElementById("rainLives");
+  const levelNode=document.getElementById("rainLevel"),status=document.getElementById("rainStatus"),pauseButton=document.getElementById("rainPause");
+  const modeButtons=[...document.querySelectorAll(".rain-mode")];
+  if(!stage||!canvas||!startButton||!overlay||!scoreNode||!bestNode||!livesNode||!levelNode||!pauseButton||!modeButtons.length)return;
+  if(stage.dataset.ready==="2")return;stage.dataset.ready="2";
+  const ctx=canvas.getContext("2d");if(!ctx)return;
+  const modes={
+    easy:{label:"Нежно",spawn:.92,speed:92,dark:.09,lives:5},
+    normal:{label:"Ритм",spawn:.72,speed:125,dark:.15,lives:3},
+    hard:{label:"Ураган",spawn:.53,speed:158,dark:.23,lives:3}
+  };
+  let mode="easy",width=0,height=0,dpr=1,raf=0,last=0,spawnClock=0,elapsed=0;
+  let running=false,paused=false,score=0,lives=5,streak=0,level=1,best=0;
+  let items=[],particles=[],basketX=0,targetX=0,shake=0;
+  const keys={left:false,right:false},store="katya-heart-rain-v2-";
+  const bestKey=()=>store+mode;
+  function loadBest(){try{return Number(localStorage.getItem(bestKey()))||0;}catch(e){return 0;}}
+  best=loadBest();bestNode.textContent=String(best);
+  function setMode(next){
+    if(running||paused)return;
+    mode=modes[next]?next:"easy";best=loadBest();bestNode.textContent=String(best);
+    modeButtons.forEach(b=>{const on=b.dataset.mode===mode;b.classList.toggle("is-active",on);b.setAttribute("aria-pressed",String(on));});
+    lives=modes[mode].lives;updateHud();
+    status.textContent=modes[mode].label+" — "+lives+" жизней. Рекорд отдельный для каждой сложности.";
+    overlayText.textContent="Лови розовые сердечки, избегай тёмных и хватай золотые бонусы. "+modes[mode].label+" режим.";
+  }
+  function resize(){
+    const r=stage.getBoundingClientRect();width=Math.max(280,r.width);height=Math.max(260,r.height);
+    dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);basketX=Math.max(38,Math.min(width-38,basketX||width/2));targetX=basketX;draw();
+  }
+  function heartPath(x,y,s){
+    ctx.beginPath();ctx.moveTo(x,y+s*.34);ctx.bezierCurveTo(x-s*1.25,y-s*.38,x-s*.58,y-s*1.12,x,y-s*.48);
+    ctx.bezierCurveTo(x+s*.58,y-s*1.12,x+s*1.25,y-s*.38,x,y+s*.34);ctx.closePath();
+  }
+  function heart(x,y,s,type="pink",alpha=1){
+    ctx.save();ctx.globalAlpha=alpha;
+    const colors=type==="dark"?["#a18ba0","#3c3042"]:type==="gold"?["#fff3b0","#d39b43"]:["#ffe5ee","#b85c83"];
+    const g=ctx.createRadialGradient(x-s*.25,y-s*.5,1,x,y,s*1.3);g.addColorStop(0,colors[0]);g.addColorStop(1,colors[1]);
+    heartPath(x,y,s);ctx.shadowColor=type==="dark"?"rgba(45,28,52,.3)":type==="gold"?"rgba(255,215,120,.8)":"rgba(244,161,193,.7)";
+    ctx.shadowBlur=type==="dark"?3:15;ctx.fillStyle=g;ctx.fill();ctx.lineWidth=1;ctx.strokeStyle="rgba(255,245,250,.55)";ctx.stroke();ctx.restore();
+  }
+  function drawBasket(){
+    const y=height-34;ctx.save();ctx.translate(basketX,y);ctx.shadowColor="rgba(239,160,190,.65)";ctx.shadowBlur=17;
+    ctx.beginPath();ctx.moveTo(-35,-13);ctx.quadraticCurveTo(-31,16,0,16);ctx.quadraticCurveTo(31,16,35,-13);
+    ctx.strokeStyle="#f3bfd0";ctx.lineWidth=5;ctx.lineCap="round";ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-29,-9);ctx.quadraticCurveTo(0,-18,29,-9);ctx.strokeStyle="#fff0f6";ctx.lineWidth=2;ctx.stroke();ctx.restore();
+  }
+  function draw(){
+    if(!ctx||!width)return;ctx.clearRect(0,0,width,height);
+    const bg=ctx.createLinearGradient(0,0,0,height);bg.addColorStop(0,"rgba(57,37,57,.25)");bg.addColorStop(1,"rgba(15,10,19,.12)");
+    ctx.fillStyle=bg;ctx.fillRect(0,0,width,height);
+    for(let i=0;i<30;i++){const x=(i*83+19)%width,y=(i*47+13)%height;ctx.fillStyle="rgba(255,220,235,"+(.1+(i%3)*.06)+")";ctx.beginPath();ctx.arc(x,y,i%3===0?1.5:1,0,Math.PI*2);ctx.fill();}
+    items.forEach(o=>heart(o.x,o.y,o.size,o.type));
+    particles.forEach(p=>heart(p.x,p.y,p.size,p.type,Math.max(0,p.life)));
+    drawBasket();
+    if(running){ctx.fillStyle="rgba(255,226,237,.55)";ctx.font="10px sans-serif";ctx.textAlign="center";ctx.fillText("УРОВЕНЬ "+level,width/2,19);}
+    if(shake>0){ctx.save();ctx.strokeStyle="rgba(255,190,210,.25)";ctx.lineWidth=2;ctx.strokeRect(4,4,width-8,height-8);ctx.restore();}
+  }
+  function updateHud(){
+    scoreNode.textContent=String(score);livesNode.textContent="♥ ".repeat(lives).trim()||"—";
+    livesNode.setAttribute("aria-label","Жизней: "+lives);levelNode.textContent=String(level);
+  }
+  function burst(x,y,type="pink",count=8){
+    for(let i=0;i<count;i++){const a=Math.PI*2*i/count,v=35+Math.random()*65;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,size:3+Math.random()*4,life:.85,type});}
+  }
+  function setBest(){if(score>best){best=score;bestNode.textContent=String(best);try{localStorage.setItem(bestKey(),String(best));}catch(e){}}}
+  function lose(reason){
+    lives=Math.max(0,lives-1);streak=0;shake=.18;updateHud();status.textContent=reason;
+    if(!lives)endGame();
+  }
+  function spawn(){
+    const cfg=modes[mode],roll=Math.random(),type=roll<cfg.dark+Math.min(.08,level*.008)?"dark":roll>.94?"gold":"pink";
+    items.push({x:25+Math.random()*(width-50),y:-26,size:type==="gold"?17:13+Math.random()*5,speed:cfg.speed+Math.random()*55+(level-1)*13, type,phase:Math.random()*6.28,drift:(Math.random()-.5)*25});
+  }
+  function frame(t){
+    if(!running)return;const dt=Math.min(.035,(t-last)/1000||0);last=t;elapsed+=dt;spawnClock+=dt;shake=Math.max(0,shake-dt);
+    const cfg=modes[mode],interval=Math.max(.29,cfg.spawn-(level-1)*.045);
+    while(spawnClock>=interval){spawnClock-=interval;spawn();}
+    if(keys.left)targetX-=340*dt;if(keys.right)targetX+=340*dt;
+    targetX=Math.max(38,Math.min(width-38,targetX));basketX+=(targetX-basketX)*Math.min(1,dt*15);
+    const by=height-34;
+    for(let i=items.length-1;i>=0;i--){
+      const o=items[i];o.y+=o.speed*dt;o.x+=Math.sin(elapsed*2+o.phase)*o.drift*dt;
+      if(Math.abs(o.x-basketX)<39&&o.y>by-42&&o.y<by+7){
+        items.splice(i,1);burst(o.x,o.y,o.type,o.type==="gold"?16:8);
+        if(o.type==="dark")lose("Тёмное сердечко! Осторожнее ♥");
+        else if(o.type==="gold"){
+          score+=50;lives=Math.min(modes[mode].lives+2,lives+1);streak+=2;
+          status.textContent="Золотое сердечко! +50 очков и дополнительная жизнь ✨";updateHud();setBest();
+        }else{
+          streak++;score+=10+Math.min(20,Math.floor(streak/3)*2);
+          status.textContent=streak>=3?"Серия x"+streak+"! Так держать ♥":"Поймала! Ещё одно ♥";
+          const nextLevel=Math.floor(score/100)+1;
+          if(nextLevel>level){level=nextLevel;status.textContent="Уровень "+level+"! Дождь ускоряется ♥";}
+          updateHud();setBest();
+        }
+      }else if(o.y>height+20){items.splice(i,1);if(o.type==="pink")lose("Сердечко улетело мимо. Ещё получится!");}
+    }
+    particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt*1.65;});particles=particles.filter(p=>p.life>0);
+    draw();if(running)raf=requestAnimationFrame(frame);
+  }
+  function pause(){
+    if(!running)return;running=false;paused=true;cancelAnimationFrame(raf);pauseButton.textContent="▶ Продолжить";pauseButton.disabled=false;
+    overlayTitle.textContent="Небольшая передышка";overlayText.textContent="Твой счёт — "+score+". Сердечки подождут ♥";
+    startButton.textContent="Продолжить игру";overlay.hidden=false;draw();
+  }
+  function resume(){
+    if(!paused)return;paused=false;running=true;overlay.hidden=true;pauseButton.textContent="Ⅱ Пауза";last=0;raf=requestAnimationFrame(frame);
+  }
+  function start(){
+    if(paused){resume();return;}
+    cancelAnimationFrame(raf);running=true;paused=false;score=0;lives=modes[mode].lives;streak=0;level=1;elapsed=0;spawnClock=0;items=[];particles=[];
+    basketX=width/2;targetX=basketX;last=0;updateHud();status.textContent="Лови розовые, избегай тёмных и не пропускай золотые ♥";
+    overlay.hidden=true;pauseButton.disabled=false;pauseButton.textContent="Ⅱ Пауза";raf=requestAnimationFrame(frame);
+  }
+  function endGame(){
+    running=false;paused=false;cancelAnimationFrame(raf);pauseButton.disabled=true;pauseButton.textContent="Ⅱ Пауза";
+    const newRecord=score>best;
+    setBest();
+    overlayTitle.textContent="Дождь закончился";
+    overlayText.textContent="Ты набрала "+score+" очков и дошла до "+level+" уровня. "+(newRecord?"Новый рекорд! ":"")+"Попробуешь ещё раз?";
+    startButton.textContent="Играть ещё ♥";overlay.hidden=false;draw();
+  }
+  function movePointer(e){const r=canvas.getBoundingClientRect();targetX=Math.max(38,Math.min(width-38,e.clientX-r.left));}
+  canvas.addEventListener("pointerdown",e=>{if(!running)return;canvas.setPointerCapture?.(e.pointerId);movePointer(e);});
+  canvas.addEventListener("pointermove",e=>{if(running&&(e.buttons>0||e.pointerType==="touch"))movePointer(e);});
+  canvas.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();keys[e.key==="ArrowLeft"?"left":"right"]=true;}});
+  canvas.addEventListener("keyup",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight")keys[e.key==="ArrowLeft"?"left":"right"]=false;});
+  modeButtons.forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
+  startButton.addEventListener("click",start);pauseButton.addEventListener("click",()=>paused?resume():pause());
+  document.addEventListener("visibilitychange",()=>{if(document.hidden&&running)pause();});
+  window.addEventListener("resize",resize);canvas.setAttribute("tabindex","0");
+  resize();setMode("easy");updateHud();
+})();
+
 /* Love Dash — endless heart runner. */
 (() => {
   const stage=document.getElementById("dashStage"),canvas=document.getElementById("dashCanvas");
