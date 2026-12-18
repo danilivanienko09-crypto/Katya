@@ -630,3 +630,42 @@ body .moments .gallery-note{margin-top:42px!important;color:#e6bfd0!important;fo
   visibility: visible !important;
   transform: none !important;
 }
+
+
+/* CINEMA 10 — full photographs, no cropping */
+.cinema-frame .gallery-photo {
+  padding: 10px !important;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(116,76,101,.22), transparent 72%),
+    linear-gradient(145deg, #302333, #17121c) !important;
+  border: 1px solid rgba(241,194,214,.48) !important;
+  box-shadow: 0 18px 48px rgba(0,0,0,.38), 0 0 0 1px rgba(255,255,255,.035), inset 0 0 22px rgba(255,255,255,.035) !important;
+}
+.cinema-frame .gallery-photo img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  background: #17121c !important;
+  filter: none !important;
+}
+.cinema-frame .gallery-photo:before {
+  background: transparent !important;
+}
+.cinema-frame .gallery-photo:after {
+  inset: 5px !important;
+  border: 1px solid rgba(255,235,244,.10) !important;
+}
+.cinema-frame .gallery-photo:hover img {
+  transform: none !important;
+  filter: none !important;
+}
+.cinema-frame figcaption {
+  color: #ead4df !important;
+  text-shadow: 0 2px 12px rgba(0,0,0,.35);
+  letter-spacing: .15px;
+}
+@media(max-width:700px) {
+  .cinema-frame .gallery-photo { padding: 7px !important; }
+  .cinema-frame .gallery-photo:after { inset: 4px !important; }
+}
