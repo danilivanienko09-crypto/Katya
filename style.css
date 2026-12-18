@@ -1472,3 +1472,8 @@ body .moments .cinema-wall .frame-heart:before,body .moments .cinema-wall .frame
   .puzzle-win h3{font-size:24px!important;line-height:1.25!important;margin:4px 0!important}
   .puzzle-win p{margin:7px 0 12px!important}
 }
+
+
+/* Fix puzzle crop: every tile must map to an exact 1/3 × 1/3 area of the full portrait photo. */
+#puzzleBoard{aspect-ratio:3/4!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(3,minmax(0,1fr))!important;}
+#puzzleBoard .puzzle-piece{background-image:url('images/photo-01.jpg')!important;background-size:300% 300%!important;background-repeat:no-repeat!important;background-position:var(--piece-x,0%) var(--piece-y,0%)!important;}
