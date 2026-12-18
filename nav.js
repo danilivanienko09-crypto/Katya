@@ -50,12 +50,14 @@
     entry.item.addEventListener("click", event => {
       event.preventDefault();
       event.stopPropagation();
-      setCurrent(entry);
       setOpen(false);
 
-      const top = window.scrollY + entry.section.getBoundingClientRect().top - 14;
+      const top = window.scrollY + entry.section.getBoundingClientRect().top - 12;
       history.replaceState(null, "", "#" + entry.section.id);
       window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      // Update the label from the section actually reached, not from the tap.
+      window.setTimeout(updateCurrentFromScroll, 450);
+      window.setTimeout(updateCurrentFromScroll, 900);
     }, { passive: false });
   });
 
@@ -66,21 +68,24 @@
     if (event.key === "Escape") setOpen(false);
   });
 
-  // Track the section at the reading line without changing the scroll position.
+  // Determine the section physically underneath the reading line.
+  // This avoids stale labels when a long photo gallery occupies most of the screen.
   let ticking = false;
   function updateCurrentFromScroll() {
     ticking = false;
-    const line = Math.min(window.innerHeight * 0.34, 260);
-    let current = entries[0];
-    let bestDistance = Infinity;
-    for (const entry of entries) {
-      const rect = entry.section.getBoundingClientRect();
-      const distance = rect.top <= line && rect.bottom > line
-        ? 0
-        : Math.abs(rect.top - line) + (rect.top > line ? 10000 : 0);
-      if (distance < bestDistance) {
-        bestDistance = distance;
-        current = entry;
+    const y = Math.min(Math.max(120, window.innerHeight * 0.42), window.innerHeight - 100);
+    const x = Math.round(window.innerWidth * 0.5);
+    const hit = document.elementFromPoint(x, y);
+    const sectionNode = hit?.closest("section[id]");
+    let current = sectionNode ? entries.find(entry => entry.section === sectionNode) : null;
+
+    if (!current) {
+      const line = window.scrollY + y;
+      current = entries[0];
+      for (const entry of entries) {
+        const top = entry.section.getBoundingClientRect().top + window.scrollY;
+        if (top <= line + 2) current = entry;
+        else break;
       }
     }
     if (current) setCurrent(current);
@@ -95,5 +100,5 @@
 
   const initial = entries.find(entry => entry.section.id === location.hash.slice(1));
   setCurrent(initial || entries[0]);
-  updateCurrentFromScroll();
+  window.setTimeout(updateCurrentFromScroll, 80);
 })();
