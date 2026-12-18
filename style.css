@@ -1249,3 +1249,27 @@ body{padding-bottom:92px}
  .dock-menu{width:180px;right:-4px}
  body{padding-bottom:82px}
 }
+
+
+/* Unified navigation icon system */
+.quick-nav .dock-icon{
+  width:24px;height:24px;display:flex;align-items:center;justify-content:center;
+  color:#e8a9bc;flex:0 0 24px;font-size:0;line-height:1
+}
+.quick-nav .dock-icon svg{
+  display:block;width:22px;height:22px;fill:none;stroke:currentColor;
+  stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round
+}
+.quick-nav .dock-link,.quick-nav .dock-more summary{
+  min-height:48px
+}
+.quick-nav .dock-link small,.quick-nav .dock-more summary small{
+  font-size:9px;line-height:1.2;font-weight:500;letter-spacing:.02em
+}
+.quick-nav .dock-link:active .dock-icon,.quick-nav .dock-more summary:active .dock-icon{
+  color:#f4c8d6
+}
+@media(max-width:700px){
+ .quick-nav .dock-icon{width:24px;height:24px;flex-basis:24px}
+ .quick-nav .dock-icon svg{width:22px;height:22px}
+}
