@@ -2026,3 +2026,23 @@ html{scroll-padding-top:12px!important}
  .rain-pause{padding:7px 11px;font-size:10px}
  .rain-stage{padding-top:0}
 }
+
+
+/* Love Dash runner */
+.dash-card{position:relative}
+.dash-hud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:22px 0 16px}
+.dash-hud>div{min-width:0;padding:13px 8px;border:1px solid rgba(243,191,208,.2);border-radius:18px;background:rgba(255,255,255,.035);display:flex;flex-direction:column;align-items:center;gap:7px}
+.dash-hud small{font:700 9px "DM Sans",sans-serif;letter-spacing:1.5px;color:#bda6b6}
+.dash-hud strong{font:700 23px "DM Sans",sans-serif;color:#f3bfd0;font-variant-numeric:tabular-nums}
+.dash-stage{position:relative;height:360px;overflow:hidden;border:1px solid rgba(243,191,208,.25);border-radius:24px;background:#1a1220;touch-action:manipulation}
+#dashCanvas{display:block;width:100%;height:100%;touch-action:manipulation;outline:none}
+.dash-overlay{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px;background:rgba(24,15,28,.76);backdrop-filter:blur(5px)}
+.dash-overlay[hidden]{display:none}
+.dash-overlay-heart{font-size:38px;color:#f3bfd0;text-shadow:0 0 22px #e58eae;margin-bottom:10px}
+.dash-overlay strong{font:600 24px "Playfair Display",serif;color:#ffe8f0}
+.dash-overlay p{max-width:330px;color:#d4bdcb;font-size:13px;line-height:1.6}
+.dash-pause{position:absolute;z-index:4;right:12px;top:12px;width:40px;height:40px;border:1px solid rgba(243,191,208,.35);border-radius:50%;background:rgba(25,16,29,.7);color:#f7d8e4;font-size:17px}
+.dash-pause:disabled{opacity:.35}
+.dash-hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:rgba(255,226,237,.65);font:700 9px "DM Sans",sans-serif;letter-spacing:2px;pointer-events:none}
+.dash-hint[hidden]{display:none}
+@media(max-width:600px){.dash-hud{gap:6px}.dash-hud>div{padding:10px 4px}.dash-hud small{font-size:8px;letter-spacing:.8px}.dash-hud strong{font-size:19px}.dash-stage{height:330px}}
