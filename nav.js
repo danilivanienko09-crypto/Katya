@@ -36,16 +36,6 @@
     nav.classList.toggle("menu-open", open);
   });
 
-  // Use native anchor navigation to avoid custom scroll conflicts on iOS Safari.
-  nav.addEventListener("click", event => {
-    const item = event.target.closest(".nav-item[data-target]");
-    if (!item || !nav.contains(item)) return;
-    const targetId = item.dataset.target;
-    if (!document.getElementById(targetId)) return;
-    setCurrent(targetId);
-    requestAnimationFrame(closeMenu);
-  }, true);
-
   document.addEventListener("click", event => {
     if (!nav.contains(event.target)) closeMenu();
   });
