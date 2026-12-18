@@ -2003,3 +2003,22 @@ html{scroll-padding-top:12px!important}
  #rainLives{font-size:13px;letter-spacing:1px}
 }
 @media(prefers-reduced-motion:reduce){.rain-start:active{transform:none}}
+
+
+/* Heart Rain — difficulty and arcade controls */
+.rain-difficulty{display:flex;justify-content:center;gap:8px;margin:0 auto 15px}
+.rain-mode{min-width:88px;padding:9px 15px;border:1px solid rgba(243,191,208,.25);border-radius:24px;background:rgba(255,255,255,.035);color:rgba(248,229,237,.72);font:600 11px "DM Sans",sans-serif;letter-spacing:.5px;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s}
+.rain-mode.is-active{background:linear-gradient(135deg,rgba(233,169,191,.95),rgba(185,109,145,.95));border-color:#f5c5d6;color:#321f2d;box-shadow:0 4px 16px rgba(215,135,166,.2)}
+.rain-mode:active{transform:scale(.96)}
+.arcade-hud{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rain-actions{display:flex;justify-content:flex-end;margin:-3px 0 10px}
+.rain-pause{padding:7px 14px;border:1px solid rgba(243,191,208,.24);border-radius:20px;background:rgba(255,255,255,.045);color:#f3c7d7;font:600 11px "DM Sans",sans-serif;cursor:pointer}
+.rain-pause:disabled{opacity:.35;cursor:default}
+.rain-mode:focus-visible,.rain-pause:focus-visible,.rain-start:focus-visible{outline:2px solid #fff0f6;outline-offset:3px}
+@media(max-width:600px){
+ .rain-mode{min-width:0;flex:1;padding:10px 7px;font-size:10px}
+ .arcade-hud{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .arcade-hud small{font-size:8px;letter-spacing:1px}
+ .arcade-hud strong{font-size:16px}
+ .rain-actions{margin-top:-2px}
+}
