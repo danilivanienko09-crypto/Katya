@@ -98,7 +98,7 @@ if(atmosphere){
   const status = document.getElementById("puzzleStatus");
   const win = document.getElementById("puzzleWin");
   const preview = document.getElementById("showPreview");
-  const size = 4;
+  const size = 3;
   let order = Array.from({length:size*size}, (_,i)=>i);
   let selected = null, moves = 0, dragFrom = null;
   const solved = () => order.every((value,index)=>value===index);
@@ -144,7 +144,7 @@ if(atmosphere){
       }
     } while(solved());
     selected=null;moves=0;win.hidden=true;
-    status.textContent="Собери фотографию из 16 кусочков 💗";
+    status.textContent="Собери наше фото из 9 крупных кусочков 💗";
     board.style.backgroundImage="";
     board.style.backgroundSize="";
     board.querySelectorAll(".puzzle-piece").forEach(tile=>tile.style.visibility="visible");
