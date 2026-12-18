@@ -1,50 +1,95 @@
 (() => {
   function initHeartGame() {
     const stage = document.getElementById("heartGameStage");
-    const heart = document.getElementById("catchHeart");
+    const layer = document.getElementById("catchHearts");
     const score = document.getElementById("heartGameScore");
     const win = document.getElementById("heartGameWin");
     const reset = document.getElementById("heartGameReset");
-    if (!stage || !heart || !score || !win || !reset) return;
+    if (!stage || !layer || !score || !win || !reset || stage.dataset.ready === "1") return;
+    stage.dataset.ready = "1";
 
+    const goal = 5;
+    const count = 3;
+    const size = 62;
     let caught = 0;
-    const target = 5;
+    let hearts = [];
+    let frame = 0;
+    let previousTime = 0;
 
-    function placeHeart() {
-      const maxX = Math.max(70, stage.clientWidth - heart.offsetWidth - 24);
-      const maxY = Math.max(70, stage.clientHeight - heart.offsetHeight - 24);
-      const x = 12 + Math.random() * Math.max(1, maxX - 24);
-      const y = 12 + Math.random() * Math.max(1, maxY - 24);
-      heart.style.left = x + "px";
-      heart.style.top = y + "px";
-      heart.style.transform = "none";
+    function bounds() {
+      return { w: Math.max(1, layer.clientWidth - size), h: Math.max(1, layer.clientHeight - size) };
+    }
+
+    function addHeart() {
+      const area = bounds();
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "catch-heart";
+      button.textContent = "♥";
+      button.setAttribute("aria-label", "Поймать сердечко");
+      const item = {
+        el: button,
+        x: Math.random() * area.w,
+        y: Math.random() * area.h,
+        vx: (Math.random() < .5 ? -1 : 1) * (1.5 + Math.random() * 1.3),
+        vy: (Math.random() < .5 ? -1 : 1) * (1.1 + Math.random() * 1.4)
+      };
+      button.addEventListener("click", () => {
+        if (caught >= goal) return;
+        caught += 1;
+        score.textContent = "ПОЙМАНО: " + caught + " / " + goal;
+        button.remove();
+        hearts = hearts.filter(h => h !== item);
+        if (caught >= goal) finish();
+        else addHeart();
+      });
+      layer.appendChild(button);
+      hearts.push(item);
+      paint(item);
+    }
+
+    function paint(item) {
+      item.el.style.transform = "translate3d(" + item.x + "px," + item.y + "px,0)";
+    }
+
+    function animate(time) {
+      if (previousTime) {
+        const step = Math.min(2, (time - previousTime) / 16.67);
+        const area = bounds();
+        hearts.forEach(item => {
+          item.x += item.vx * step;
+          item.y += item.vy * step;
+          if (item.x <= 0 || item.x >= area.w) item.vx *= -1;
+          if (item.y <= 0 || item.y >= area.h) item.vy *= -1;
+          item.x = Math.max(0, Math.min(area.w, item.x));
+          item.y = Math.max(0, Math.min(area.h, item.y));
+          paint(item);
+        });
+      }
+      previousTime = time;
+      frame = requestAnimationFrame(animate);
+    }
+
+    function finish() {
+      cancelAnimationFrame(frame);
+      win.style.display = "flex";
+      win.setAttribute("aria-hidden", "false");
+      layer.replaceChildren();
+      hearts = [];
     }
 
     function restart() {
+      cancelAnimationFrame(frame);
       caught = 0;
-      score.textContent = "ПОЙМАНО: 0 / " + target;
+      previousTime = 0;
+      score.textContent = "ПОЙМАНО: 0 / " + goal;
       win.style.display = "none";
       win.setAttribute("aria-hidden", "true");
-      heart.style.display = "block";
-      heart.style.left = "50%";
-      heart.style.top = "50%";
-      heart.style.transform = "translate(-50%, -50%)";
-      heart.disabled = false;
+      layer.replaceChildren();
+      hearts = [];
+      for (let i = 0; i < count; i++) addHeart();
+      frame = requestAnimationFrame(animate);
     }
-
-    heart.addEventListener("click", (event) => {
-      event.preventDefault();
-      if (caught >= target) return;
-      caught += 1;
-      score.textContent = "ПОЙМАНО: " + caught + " / " + target;
-      if (caught === target) {
-        heart.style.display = "none";
-        win.style.display = "grid";
-        win.setAttribute("aria-hidden", "false");
-      } else {
-        placeHeart();
-      }
-    });
 
     reset.addEventListener("click", restart);
     restart();
@@ -52,7 +97,5 @@
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initHeartGame, { once: true });
-  } else {
-    initHeartGame();
-  }
+  } else initHeartGame();
 })();
