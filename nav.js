@@ -1,7 +1,7 @@
 (() => {
   const nav = document.querySelector(".quick-nav");
-  if (!nav || nav.dataset.ready === "v3") return;
-  nav.dataset.ready = "v3";
+  if (!nav || nav.dataset.ready === "v4") return;
+  nav.dataset.ready = "v4";
 
   const launcher = nav.querySelector(".nav-launcher");
   const panel = nav.querySelector(".nav-panel");
@@ -9,16 +9,28 @@
   const items = [...nav.querySelectorAll(".nav-item[data-target]")];
   if (!launcher || !panel || !label) return;
 
-  const entries = items.map(item => {
-    const section = document.getElementById(item.dataset.target);
-    return section ? { item, section, label: item.querySelector("b")?.textContent.trim() || "Раздел" } : null;
-  }).filter(Boolean).sort((a,b) => a.section.offsetTop - b.section.offsetTop);
-
+  // Resolve targets at click time by their exact IDs. Do not derive a target
+  // from a sorted offsetTop list: offsetTop can be relative to different
+  // offset parents and can send taps to the wrong section.
   function closeMenu() {
     panel.hidden = true;
     launcher.setAttribute("aria-expanded", "false");
     nav.classList.remove("menu-open");
   }
+
+  function setCurrent(targetId) {
+    const current = items.find(item => item.dataset.target === targetId);
+    if (!current) return;
+    const name = current.querySelector("b")?.textContent.trim() || "Раздел";
+    label.textContent = name;
+    items.forEach(item => {
+      const active = item === current;
+      item.classList.toggle("active", active);
+      if (active) item.setAttribute("aria-current", "location");
+      else item.removeAttribute("aria-current");
+    });
+  }
+
   launcher.addEventListener("click", event => {
     event.preventDefault();
     event.stopPropagation();
@@ -28,32 +40,19 @@
     nav.classList.toggle("menu-open", open);
   });
 
-  function goTo(entry) {
-    if (!entry) return;
-    closeMenu();
-    label.textContent = entry.label;
-    history.replaceState(null, "", "#" + entry.section.id);
-    const top = entry.section.getBoundingClientRect().top + window.scrollY - 8;
-    window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
-    setCurrent(entry);
-  }
-
-  function setCurrent(current) {
-    if (!current) return;
-    label.textContent = current.label;
-    items.forEach(item => {
-      const active = item === current.item;
-      item.classList.toggle("active", active);
-      if (active) item.setAttribute("aria-current", "location");
-      else item.removeAttribute("aria-current");
-    });
-  }
-
   items.forEach(item => {
     item.addEventListener("click", event => {
       event.preventDefault();
       event.stopPropagation();
-      goTo(entries.find(entry => entry.item === item));
+      const targetId = item.dataset.target;
+      const section = document.getElementById(targetId);
+      if (!section) return;
+
+      closeMenu();
+      setCurrent(targetId);
+      // Scroll to the exact element selected by this menu item.
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
+      history.replaceState(null, "", "#" + targetId);
     });
   });
 
@@ -70,15 +69,22 @@
     ticking = true;
     requestAnimationFrame(() => {
       ticking = false;
-      const marker = window.scrollY + Math.min(220, Math.max(100, window.innerHeight * 0.28));
-      let current = entries[0];
-      for (const entry of entries) {
-        if (entry.section.offsetTop <= marker) current = entry;
-        else break;
+      const marker = Math.min(220, Math.max(100, window.innerHeight * 0.28));
+      let currentId = items[0]?.dataset.target;
+      let bestTop = -Infinity;
+      for (const item of items) {
+        const section = document.getElementById(item.dataset.target);
+        if (!section) continue;
+        const top = section.getBoundingClientRect().top;
+        if (top <= marker && top > bestTop) {
+          bestTop = top;
+          currentId = item.dataset.target;
+        }
       }
-      setCurrent(current);
+      if (currentId) setCurrent(currentId);
     });
   }
+
   window.addEventListener("scroll", syncOnScroll, { passive: true });
   window.addEventListener("resize", syncOnScroll, { passive: true });
   window.addEventListener("hashchange", syncOnScroll);
