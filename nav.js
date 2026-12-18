@@ -1,7 +1,8 @@
 (() => {
   const nav = document.querySelector(".quick-nav");
-  if (!nav || nav.dataset.ready === "1") return;
-  nav.dataset.ready = "1";
+  if (!nav || nav.dataset.ready === "v3") return;
+  nav.dataset.ready = "v3";
+
   const launcher = nav.querySelector(".nav-launcher");
   const panel = nav.querySelector(".nav-panel");
   const label = nav.querySelector(".nav-launcher-copy strong");
@@ -10,41 +11,49 @@
 
   const entries = items.map(item => {
     const section = document.getElementById(item.dataset.target);
-    if (!section) return null;
-    return { item, section, label: item.querySelector("b")?.textContent.trim() || "Раздел" };
-  }).filter(Boolean).sort((a, b) => {
-    if (a.section === b.section) return 0;
-    return a.section.compareDocumentPosition(b.section) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
-  });
+    return section ? { item, section, label: item.querySelector("b")?.textContent.trim() || "Раздел" } : null;
+  }).filter(Boolean).sort((a,b) => a.section.offsetTop - b.section.offsetTop);
 
   function closeMenu() {
     panel.hidden = true;
     launcher.setAttribute("aria-expanded", "false");
     nav.classList.remove("menu-open");
   }
-  function toggleMenu() {
+  launcher.addEventListener("click", event => {
+    event.preventDefault();
+    event.stopPropagation();
     const open = panel.hidden;
     panel.hidden = !open;
     launcher.setAttribute("aria-expanded", String(open));
     nav.classList.toggle("menu-open", open);
-  }
-  launcher.addEventListener("click", event => {
-    event.preventDefault();
-    event.stopPropagation();
-    toggleMenu();
   });
+
+  function goTo(entry) {
+    if (!entry) return;
+    closeMenu();
+    label.textContent = entry.label;
+    history.replaceState(null, "", "#" + entry.section.id);
+    const top = entry.section.getBoundingClientRect().top + window.scrollY - 8;
+    window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
+    setCurrent(entry);
+  }
+
+  function setCurrent(current) {
+    if (!current) return;
+    label.textContent = current.label;
+    items.forEach(item => {
+      const active = item === current.item;
+      item.classList.toggle("active", active);
+      if (active) item.setAttribute("aria-current", "location");
+      else item.removeAttribute("aria-current");
+    });
+  }
 
   items.forEach(item => {
     item.addEventListener("click", event => {
       event.preventDefault();
       event.stopPropagation();
-      const target = document.getElementById(item.dataset.target);
-      if (!target) return;
-      closeMenu();
-      history.replaceState(null, "", "#" + target.id);
-      const top = target.getBoundingClientRect().top + window.scrollY - 18;
-      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-      label.textContent = item.querySelector("b")?.textContent.trim() || "Раздел";
+      goTo(entries.find(entry => entry.item === item));
     });
   });
 
@@ -55,33 +64,23 @@
     if (event.key === "Escape") closeMenu();
   });
 
-  function syncLabel() {
-    const marker = Math.min(180, Math.max(110, window.innerHeight * 0.3));
-    let current = entries[0];
-    for (const entry of entries) {
-      if (entry.section.getBoundingClientRect().top <= marker) current = entry;
-      else break;
-    }
-    if (current) {
-      label.textContent = current.label;
-      items.forEach(item => {
-        const active = item === current.item;
-        item.classList.toggle("active", active);
-        if (active) item.setAttribute("aria-current", "location");
-        else item.removeAttribute("aria-current");
-      });
-    }
-  }
-
   let ticking = false;
-  function onScroll() {
+  function syncOnScroll() {
     if (ticking) return;
     ticking = true;
-    requestAnimationFrame(() => { ticking = false; syncLabel(); });
+    requestAnimationFrame(() => {
+      ticking = false;
+      const marker = window.scrollY + Math.min(220, Math.max(100, window.innerHeight * 0.28));
+      let current = entries[0];
+      for (const entry of entries) {
+        if (entry.section.offsetTop <= marker) current = entry;
+        else break;
+      }
+      setCurrent(current);
+    });
   }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", syncLabel, { passive: true });
-  window.addEventListener("hashchange", syncLabel);
-  syncLabel();
-  requestAnimationFrame(syncLabel);
+  window.addEventListener("scroll", syncOnScroll, { passive: true });
+  window.addEventListener("resize", syncOnScroll, { passive: true });
+  window.addEventListener("hashchange", syncOnScroll);
+  syncOnScroll();
 })();
