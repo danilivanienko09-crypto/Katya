@@ -20,8 +20,6 @@
       g.addColorStop(1, "#f4f5f7");
       ctx.globalCompositeOperation = "source-over";
       ctx.fillStyle = g; ctx.fillRect(0, 0, rect.width, rect.height);
-      ctx.fillStyle = "rgba(255,255,255,.38)";
-      for (let y=8; y<rect.height; y+=12) ctx.fillRect(0,y,rect.width,1);
       ctx.fillStyle = "rgba(63,70,80,.72)";
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.font = "600 12px DM Sans, sans-serif";
@@ -43,9 +41,11 @@
       const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
       let clear=0, total=0;
       for(let i=3;i<data.length;i+=4){total++;if(data[i]<80)clear++;}
-      if(clear/total>.42){revealed=true;ctx.clearRect(0,0,canvas.width,canvas.height);status.textContent="Сюрприз открыт. Это послание только для тебя ♥";}
+      const progress = clear / total;
+      if(progress > .72 && !revealed){revealed=true;status.textContent="Сюрприз открыт. Это послание только для тебя ♥";}
+      else if(progress > .38 && !revealed){status.textContent="Ещё немного — ты почти открыла сюрприз ♥";}
     }
-    canvas.addEventListener("pointerdown",e=>{if(revealed)return;drawing=true;canvas.setPointerCapture(e.pointerId);scratch(e);e.preventDefault();});
+    canvas.addEventListener("pointerdown",e=>{drawing=true;canvas.setPointerCapture(e.pointerId);scratch(e);e.preventDefault();});
     canvas.addEventListener("pointermove",e=>{if(!drawing)return;scratch(e);e.preventDefault();});
     ["pointerup","pointercancel","lostpointercapture"].forEach(n=>canvas.addEventListener(n,()=>drawing=false));
     reset.addEventListener("click",coat);
