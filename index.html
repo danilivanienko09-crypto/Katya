@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=lovedash02">
+  <link rel="stylesheet" href="style.css?v=gameshub01">
 </head>
 <body>
   <div class="grain"></div>
@@ -281,6 +281,17 @@
       </div>
     </section>
 
+    <section class="games-hub section-wrap" id="games">
+      <div class="section-kicker">09 / НАШ АРКАДНЫЙ МИР</div>
+      <div class="games-heading">
+        <p class="script-word">Выбирай своё приключение</p>
+        <h2>Наши <em>игры.</em></h2>
+      </div>
+      <div class="games-switcher" role="tablist" aria-label="Выбор игры">
+        <button type="button" class="games-tab is-active" id="tabRain" role="tab" aria-selected="true" aria-controls="heart-rain">Сердечный дождь</button>
+        <button type="button" class="games-tab" id="tabDash" role="tab" aria-selected="false" aria-controls="love-dash">Love Dash</button>
+      </div>
+      <div class="games-content">
     <section class="arcade-section section-wrap" id="heart-rain">
       <div class="section-kicker">09 / НАШ МАЛЕНЬКИЙ АРКАДНЫЙ МИР</div>
       <div class="arcade-card">
@@ -313,7 +324,6 @@
         <p class="arcade-status" id="rainStatus" aria-live="polite">Твой рекорд сохранится на этом устройстве.</p>
       </div>
     </section>
-
     <section class="arcade-section section-wrap" id="love-dash">
       <div class="section-kicker">10 / LOVE DASH</div>
       <div class="arcade-card dash-card">
@@ -337,6 +347,8 @@
           <div class="dash-hint" id="dashHint">КАСАЙСЯ, ЧТОБЫ ПРЫГАТЬ</div>
         </div>
         <p class="arcade-status" id="dashStatus" aria-live="polite">Рекорд сохраняется на этом устройстве.</p>
+      </div>
+    </section>
       </div>
     </section>
 
@@ -411,12 +423,11 @@
       <a class="nav-item" href="#sky" data-target="sky"><b>Звёздное небо</b></a>
       <a class="nav-item" href="#little-hug" data-target="little-hug"><b>Объятие</b></a>
       <a class="nav-item" href="#heart-game" data-target="heart-game"><b>Сердечки</b></a>
-      <a class="nav-item" href="#heart-rain" data-target="heart-rain"><b>Сердечный дождь</b></a>
-      <a class="nav-item" href="#love-dash" data-target="love-dash"><b>Love Dash</b></a>
+      <a class="nav-item" href="#games" data-target="games"><b>Игры</b></a>
       <a class="nav-item" href="#scratch" data-target="scratch"><b>Маленький секрет</b></a>
     </div>
   </nav>
-  <script src="script.js?v=lovedash02"></script>
+  <script src="script.js?v=gameshub01"></script>
   <script src="nav.js?v=navroute09"></script>
   <script src="heart-game.js?v=touchfix02"></script>
   <script src="scratch.js?v=scratchsilver05"></script>
