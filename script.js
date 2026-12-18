@@ -579,36 +579,33 @@ if(atmosphere){
     ctx.save();ctx.translate(x,feetY-27);ctx.rotate(tilt*.35);
     // Shadow
     ctx.fillStyle="rgba(8,5,12,.28)";ctx.beginPath();ctx.ellipse(0,29,17,4,0,0,Math.PI*2);ctx.fill();
-    // Legs and little shoes
+    // Legs
     ctx.strokeStyle="#f1c2b5";ctx.lineWidth=5;ctx.lineCap="round";
-    ctx.beginPath();ctx.moveTo(-5,12);ctx.lineTo(-7+(air?run*3:run*5),23);ctx.lineTo(-11+(air?run*4:run*7),27);ctx.stroke();
-    ctx.beginPath();ctx.moveTo(5,12);ctx.lineTo(7-(air?run*3:run*5),23);ctx.lineTo(11-(air?run*4:run*7),27);ctx.stroke();
+    const stride=air?run*3:run*5;
+    ctx.beginPath();ctx.moveTo(-3,12);ctx.lineTo(-7+stride,23);ctx.lineTo(-11+stride*1.3,27);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(5,12);ctx.lineTo(8-stride,23);ctx.lineTo(11-stride*1.3,27);ctx.stroke();
     ctx.fillStyle="#f5bfd0";
-    ctx.beginPath();ctx.ellipse(-11+(air?run*4:run*7),28,5,2.7,-.15,0,Math.PI*2);ctx.fill();
-    ctx.beginPath();ctx.ellipse(11-(air?run*4:run*7),28,5,2.7,.15,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.ellipse(-11+stride*1.3,28,5,2.7,-.15,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.ellipse(11-stride*1.3,28,5,2.7,.15,0,Math.PI*2);ctx.fill();
     // Arms
     ctx.strokeStyle="#f4c8bd";ctx.lineWidth=4;ctx.beginPath();
-    ctx.moveTo(-8,-5);ctx.lineTo(-14,1+run*3);ctx.lineTo(-12,7+run*3);
-    ctx.moveTo(8,-5);ctx.lineTo(14,1-run*3);ctx.lineTo(12,7-run*3);ctx.stroke();
-    // Pink dress
+    ctx.moveTo(-5,-5);ctx.lineTo(-12,1+run*3);ctx.lineTo(-10,7+run*3);
+    ctx.moveTo(7,-5);ctx.lineTo(13,1-run*3);ctx.lineTo(11,7-run*3);ctx.stroke();
+    // Dress, seen from the side
     ctx.fillStyle="#df91b0";ctx.strokeStyle="#f8cddd";ctx.lineWidth=1.5;
-    ctx.beginPath();ctx.moveTo(-7,-8);ctx.quadraticCurveTo(0,-12,7,-8);ctx.lineTo(12,12);ctx.quadraticCurveTo(0,17,-12,12);ctx.closePath();ctx.fill();ctx.stroke();
-    // Collar
-    ctx.fillStyle="#fff0f5";ctx.beginPath();ctx.moveTo(-4,-9);ctx.lineTo(0,-4);ctx.lineTo(4,-9);ctx.closePath();ctx.fill();
-    // Neck and face
-    ctx.fillStyle="#f5c9b9";ctx.fillRect(-3,-16,6,7);
-    ctx.fillStyle="#f7d1c4";ctx.beginPath();ctx.arc(0,-22,10,0,Math.PI*2);ctx.fill();
-    // Hair behind the face
-    ctx.fillStyle="#694052";ctx.beginPath();ctx.arc(0,-25,11,Math.PI,Math.PI*2);ctx.lineTo(11,-12);ctx.quadraticCurveTo(7,-7,5,-12);ctx.lineTo(5,-18);ctx.lineTo(-7,-16);ctx.lineTo(-10,-11);ctx.lineTo(-11,-22);ctx.closePath();ctx.fill();
-    // Face and fringe
-    ctx.fillStyle="#f7d1c4";ctx.beginPath();ctx.arc(0,-21,8.5,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle="#694052";ctx.beginPath();ctx.moveTo(-9,-24);ctx.quadraticCurveTo(-3,-35,7,-27);ctx.quadraticCurveTo(3,-27,0,-23);ctx.quadraticCurveTo(-4,-20,-9,-22);ctx.closePath();ctx.fill();
-    // Eyes, smile and rosy cheeks
-    ctx.fillStyle="#503342";ctx.beginPath();ctx.arc(-3,-20,1,0,Math.PI*2);ctx.arc(3,-20,1,0,Math.PI*2);ctx.fill();
-    ctx.strokeStyle="#b86e7d";ctx.lineWidth=1;ctx.beginPath();ctx.arc(0,-17,2.3,.15,Math.PI-.15);ctx.stroke();
-    ctx.fillStyle="rgba(232,137,157,.55)";ctx.beginPath();ctx.arc(-6,-17,2,0,Math.PI*2);ctx.arc(6,-17,2,0,Math.PI*2);ctx.fill();
-    // Hair bow
-    ctx.fillStyle="#f7c5d7";ctx.beginPath();ctx.moveTo(6,-31);ctx.quadraticCurveTo(11,-37,13,-31);ctx.quadraticCurveTo(12,-27,7,-29);ctx.moveTo(7,-31);ctx.quadraticCurveTo(2,-37,1,-32);ctx.quadraticCurveTo(2,-27,7,-29);ctx.fill();
+    ctx.beginPath();ctx.moveTo(-5,-9);ctx.quadraticCurveTo(3,-12,8,-7);ctx.lineTo(12,12);ctx.quadraticCurveTo(1,16,-10,12);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle="#fff0f5";ctx.beginPath();ctx.moveTo(0,-9);ctx.lineTo(5,-5);ctx.lineTo(7,-9);ctx.closePath();ctx.fill();
+    // Neck and side-profile face, looking right
+    ctx.fillStyle="#f5c9b9";ctx.fillRect(1,-17,5,8);
+    ctx.fillStyle="#f7d1c4";ctx.beginPath();ctx.ellipse(3,-22,8,10,.08,0,Math.PI*2);ctx.fill();
+    // Long hair flowing behind her
+    ctx.fillStyle="#694052";ctx.beginPath();ctx.moveTo(-3,-31);ctx.quadraticCurveTo(-15,-35,-14,-21);ctx.lineTo(-17,-8);ctx.quadraticCurveTo(-9,-12,-7,-19);ctx.quadraticCurveTo(-3,-25,2,-27);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.arc(1,-25,10,Math.PI*.95,Math.PI*2.15);ctx.quadraticCurveTo(10,-22,7,-16);ctx.lineTo(3,-17);ctx.lineTo(5,-25);ctx.closePath();ctx.fill();
+    // Profile fringe, nose, one visible eye and smile
+    ctx.fillStyle="#694052";ctx.beginPath();ctx.moveTo(-7,-27);ctx.quadraticCurveTo(0,-37,8,-29);ctx.quadraticCurveTo(5,-27,4,-23);ctx.quadraticCurveTo(0,-25,-7,-22);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#503342";ctx.beginPath();ctx.arc(7,-22,1.15,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle="#b86e7d";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(9,-17);ctx.quadraticCurveTo(7,-15,5,-16);ctx.stroke();
+    ctx.fillStyle="#f7c5d7";ctx.beginPath();ctx.moveTo(-3,-32);ctx.quadraticCurveTo(-9,-38,-11,-32);ctx.quadraticCurveTo(-10,-28,-4,-30);ctx.moveTo(-4,-32);ctx.quadraticCurveTo(1,-38,3,-33);ctx.quadraticCurveTo(2,-28,-4,-30);ctx.fill();
     ctx.restore();
   }
   function draw(){
