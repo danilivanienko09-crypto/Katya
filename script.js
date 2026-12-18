@@ -240,7 +240,7 @@ if(atmosphere){
 })();
 
 
-// Catch the hug — five gentle taps to win.
+// Catch the hug — a little five-step game made for Katya.
 (() => {
   const startButton = document.getElementById("hugButton");
   const message = document.getElementById("hugMessage");
@@ -249,85 +249,158 @@ if(atmosphere){
   const catcher = document.getElementById("hugCatcher");
   const score = document.getElementById("hugGameScore");
   const result = document.getElementById("hugGameResult");
-  if (!startButton || !message || !hearts || !arena || !catcher || !score || !result) return;
+  const progress = document.getElementById("hugProgress");
+  const countdown = document.getElementById("hugCountdown");
+  const hint = document.getElementById("hugArenaHint");
+  if (!startButton || !message || !hearts || !arena || !catcher || !score || !result || !progress || !countdown || !hint) return;
+  if (arena.dataset.ready === "1") return;
+  arena.dataset.ready = "1";
 
   const goal = 5;
+  const progressDots = [...progress.children];
   let caught = 0;
   let running = false;
+  let starting = false;
   let moveTimer = 0;
+  let countdownTimer = 0;
   let lastPosition = -1;
+  let gameToken = 0;
+
+  const positions = [
+    [0.16,0.22],[0.50,0.20],[0.84,0.22],
+    [0.20,0.73],[0.50,0.72],[0.80,0.72],
+    [0.50,0.46],[0.16,0.48],[0.84,0.48],
+    [0.34,0.30],[0.68,0.66]
+  ];
+
+  function updateProgress() {
+    score.textContent = "ПОЙМАНО: " + caught + " / " + goal;
+    progressDots.forEach((dot,index) => {
+      dot.classList.toggle("is-caught", index < caught);
+      dot.setAttribute("aria-label", index < caught ? "Поймано" : "Ещё не поймано");
+    });
+  }
 
   function moveHug() {
     const maxX = Math.max(0, arena.clientWidth - catcher.offsetWidth);
     const maxY = Math.max(0, arena.clientHeight - catcher.offsetHeight);
-    const positions = [
-      [0.18,0.22],[0.50,0.20],[0.82,0.24],
-      [0.22,0.72],[0.52,0.68],[0.80,0.72],
-      [0.50,0.45],[0.15,0.48],[0.85,0.48]
-    ];
     let next = Math.floor(Math.random() * positions.length);
-    if (positions.length > 1 && next === lastPosition) next = (next + 3) % positions.length;
+    if (next === lastPosition) next = (next + 4) % positions.length;
     lastPosition = next;
     const [px,py] = positions[next];
-    const x = Math.max(0, Math.min(maxX, arena.clientWidth * px - catcher.offsetWidth / 2));
-    const y = Math.max(0, Math.min(maxY, arena.clientHeight * py - catcher.offsetHeight / 2));
+    const x = Math.max(6, Math.min(maxX - 6, arena.clientWidth * px - catcher.offsetWidth / 2));
+    const y = Math.max(6, Math.min(maxY - 6, arena.clientHeight * py - catcher.offsetHeight / 2));
     catcher.style.left = x + "px";
     catcher.style.top = y + "px";
-    catcher.style.transform = "none";
   }
 
-  function sparkle() {
+  function sparkle(amount = 10) {
     hearts.replaceChildren();
-    for (let i=0;i<12;i++) {
+    for (let i=0;i<amount;i++) {
       const heart=document.createElement("span");
       heart.className="hug-particle";
       heart.textContent=i%3===0?"♡":"♥";
-      heart.style.left=(35+Math.random()*30)+"%";
-      heart.style.setProperty("--drift",(Math.random()*180-90)+"px");
-      heart.style.setProperty("--turn",(Math.random()*70-35)+"deg");
-      heart.style.animationDelay=(Math.random()*.25)+"s";
+      heart.style.left=(28+Math.random()*44)+"%";
+      heart.style.setProperty("--drift",(Math.random()*190-95)+"px");
+      heart.style.setProperty("--turn",(Math.random()*80-40)+"deg");
+      heart.style.animationDelay=(Math.random()*.22)+"s";
       hearts.appendChild(heart);
     }
-    window.setTimeout(()=>hearts.replaceChildren(),2100);
+    window.setTimeout(()=>hearts.replaceChildren(),2300);
+  }
+
+  function stopTimers() {
+    window.clearInterval(moveTimer);
+    window.clearTimeout(countdownTimer);
   }
 
   function finish() {
     running=false;
-    window.clearInterval(moveTimer);
+    starting=false;
+    stopTimers();
     catcher.hidden=true;
+    hint.hidden=true;
     result.hidden=false;
-    message.textContent="Это объятие никуда больше не убежит ♥";
-    sparkle();
+    message.textContent="Это объятие теперь только твоё. ♥";
+    startButton.disabled=false;
     startButton.innerHTML='<span aria-hidden="true">♥</span> Обнять ещё раз';
+    sparkle(24);
   }
 
   function begin() {
-    window.clearInterval(moveTimer);
+    if (starting) return;
+    stopTimers();
+    gameToken++;
+    const token=gameToken;
     caught=0;
     lastPosition=-1;
-    running=true;
+    running=false;
+    starting=true;
+    updateProgress();
     result.hidden=true;
-    catcher.hidden=false;
-    score.textContent="ПОЙМАНО: 0 / "+goal;
-    message.textContent="Есть! Лови его, пока не убежало ♥";
-    startButton.innerHTML='<span aria-hidden="true">♥</span> Игра началась';
-    moveHug();
-    moveTimer=window.setInterval(moveHug,1150);
+    hint.hidden=true;
+    catcher.hidden=true;
+    countdown.hidden=false;
+    startButton.disabled=true;
+    startButton.innerHTML='<span aria-hidden="true">♥</span> Приготовься…';
+    message.textContent="Сейчас начнётся — будь начеку ♥";
+
+    let number=3;
+    countdown.textContent=String(number);
+    const tick=()=>{
+      if(token!==gameToken)return;
+      number--;
+      if(number>0){
+        countdown.textContent=String(number);
+        countdownTimer=window.setTimeout(tick,650);
+      } else {
+        countdown.hidden=true;
+        starting=false;
+        running=true;
+        catcher.hidden=false;
+        moveHug();
+        moveTimer=window.setInterval(()=>{
+          if(!document.hidden && running) moveHug();
+        },1450);
+        startButton.disabled=false;
+        startButton.innerHTML='<span aria-hidden="true">♥</span> Начать заново';
+        message.textContent="Лови! Оно не будет ждать вечно ♥";
+      }
+    };
+    countdownTimer=window.setTimeout(tick,650);
   }
 
   function catchHug(event) {
     event.preventDefault();
     if (!running) return;
     caught++;
-    score.textContent="ПОЙМАНО: "+caught+" / "+goal;
-    sparkle();
+    updateProgress();
+    sparkle(caught===goal?22:9);
     if(caught>=goal){finish();return;}
-    message.textContent=["Поймала! Но оно снова убегает ♥","Ещё одно! Ты почти у цели.","Вот так! Осталось совсем чуть-чуть.","Уже близко — лови последнее!"][Math.min(caught-1,3)];
+    const messages=[
+      "Есть! Но объятие снова ускользнуло ♥",
+      "Второе поймано! Ты ловкая.",
+      "Уже три! Ещё немного — и оно твоё.",
+      "Почти! Осталось последнее объятие."
+    ];
+    message.textContent=messages[caught-1];
+    catcher.classList.remove("is-caught");
+    void catcher.offsetWidth;
+    catcher.classList.add("is-caught");
     moveHug();
   }
 
   startButton.addEventListener("click",begin);
   catcher.addEventListener("click",catchHug);
   window.addEventListener("resize",()=>{if(running)moveHug();});
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden && running) window.clearInterval(moveTimer);
+    else if(!document.hidden && running){
+      window.clearInterval(moveTimer);
+      moveTimer=window.setInterval(()=>{if(running)moveHug();},1450);
+    }
+  });
+  updateProgress();
   catcher.hidden=true;
+  countdown.hidden=true;
 })();
