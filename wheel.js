@@ -27,10 +27,10 @@
   const panel=document.getElementById("tender-wheel");
   if(!tab||!panel)return;
   tab.addEventListener("click",()=>{
-    const ids=["heart-rain","love-dash","love-memory","heart-click","puzzle","heart-game","date-game","about-me-quiz","tender-wheel"];
-    const tabs=["tabRain","tabDash","tabMemory","tabClick","tabPuzzle","tabCatch","tabDate","tabQuiz","tabWheel"];
-    ids.forEach((id,i)=>{const section=document.getElementById(id);if(section)section.hidden=i!==8;});
-    tabs.forEach((id,i)=>{const item=document.getElementById(id);if(item){item.classList.toggle("is-active",i===8);item.setAttribute("aria-selected",String(i===8));}});
+    const ids=["heart-rain","love-dash","love-memory","heart-click","puzzle","heart-game","date-game","about-me-quiz","tender-wheel","adult-wheel"];
+    const tabs=["tabRain","tabDash","tabMemory","tabClick","tabPuzzle","tabCatch","tabDate","tabQuiz","tabWheel","tabAdultWheel"];
+    ids.forEach((id,i)=>{const section=document.getElementById(id);if(section)section.hidden=i!==9;});
+    tabs.forEach((id,i)=>{const item=document.getElementById(id);if(item){item.classList.toggle("is-active",i===9);item.setAttribute("aria-selected",String(i===8));}});
     requestAnimationFrame(()=>window.dispatchEvent(new Event("resize")));
   });
 })();
