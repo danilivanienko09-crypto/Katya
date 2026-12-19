@@ -2135,3 +2135,22 @@ html{scroll-padding-top:12px!important}
 .date-option{width:100%;padding:15px 16px;border:1px solid rgba(232,169,188,.32);border-radius:14px;background:rgba(255,255,255,.035);color:var(--cream);font:600 14px "DM Sans",sans-serif;text-align:left;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
 .date-option:active{transform:scale(.985);background:rgba(232,169,188,.14);border-color:var(--pink)}
 .date-result p{color:var(--muted);font-size:15px;line-height:1.7;margin:0 0 20px}
+
+
+/* Personal quiz */
+.quiz-card{text-align:center}
+.quiz-progress{margin:22px 0 24px;text-align:left}
+.quiz-progress>span,.quiz-result>span{display:block;color:#e8a9bc;font-size:10px;font-weight:700;letter-spacing:1.8px;margin-bottom:9px}
+.quiz-progress-track{height:5px;border-radius:10px;background:rgba(255,255,255,.1);overflow:hidden}
+.quiz-progress-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#bd7895,#f1c0d0);border-radius:10px;transition:width .25s}
+.quiz-question{font:400 clamp(23px,6vw,31px) Georgia,serif;line-height:1.25;margin:0 auto 20px;max-width:520px}
+.quiz-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.quiz-option{min-height:58px;padding:13px 12px;border:1px solid rgba(232,169,188,.3);border-radius:15px;background:rgba(255,255,255,.035);color:var(--cream);font:600 14px "DM Sans",sans-serif;cursor:pointer;touch-action:manipulation;transition:background .2s,border-color .2s}
+.quiz-option:disabled{opacity:1;cursor:default}
+.quiz-option.is-correct{background:rgba(112,166,130,.2);border-color:#86bd98;color:#d9f5df}
+.quiz-option.is-wrong{background:rgba(190,92,111,.18);border-color:#c77d91;color:#f6d8df}
+.quiz-result{padding:18px 0 4px}
+.quiz-result>strong{display:block;font:400 clamp(48px,12vw,68px) Georgia,serif;color:#f1bfd0;margin:12px 0}
+.quiz-result h3{font:400 clamp(24px,6vw,32px) Georgia,serif;margin:0 0 12px}
+.quiz-result p{color:var(--muted);font-size:15px;line-height:1.7;margin:0 0 22px}
+@media(max-width:520px){.quiz-options{grid-template-columns:1fr;gap:8px}.quiz-option{min-height:52px;text-align:center}}
