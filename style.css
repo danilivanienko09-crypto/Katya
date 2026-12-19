@@ -2286,3 +2286,64 @@ html{scroll-padding-top:12px!important}
 .trap-player{position:relative;overflow:hidden}
 .trap-player.is-current:after{content:"ТВОЙ ХОД";font:700 8px "DM Sans",sans-serif;letter-spacing:1.5px;color:#f3bfd0}
 .trap-next[hidden],#trapStart[hidden],#trapRestart[hidden]{display:none!important}
+
+
+/* Memory trap: robust mobile layout */
+#trap-game .trap-scoreboard{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr)!important;
+ align-items:stretch!important;
+ gap:9px!important;
+ width:100%!important;
+}
+#trap-game .trap-player{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:center!important;
+ gap:7px!important;
+ min-width:0!important;
+ padding:13px 7px!important;
+ text-align:center!important;
+}
+#trap-game .trap-player small,
+#trap-game .trap-player strong,
+#trap-game .trap-player b,
+#trap-game .trap-player span{display:block!important;width:100%!important;line-height:1.25!important}
+#trap-game .trap-player strong{font-size:clamp(17px,5vw,22px)!important}
+#trap-game .trap-player b{font-size:12px!important;white-space:normal!important}
+#trap-game .trap-player span{font-size:16px!important;letter-spacing:2px!important;white-space:nowrap!important}
+#trap-game .trap-vs{display:grid!important;place-items:center!important;align-self:center!important}
+#trap-game .trap-meta{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+#trap-game .trap-meta span{display:block!important;text-align:center!important;font-size:10px!important;letter-spacing:.5px!important;padding:8px 5px!important}
+#trap-game .trap-sequence{width:100%!important;box-sizing:border-box!important}
+#trap-game .trap-pads{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,104px))!important;
+ grid-auto-rows:auto!important;
+ justify-content:center!important;
+ align-items:stretch!important;
+ gap:12px!important;
+ width:100%!important;
+ max-width:232px!important;
+ margin:18px auto!important;
+}
+#trap-game .trap-pad{
+ display:block!important;
+ width:100%!important;
+ min-width:76px!important;
+ min-height:76px!important;
+ aspect-ratio:1/1!important;
+ height:auto!important;
+ padding:0!important;
+ border-radius:20px!important;
+}
+@media(max-width:380px){
+ #trap-game .trap-scoreboard{gap:5px!important;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr)!important}
+ #trap-game .trap-player{padding:11px 4px!important}
+ #trap-game .trap-player small{font-size:8px!important}
+ #trap-game .trap-player span{font-size:14px!important}
+ #trap-game .trap-meta span{font-size:9px!important}
+ #trap-game .trap-pads{grid-template-columns:repeat(2,minmax(0,94px))!important;max-width:210px!important;gap:10px!important}
+ #trap-game .trap-pad{min-width:80px!important;min-height:80px!important}
+}
