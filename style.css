@@ -2347,3 +2347,54 @@ html{scroll-padding-top:12px!important}
  #trap-game .trap-pads{grid-template-columns:repeat(2,minmax(0,94px))!important;max-width:210px!important;gap:10px!important}
  #trap-game .trap-pad{min-width:80px!important;min-height:80px!important}
 }
+
+
+/* Final hard sizing for the four memory-game pads */
+#trap-game .trap-pads{
+ display:grid!important;
+ grid-template-columns:96px 96px!important;
+ grid-template-rows:96px 96px!important;
+ width:204px!important;
+ min-width:204px!important;
+ max-width:204px!important;
+ height:auto!important;
+ min-height:204px!important;
+ margin:22px auto!important;
+ padding:0!important;
+ gap:12px!important;
+ justify-content:center!important;
+ align-content:center!important;
+ box-sizing:border-box!important;
+}
+#trap-game .trap-pads .trap-pad{
+ display:block!important;
+ position:relative!important;
+ float:none!important;
+ flex:none!important;
+ width:96px!important;
+ min-width:96px!important;
+ max-width:96px!important;
+ height:96px!important;
+ min-height:96px!important;
+ max-height:96px!important;
+ aspect-ratio:1/1!important;
+ margin:0!important;
+ padding:0!important;
+ border:3px solid rgba(255,255,255,.55)!important;
+ border-radius:22px!important;
+ opacity:1!important;
+ visibility:visible!important;
+}
+#trap-game .trap-pads .trap-pad-0{background:#d979a0!important}
+#trap-game .trap-pads .trap-pad-1{background:#65a9c5!important}
+#trap-game .trap-pads .trap-pad-2{background:#d7ad59!important}
+#trap-game .trap-pads .trap-pad-3{background:#9c79bd!important}
+#trap-game .trap-player small,
+#trap-game .trap-player strong,
+#trap-game .trap-player b,
+#trap-game .trap-player span{display:block!important;float:none!important}
+#trap-game .trap-player{display:flex!important;flex-direction:column!important;align-items:center!important;gap:7px!important}
+@media(max-width:380px){
+ #trap-game .trap-pads{grid-template-columns:88px 88px!important;grid-template-rows:88px 88px!important;width:188px!important;min-width:188px!important;max-width:188px!important;min-height:188px!important}
+ #trap-game .trap-pads .trap-pad{width:88px!important;min-width:88px!important;max-width:88px!important;height:88px!important;min-height:88px!important;max-height:88px!important}
+}
