@@ -116,7 +116,7 @@ if(atmosphere){
     { src: "images/photo-10.jpg", title: "Фото 09" },
     { src: "images/photo-11.jpg", title: "Фото 10" },
     { src: "images/photo-12.jpg", title: "Фото 11" },
-    { src: "images/photo.jpg", title: "Фото 12" }
+    { src: "images/photo-12.jpg", title: "Фото 12" }
   ];
   const size = 3;
   let activePhoto = 0;
@@ -786,10 +786,69 @@ if(atmosphere){
   });
 })();
 
+/* Build a dream date */
+(() => {
+  const optionsNode=document.getElementById("dateOptions");
+  if(!optionsNode)return;
+  const questions=[
+    {title:"Куда отправимся?",choices:["На вечернюю прогулку 🌙","В уютное кафе ☕","На маленькое приключение ✨"]},
+    {title:"Что возьмём с собой?",choices:["Какао и что-нибудь сладкое 🍫","Кофе и долгие разговоры ☕","Фотоаппарат для общих снимков 📸"]},
+    {title:"Чем закончим вечер?",choices:["Посмотрим на звёзды ⭐","Устроим кино вдвоём 🎬","Будем гулять, пока не надоест 💗"]}
+  ];
+  let step=0,answers=[];
+  const stepBox=document.getElementById("dateStep"),result=document.getElementById("dateResult");
+  const count=document.getElementById("dateStepCount"),question=document.getElementById("dateQuestion");
+  function render(){
+    result.hidden=true;stepBox.hidden=false;
+    count.textContent="ШАГ "+(step+1)+" ИЗ 3";question.textContent=questions[step].title;
+    optionsNode.replaceChildren();
+    questions[step].choices.forEach(choice=>{
+      const b=document.createElement("button");b.type="button";b.className="date-option";b.textContent=choice;
+      b.addEventListener("click",()=>{answers[step]=choice;step++;if(step<3)render();else finish();});
+      optionsNode.appendChild(b);
+    });
+  }
+  function finish(){
+    stepBox.hidden=true;result.hidden=false;
+    document.getElementById("dateResultText").textContent=answers.join(" → ")+". Главное условие: держаться за руки и быть рядом ♥";
+  }
+  document.getElementById("dateAgain").addEventListener("click",()=>{step=0;answers=[];render();});
+  render();
+})();
+
+/* Catch the stars */
+(() => {
+  const stage=document.getElementById("starStage"),target=document.getElementById("starTarget"),start=document.getElementById("starStart");
+  if(!stage||!target||!start)return;
+  const timeNode=document.getElementById("starTime"),scoreNode=document.getElementById("starScore"),bestNode=document.getElementById("starBest"),message=document.getElementById("starMessage");
+  let time=20,score=0,best=0,timer=null,active=false;
+  try{best=Number(localStorage.getItem("katya-star-best"))||0;}catch(e){}
+  bestNode.textContent=String(best);
+  function place(){
+    const rect=stage.getBoundingClientRect(),size=target.offsetWidth||54;
+    target.style.left=Math.max(4,Math.random()*(rect.width-size-8))+"px";
+    target.style.top=Math.max(4,Math.random()*(rect.height-size-8))+"px";
+  }
+  function finish(){
+    active=false;clearInterval(timer);target.hidden=true;start.disabled=false;start.textContent="Ещё раз ♥";
+    if(score>best){best=score;bestNode.textContent=String(best);try{localStorage.setItem("katya-star-best",String(best));}catch(e){}}
+    message.textContent="Время вышло! Ты поймала "+score+" звёздочек ✨";
+  }
+  start.addEventListener("click",()=>{
+    if(active)return;time=20;score=0;active=true;timeNode.textContent="20";scoreNode.textContent="0";
+    start.disabled=true;start.textContent="Лови!";message.textContent="Поймай как можно больше ✦";target.hidden=false;place();
+    timer=setInterval(()=>{time--;timeNode.textContent=String(time);if(time<=0)finish();},1000);
+  });
+  target.addEventListener("click",()=>{
+    if(!active)return;score++;scoreNode.textContent=String(score);place();
+  });
+  window.addEventListener("resize",()=>{if(active)place();});
+})();
+
 /* Games hub tab switching */
 (() => {
-  const ids=["heart-rain","love-dash","love-memory","heart-click","puzzle","heart-game"];
-  const tabs=["tabRain","tabDash","tabMemory","tabClick","tabPuzzle","tabCatch"].map(id=>document.getElementById(id));
+  const ids=["heart-rain","love-dash","love-memory","heart-click","puzzle","heart-game","date-game","star-game"];
+  const tabs=["tabRain","tabDash","tabMemory","tabClick","tabPuzzle","tabCatch","tabDate","tabStar"].map(id=>document.getElementById(id));
   const panels=ids.map(id=>document.getElementById(id));
   if(tabs.some(x=>!x)||panels.some(x=>!x))return;
   function show(index){
