@@ -13,7 +13,7 @@
   button.addEventListener("click",()=>{
     if(spinning)return;
     spinning=true;button.disabled=true;result.textContent="Выбираем настроение вечера… ♥";
-    const index=Math.floor(Math.random()*tasks.length),target=(360-index*45+360)%360,current=((rotation%360)+360)%360;
+    const index=Math.floor(Math.random()*tasks.length),target=(360-index*60+360)%360,current=((rotation%360)+360)%360;
     rotation+=1800+((target-current+360)%360);
     wheel.style.transform="rotate("+rotation+"deg)";
     window.setTimeout(()=>{result.textContent=tasks[index];button.disabled=false;button.textContent="Крутить ещё раз ♥";spinning=false;},4600);
