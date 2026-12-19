@@ -18,11 +18,34 @@
    if(ball.x<0||ball.x>W){const winner=ball.x<0?1:0;score[winner]++;$("pongScore"+winner).textContent=score[winner];if(score[winner]>=target){running=false;cancelAnimationFrame(raf);overlay.hidden=false;$("pongOverlayTitle").textContent=winner===0?"Победил Даня! ♥":"Победила Катя! ♥";$("pongOverlayText").textContent="Счёт "+score[0]+" : "+score[1]+". Сыграем ещё?";start.textContent="Реванш ♥";status.textContent="Матч завершён.";return;}resetBall(winner===0?1:-1);}
    draw();raf=requestAnimationFrame(frame);
   }
-  function move(side,y){const rect=canvas.getBoundingClientRect(),local=(y-rect.top)/Math.max(1,rect.height)*H-h/2;const val=Math.max(0,Math.min(H-paddle.h,local));paddle[side]=val;draw();}
-  let h=0;function setPaddle(side,y){const val=Math.max(0,Math.min(H-paddle.h,y-H/2));paddle[side]=val;draw();}
-  function pointerPoint(e){const r=canvas.getBoundingClientRect();if(stage.classList.contains("is-rotated")){return {side:e.clientY<r.top+r.height/2?"right":"left",y:(e.clientX-r.left)/Math.max(1,r.width)*H};}return {side:e.clientX<r.left+r.width/2?"left":"right",y:(e.clientY-r.top)/Math.max(1,r.height)*H};}
-  canvas.addEventListener("pointerdown",e=>{canvas.setPointerCapture?.(e.pointerId);const p=pointerPoint(e);setPaddle(p.side,p.y);});
-  canvas.addEventListener("pointermove",e=>{if(e.buttons===0&&e.pointerType==="mouse"&&e.pointerType!=="touch")return;const p=pointerPoint(e);setPaddle(p.side,p.y);});
+  function setPaddle(side,centerY){paddle[side]=Math.max(0,Math.min(H-paddle.h,centerY-paddle.h/2));draw();}
+  const activePointers=new Map();
+  function pointerPoint(e){
+    const r=canvas.getBoundingClientRect();
+    let fieldX,fieldY;
+    if(stage.classList.contains("is-rotated")){
+      fieldX=(e.clientY-r.top)/Math.max(1,r.height)*W;
+      fieldY=(r.right-e.clientX)/Math.max(1,r.width)*H;
+    }else{
+      fieldX=(e.clientX-r.left)/Math.max(1,r.width)*W;
+      fieldY=(e.clientY-r.top)/Math.max(1,r.height)*H;
+    }
+    return {side:fieldX<W/2?"left":"right",y:Math.max(0,Math.min(H,fieldY))};
+  }
+  canvas.style.touchAction="none";
+  canvas.addEventListener("pointerdown",e=>{
+    e.preventDefault();const p=pointerPoint(e);activePointers.set(e.pointerId,p.side);
+    try{canvas.setPointerCapture(e.pointerId);}catch(_){}
+    setPaddle(p.side,p.y);
+  },{passive:false});
+  canvas.addEventListener("pointermove",e=>{
+    if(!activePointers.has(e.pointerId))return;
+    e.preventDefault();const p=pointerPoint(e);setPaddle(activePointers.get(e.pointerId),p.y);
+  },{passive:false});
+  function releasePointer(e){activePointers.delete(e.pointerId);}
+  canvas.addEventListener("pointerup",releasePointer);
+  canvas.addEventListener("pointercancel",releasePointer);
+  canvas.addEventListener("lostpointercapture",releasePointer);
   document.addEventListener("keydown",e=>{if(!running)return;const step=24;if(e.key==="w"||e.key==="W")paddle.left=Math.max(0,paddle.left-step);if(e.key==="s"||e.key==="S")paddle.left=Math.min(H-paddle.h,paddle.left+step);if(e.key==="ArrowUp")paddle.right=Math.max(0,paddle.right-step);if(e.key==="ArrowDown")paddle.right=Math.min(H-paddle.h,paddle.right+step);draw();});
   function begin(){score=[0,0];$("pongScore0").textContent="0";$("pongScore1").textContent="0";target=Number($("pongTarget").value);resetBall(Math.random()>.5?1:-1);overlay.hidden=true;running=true;status.textContent="Игра идёт!";cancelAnimationFrame(raf);resize();raf=requestAnimationFrame(frame);}
   start.addEventListener("click",begin);$("pongTarget").addEventListener("change",()=>target=Number($("pongTarget").value));
@@ -34,7 +57,7 @@
     fullscreenHost=document.createElement("div");fullscreenHost.className="pong-fullscreen-host";
     document.body.appendChild(fullscreenHost);fullscreenHost.appendChild(stage);
     stage.classList.add("is-fullscreen");
-    stage.classList.toggle("is-rotated",window.matchMedia("(orientation: portrait)").matches);
+    stage.classList.toggle("is-rotated",window.innerHeight>window.innerWidth);
     $("pongExit").hidden=false;
     document.documentElement.classList.add("pong-lock");
     document.body.classList.add("pong-lock");
@@ -58,7 +81,7 @@
   }
   $("pongFullscreen").addEventListener("click",enterFull);
   $("pongExit").addEventListener("click",exitFull);
-  window.addEventListener("resize",()=>{if(stage.classList.contains("is-fullscreen"))stage.classList.toggle("is-rotated",window.matchMedia("(orientation: portrait)").matches);requestAnimationFrame(()=>{resize();draw();});});
+  window.addEventListener("resize",()=>{if(stage.classList.contains("is-fullscreen"))stage.classList.toggle("is-rotated",window.innerHeight>window.innerWidth);requestAnimationFrame(()=>{resize();draw();});});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&stage.classList.contains("is-fullscreen"))exitFull(e);});
   const refreshWhenVisible=()=>{if(stage.getBoundingClientRect().width>0){resize();draw();}};
   if("ResizeObserver" in window){const ro=new ResizeObserver(()=>refreshWhenVisible());ro.observe(stage);}
