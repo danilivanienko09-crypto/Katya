@@ -3509,3 +3509,18 @@ html.pong-lock,body.pong-lock{overflow:hidden!important;overscroll-behavior:none
 #heart-pong .pong-stage.is-fullscreen .pong-fullscreen{display:none!important}
 #heart-pong .pong-stage.is-fullscreen .pong-exit,
 #heart-pong .pong-fullscreen-host .pong-exit{position:absolute!important;top:calc(env(safe-area-inset-top) + 12px)!important;right:calc(env(safe-area-inset-right) + 12px)!important;z-index:2147483647!important}
+
+
+/* Fullscreen controls: keep the SVG visible after the game is moved to body */
+.pong-stage.is-fullscreen .pong-exit,
+.pong-fullscreen-host .pong-exit{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;
+  padding:0!important;border:0!important;border-radius:50%!important;
+  background:transparent!important;box-shadow:none!important;color:#e8a9bc!important;
+  -webkit-appearance:none!important;appearance:none!important;
+}
+.pong-stage.is-fullscreen .pong-exit svg,
+.pong-fullscreen-host .pong-exit svg{
+  display:block!important;width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important;
+}
