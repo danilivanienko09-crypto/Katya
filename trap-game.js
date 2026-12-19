@@ -26,7 +26,7 @@
   }
   async function flash(n){
     const p=pads[n];p.classList.add("is-lit");
-    await wait(330);p.classList.remove("is-lit");await wait(150);
+    await wait(700);p.classList.remove("is-lit");await wait(350);
   }
   async function playSequence(){
     phase="show";busy=true;padsEnabled(false);buttons();
