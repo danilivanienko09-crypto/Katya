@@ -3285,3 +3285,46 @@ body nav.quick-nav .nav-launcher-arrow {color:#e8a9bc!important}
  .pong-stage.is-fullscreen{width:100dvh;height:100vw;left:50%;top:50%;right:auto;bottom:auto;inset:auto;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center;border-radius:0}
  .pong-stage.is-fullscreen #pongCanvas{width:100%;height:100%}
 }
+
+
+/* Mobile repair: Tic-tac-toe board and controls */
+#tic-tac-toe .ttt-scoreboard{
+ display:grid!important;grid-template-columns:1fr auto 1fr!important;
+ align-items:center!important;justify-items:center!important;
+ gap:12px!important;width:100%!important;max-width:380px!important;
+ margin:22px auto!important;text-align:center!important;
+}
+#tic-tac-toe .ttt-scoreboard>div{
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;gap:5px!important;min-width:0!important;
+}
+#tic-tac-toe .ttt-scoreboard small{display:block!important;white-space:nowrap!important}
+#tic-tac-toe .ttt-scoreboard strong{display:block!important;font-size:30px!important;line-height:1.1!important}
+#tic-tac-toe .ttt-board{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ grid-template-rows:repeat(3,minmax(0,1fr))!important;
+ gap:8px!important;width:min(100%,330px)!important;
+ max-width:330px!important;margin:16px auto!important;
+ aspect-ratio:1/1!important;box-sizing:border-box!important;
+}
+#tic-tac-toe .ttt-board .ttt-cell{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;min-width:0!important;max-width:none!important;
+ height:auto!important;min-height:0!important;aspect-ratio:1/1!important;
+ padding:0!important;margin:0!important;box-sizing:border-box!important;
+ border:1px solid rgba(232,169,188,.32)!important;border-radius:14px!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(232,169,188,.035))!important;
+ color:#e8a9bc!important;font:600 clamp(34px,10vw,52px)/1 "Playfair Display",serif!important;
+ appearance:none!important;-webkit-appearance:none!important;
+}
+#tic-tac-toe .ttt-board .ttt-cell:disabled{opacity:1!important}
+#tic-tac-toe .ttt-board .ttt-cell.is-winner{background:rgba(232,169,188,.2)!important;border-color:#e8a9bc!important}
+#tic-tac-toe .ttt-turn{display:block!important;width:100%!important;text-align:center!important;margin:18px auto!important}
+#tic-tac-toe .ttt-actions{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:10px!important;flex-wrap:wrap!important}
+#tic-tac-toe .ttt-actions button{width:auto!important;min-height:44px!important;margin:0!important;padding:12px 20px!important;font-size:14px!important}
+#tic-tac-toe .ttt-actions .ttt-reset{border:1px solid rgba(232,169,188,.3)!important;border-radius:999px!important;background:transparent!important;color:#eee9e4!important}
+@media(max-width:420px){
+ #tic-tac-toe .ttt-board{width:min(100%,290px)!important;max-width:290px!important;gap:7px!important}
+ #tic-tac-toe .ttt-actions{flex-direction:column!important}
+ #tic-tac-toe .ttt-actions button{width:min(100%,260px)!important}
+}
