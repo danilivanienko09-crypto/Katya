@@ -2078,3 +2078,32 @@ html{scroll-padding-top:12px!important}
 .click-heart:active:not(:disabled){transform:scale(.91)}
 .click-heart:disabled{opacity:.65;cursor:default}
 @media(max-width:600px){.memory-grid{gap:7px}.memory-card{border-radius:12px}.mini-hud{gap:6px}.mini-hud>div{padding:10px 4px}.mini-hud small{font-size:8px}.mini-hud strong{font-size:19px}}
+
+
+/* Games hub: all six panels stay inside the same switcher */
+.games-content>section[hidden]{display:none!important}
+@media(max-width:600px){
+  .games-switcher{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:6px;
+    max-width:100%;
+    padding:7px;
+    border-radius:22px;
+  }
+  .games-tab{
+    min-height:54px;
+    padding:9px 5px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    line-height:1.25;
+    overflow-wrap:anywhere;
+    font-size:11px;
+  }
+  .scratch-card{padding:38px 16px 32px}
+  .scratch-card h2{font-size:clamp(32px,8.5vw,42px);line-height:1.08;overflow-wrap:normal}
+  .scratch-hint{font-size:12px;line-height:1.6;margin-bottom:20px}
+  .scratch-area{height:min(390px,105vw)}
+}
