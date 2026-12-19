@@ -23,7 +23,7 @@
   canvas.addEventListener("pointerdown",e=>{canvas.setPointerCapture?.(e.pointerId);const r=canvas.getBoundingClientRect(),y=(e.clientY-r.top)/r.height*H;setPaddle(e.clientX<r.left+r.width/2?"left":"right",y);});
   canvas.addEventListener("pointermove",e=>{if(e.buttons===0&&e.pointerType==="mouse")return;const r=canvas.getBoundingClientRect(),y=(e.clientY-r.top)/r.height*H;setPaddle(e.clientX<r.left+r.width/2?"left":"right",y);});
   document.addEventListener("keydown",e=>{if(!running)return;const step=24;if(e.key==="w"||e.key==="W")paddle.left=Math.max(0,paddle.left-step);if(e.key==="s"||e.key==="S")paddle.left=Math.min(H-paddle.h,paddle.left+step);if(e.key==="ArrowUp")paddle.right=Math.max(0,paddle.right-step);if(e.key==="ArrowDown")paddle.right=Math.min(H-paddle.h,paddle.right+step);draw();});
-  function begin(){score=[0,0];$("pongScore0").textContent="0";$("pongScore1").textContent="0";target=Number($("pongTarget").value);resetBall(Math.random()>.5?1:-1);overlay.hidden=true;running=true;status="Игра идёт!";cancelAnimationFrame(raf);resize();raf=requestAnimationFrame(frame);}
+  function begin(){score=[0,0];$("pongScore0").textContent="0";$("pongScore1").textContent="0";target=Number($("pongTarget").value);resetBall(Math.random()>.5?1:-1);overlay.hidden=true;running=true;status.textContent="Игра идёт!";cancelAnimationFrame(raf);resize();raf=requestAnimationFrame(frame);}
   start.addEventListener("click",begin);$("pongTarget").addEventListener("change",()=>target=Number($("pongTarget").value));
   async function enterFull(){stage.classList.add("is-fullscreen");$("pongExit").hidden=false;resize();try{if(stage.requestFullscreen)await stage.requestFullscreen();if(screen.orientation?.lock)await screen.orientation.lock("landscape");}catch(e){status.textContent="Если экран не повернулся автоматически, поверните телефон горизонтально.";}resize();}
   async function exitFull(){stage.classList.remove("is-fullscreen");$("pongExit").hidden=true;try{if(document.fullscreenElement)await document.exitFullscreen();}catch(e){}try{screen.orientation?.unlock?.();}catch(e){}resize();}
@@ -32,12 +32,12 @@
  }
  const board=$("tttBoard");
  if(board&&!board.dataset.ready){
-  board.dataset.ready="1";let cells=Array(9).fill(""),turn=0,scores=[0,0],done=false;
+  board.dataset.ready="1";let cells=Array(9).fill(""),turn=0,scores=[0,0],done=false,winningLine=[];
   const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
   const buttons=[...board.querySelectorAll(".ttt-cell")];
-  function render(){buttons.forEach((b,i)=>{b.textContent=cells[i]==="X"?"♥":cells[i]==="O"?"✦":"";b.disabled=!!cells[i]||done;b.classList.toggle("is-winner",false);});$("tttScore0").textContent=scores[0];$("tttScore1").textContent=scores[1];$("tttTurn").textContent=done?"РАУНД ЗАВЕРШЁН":(turn===0?"ХОД ДАНИ · ♥":"ХОД КАТИ · ✦");}
-  function reset(){cells=Array(9).fill("");turn=0;done=false;$("tttStatus").textContent="Первый ход за Даней ♥";render();}
-  buttons.forEach((b,i)=>b.addEventListener("click",()=>{if(done||cells[i])return;cells[i]=turn===0?"X":"O";const line=wins.find(row=>row.every(n=>cells[n]===cells[row[0]]));if(line){done=true;scores[turn]++;line.forEach(n=>buttons[n].classList.add("is-winner"));$("tttStatus").textContent=(turn===0?"Даня":"Катя")+" победил(а)! ♥";}else if(cells.every(Boolean)){done=true;$("tttStatus").textContent="Ничья! Отличная партия ♥";}else turn=1-turn;render();}));
+  function render(){buttons.forEach((b,i)=>{b.textContent=cells[i]==="X"?"♥":cells[i]==="O"?"✦":"";b.disabled=!!cells[i]||done;b.classList.toggle("is-winner",winningLine.includes(i));});$("tttScore0").textContent=scores[0];$("tttScore1").textContent=scores[1];$("tttTurn").textContent=done?"РАУНД ЗАВЕРШЁН":(turn===0?"ХОД ДАНИ · ♥":"ХОД КАТИ · ✦");}
+  function reset(){cells=Array(9).fill("");turn=0;done=false;winningLine=[];$("tttStatus").textContent="Первый ход за Даней ♥";render();}
+  buttons.forEach((b,i)=>b.addEventListener("click",()=>{if(done||cells[i])return;cells[i]=turn===0?"X":"O";const line=wins.find(row=>cells[row[0]]&&row.every(n=>cells[n]===cells[row[0]]));if(line){done=true;winningLine=line;scores[turn]++;$("tttStatus").textContent=(turn===0?"Даня":"Катя")+" победил(а)! ♥";}else if(cells.every(Boolean)){done=true;$("tttStatus").textContent="Ничья! Отличная партия ♥";}else turn=1-turn;render();}));
   $("tttAgain").addEventListener("click",reset);$("tttReset").addEventListener("click",()=>{scores=[0,0];reset();$("tttStatus").textContent="Счёт сброшен. Начинаем заново ♥";});
   render();
  }
