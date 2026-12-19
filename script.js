@@ -893,8 +893,8 @@ if(atmosphere){
 
 /* Games hub tab switching — one source of truth for every browser */
 (() => {
-  const ids=["heart-rain","love-dash","love-memory","heart-click","puzzle","heart-game","date-game","about-me-quiz","tender-wheel","trap-game","adult-wheel"];
-  const tabIds=["tabRain","tabDash","tabMemory","tabClick","tabPuzzle","tabCatch","tabDate","tabQuiz","tabWheel","tabTrap","tabAdultWheel"];
+  const ids=["heart-rain","love-dash","love-memory","heart-click","puzzle","heart-game","date-game","about-me-quiz","tender-wheel","trap-game","heart-pong","tic-tac-toe","adult-wheel"];
+  const tabIds=["tabRain","tabDash","tabMemory","tabClick","tabPuzzle","tabCatch","tabDate","tabQuiz","tabWheel","tabTrap","tabPong","tabTtt","tabAdultWheel"];
   const tabs=tabIds.map(id=>document.getElementById(id));
   const panels=ids.map(id=>document.getElementById(id));
   function show(index){
