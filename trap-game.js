@@ -7,7 +7,8 @@
   const players=["Даня","Катя"];
   const colors=["Розовый","Голубой","Жёлтый","Фиолетовый"];
   let player=0,round=1,scores=[0,0],roundScores=[0,0],wins=[0,0],lives=3,level=0,sequence=[],step=0,phase="idle",busy=false,timer=null,seconds=12,retry=false;
-  const wait=ms=>new Promise(resolve=>{timer=setTimeout(resolve,ms);});
+  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+  const randomDifferent=last=>{let n=Math.floor(Math.random()*3);if(n>=last)n++;return n;};
   function stopTimer(){if(timer){clearTimeout(timer);timer=null;}}
   function status(s){$("trapStatus").textContent=s;}
   function showScores(){
@@ -64,7 +65,7 @@
     }
   }
   function nextLevel(){
-    level++;sequence.push(Math.floor(Math.random()*4));
+    level++;sequence.push(randomDifferent(sequence[sequence.length-1]));
     $("trapLevel").textContent="УРОВЕНЬ "+level;
     playSequence();
   }
@@ -113,7 +114,7 @@
     if(phase==="idle"){scores=[0,0];roundScores=[0,0];wins=[0,0];round=1;player=0;phase="ready";startPlayer();}
     else if(phase==="ready"){
       if(retry){retry=false;playSequence();return;}
-      if(level===0){sequence=[0,0,0].map(()=>Math.floor(Math.random()*4));level=1;$("trapLevel").textContent="УРОВЕНЬ 1";playSequence();return;}
+      if(level===0){sequence=[0,1,2,3].sort(()=>Math.random()-.5).slice(0,3);level=1;$("trapLevel").textContent="УРОВЕНЬ 1";playSequence();return;}
       nextLevel();
     }
   });
