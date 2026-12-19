@@ -2213,3 +2213,9 @@ html{scroll-padding-top:12px!important}
 .adult-result{min-height:74px;display:grid;place-items:center;margin:18px auto 8px;padding:17px 18px;max-width:520px;border:1px solid rgba(232,169,188,.32);border-radius:15px;background:rgba(110,52,79,.16);color:#f5dce5;font:400 17px/1.55 Georgia,serif}
 .adult-note{max-width:480px;margin:12px auto 0;color:var(--muted);font-size:11px;line-height:1.6}
 @media(max-width:380px){.adult-wheel-wrap{width:74vw}.adult-label{font-size:9px}.adult-label-0{transform:rotate(0deg) translateY(-85px)}.adult-label-1{transform:rotate(45deg) translateY(-85px)}.adult-label-2{transform:rotate(90deg) translateY(-85px)}.adult-label-3{transform:rotate(135deg) translateY(-85px)}.adult-label-4{transform:rotate(180deg) translateY(-85px)}.adult-label-5{transform:rotate(225deg) translateY(-85px)}.adult-label-6{transform:rotate(270deg) translateY(-85px)}.adult-label-7{transform:rotate(315deg) translateY(-85px)}}
+
+
+/* Keep both roulette wheels visible and their result text upright on mobile */
+.tender-wheel-wrap,.adult-wheel-wrap{display:block!important;position:relative!important;flex:0 0 auto!important;aspect-ratio:1/1!important;overflow:visible!important}
+.tender-wheel,.adult-wheel{display:block!important;position:relative!important;width:100%!important;height:100%!important;aspect-ratio:1/1!important;border-radius:50%!important;overflow:hidden!important;transform-origin:50% 50%!important}
+.tender-result,.adult-result{position:relative!important;transform:none!important;rotate:none!important;writing-mode:horizontal-tb!important;}
