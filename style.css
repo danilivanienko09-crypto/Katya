@@ -3474,3 +3474,22 @@ html.pong-lock,body.pong-lock{overflow:hidden!important;overscroll-behavior:none
   font-size:25px!important;line-height:1!important;font-weight:400!important;
   white-space:nowrap!important;box-sizing:border-box!important;
 }
+
+
+/* Heart Pong: place the quiet fullscreen icon inside the collapsed playfield */
+#heart-pong .pong-stage{position:relative!important}
+#heart-pong .pong-stage:not(.is-fullscreen) .pong-fullscreen{
+  position:absolute!important;z-index:5!important;top:12px!important;right:12px!important;
+  display:grid!important;place-items:center!important;
+  width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;
+  padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;color:rgba(245,238,233,.72)!important;
+  font-size:21px!important;line-height:1!important;opacity:.78!important;
+  -webkit-appearance:none!important;appearance:none!important;
+}
+#heart-pong .pong-stage:not(.is-fullscreen) .pong-fullscreen:focus,
+#heart-pong .pong-stage:not(.is-fullscreen) .pong-fullscreen:focus-visible,
+#heart-pong .pong-stage:not(.is-fullscreen) .pong-fullscreen:active{
+  outline:0!important;border:0!important;background:transparent!important;box-shadow:none!important;
+}
+#heart-pong .pong-stage.is-fullscreen .pong-fullscreen{display:none!important}
