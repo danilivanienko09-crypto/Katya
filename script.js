@@ -115,8 +115,7 @@ if(atmosphere){
     { src: "images/photo-09.jpg", title: "Фото 08" },
     { src: "images/photo-10.jpg", title: "Фото 09" },
     { src: "images/photo-11.jpg", title: "Фото 10" },
-    { src: "images/photo-12.jpg", title: "Фото 11" },
-    { src: "images/photo-12.jpg", title: "Фото 12" }
+    { src: "images/photo-12.jpg", title: "Фото 11" }
   ];
   const size = 3;
   let activePhoto = 0;
