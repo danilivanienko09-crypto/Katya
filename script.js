@@ -90,26 +90,69 @@ if(atmosphere){
 
 
 
-// Stable 3x3 photo puzzle: tap one piece, then another to swap them.
+// Photo puzzle: choose a favorite gallery photo, then assemble it.
 (() => {
   const board = document.getElementById("puzzleBoard");
   if (!board || board.dataset.initialized === "1") return;
   board.dataset.initialized = "1";
+
+  const picker = document.getElementById("puzzlePicker");
+  const caption = document.getElementById("puzzleSelectedCaption");
   const movesLabel = document.getElementById("puzzleMoves");
   const status = document.getElementById("puzzleStatus");
   const win = document.getElementById("puzzleWin");
   const preview = document.getElementById("showPreview");
   const shuffleButton = document.getElementById("shufflePuzzle");
   const againButton = document.getElementById("playAgain");
+  const photos = [
+    { src: "images/photo-01.jpg", title: "Фото 01" },
+    { src: "images/photo-02.jpg", title: "Фото 02" },
+    { src: "images/photo-04.jpg", title: "Фото 03" },
+    { src: "images/photo-05.jpg", title: "Фото 04" },
+    { src: "images/photo-06.jpg", title: "Фото 05" },
+    { src: "images/photo-07.jpg", title: "Фото 06" },
+    { src: "images/photo-08.jpg", title: "Фото 07" },
+    { src: "images/photo-09.jpg", title: "Фото 08" },
+    { src: "images/photo-10.jpg", title: "Фото 09" },
+    { src: "images/photo-11.jpg", title: "Фото 10" },
+    { src: "images/photo-12.jpg", title: "Фото 11" },
+    { src: "images/photo.jpg", title: "Фото 12" }
+  ];
   const size = 3;
-  const imageUrl = "images/photo-01.jpg";
+  let activePhoto = 0;
   let order = Array.from({ length: size * size }, (_, i) => i);
   let selected = -1;
   let moves = 0;
   let previewOpen = false;
   const solved = () => order.every((piece, index) => piece === index);
 
+  function renderPicker() {
+    if (!picker) return;
+    picker.replaceChildren();
+    photos.forEach((photo, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "puzzle-photo-choice" + (index === activePhoto ? " is-active" : "");
+      button.setAttribute("aria-label", "Выбрать " + photo.title);
+      button.setAttribute("aria-pressed", index === activePhoto ? "true" : "false");
+      const image = document.createElement("img");
+      image.src = photo.src;
+      image.alt = "";
+      image.loading = "lazy";
+      button.appendChild(image);
+      button.addEventListener("click", () => {
+        if (index === activePhoto) return;
+        activePhoto = index;
+        renderPicker();
+        shuffle();
+      });
+      picker.appendChild(button);
+    });
+    if (caption) caption.textContent = "Выбрано: " + photos[activePhoto].title;
+  }
+
   function render() {
+    const imageUrl = photos[activePhoto].src;
     board.replaceChildren();
     order.forEach((piece, slot) => {
       const tile = document.createElement("button");
@@ -121,8 +164,6 @@ if(atmosphere){
       tile.style.backgroundImage = 'url("' + imageUrl + '")';
       tile.style.backgroundSize = "300% 300%";
       tile.style.backgroundPosition = (sourceX * 50) + "% " + (sourceY * 50) + "%";
-      tile.style.setProperty("--piece-x", (sourceX * 50) + "%");
-      tile.style.setProperty("--piece-y", (sourceY * 50) + "%");
       tile.style.backgroundRepeat = "no-repeat";
       tile.style.visibility = previewOpen ? "hidden" : "visible";
       tile.draggable = false;
@@ -160,7 +201,6 @@ if(atmosphere){
   }
 
   function shuffle() {
-    // Start from the solved state and perform valid swaps so every layout is solvable.
     order = Array.from({ length: size * size }, (_, i) => i);
     for (let i = 0; i < 36; i++) {
       const a = Math.floor(Math.random() * order.length);
@@ -173,7 +213,7 @@ if(atmosphere){
     moves = 0;
     previewOpen = false;
     if (win) win.hidden = true;
-    if (status) status.textContent = "Собери наше фото из 9 крупных кусочков 💗";
+    if (status) status.textContent = "Собери выбранную фотографию из 9 кусочков 💗";
     if (preview) {
       preview.dataset.open = "0";
       preview.textContent = "Посмотреть фото";
@@ -189,6 +229,7 @@ if(atmosphere){
     preview.textContent = previewOpen ? "Скрыть фото" : "Посмотреть фото";
     render();
   });
+  renderPicker();
   shuffle();
 })();
 
