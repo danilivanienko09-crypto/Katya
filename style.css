@@ -3280,3 +3280,8 @@ body nav.quick-nav .nav-launcher-arrow {color:#e8a9bc!important}
  .pong-stage.is-fullscreen #pongCanvas{height:100dvh}
 }
 @media(max-width:520px){.pong-toolbar{justify-content:center}.pong-fullscreen{flex:1}.pong-stage{min-height:230px}}
+
+@media (orientation:portrait) and (max-width:900px){
+ .pong-stage.is-fullscreen{width:100dvh;height:100vw;left:50%;top:50%;right:auto;bottom:auto;inset:auto;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center;border-radius:0}
+ .pong-stage.is-fullscreen #pongCanvas{width:100%;height:100%}
+}
