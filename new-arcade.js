@@ -86,7 +86,7 @@
   const refreshWhenVisible=()=>{if(stage.getBoundingClientRect().width>0){resize();draw();}};
   if("ResizeObserver" in window){const ro=new ResizeObserver(()=>refreshWhenVisible());ro.observe(stage);}
   document.addEventListener("visibilitychange",refreshWhenVisible);
-  window.addEventListener("orientationchange",()=>{if(stage.classList.contains("is-fullscreen"))stage.classList.toggle("is-rotated",window.matchMedia("(orientation: portrait)").matches);setTimeout(refreshWhenVisible,250);});
+  window.addEventListener("orientationchange",()=>{if(stage.classList.contains("is-fullscreen"))stage.classList.toggle("is-rotated",window.innerHeight>window.innerWidth);setTimeout(refreshWhenVisible,250);});
   window.addEventListener("pageshow",()=>setTimeout(refreshWhenVisible,80));
   resize();setTimeout(refreshWhenVisible,250);setTimeout(refreshWhenVisible,900);
  }
