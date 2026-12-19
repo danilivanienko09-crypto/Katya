@@ -2231,3 +2231,21 @@ html{scroll-padding-top:12px!important}
 .adult-task-legend span{display:flex;align-items:center;justify-content:center;min-height:42px;padding:7px 5px;border:1px solid rgba(245,210,225,.25);border-radius:12px;background:rgba(255,255,255,.045);color:#f7dce7;font:600 11px/1.25 "DM Sans",sans-serif;text-align:center;overflow-wrap:anywhere}
 .adult-wheel{background:conic-gradient(from -15deg,#6e344f 0deg 30deg,#a65b76 30deg 60deg,#4d2a42 60deg 90deg,#bd718b 90deg 120deg,#6e344f 120deg 150deg,#a65b76 150deg 180deg,#4d2a42 180deg 210deg,#bd718b 210deg 240deg,#6e344f 240deg 270deg,#a65b76 270deg 300deg,#4d2a42 300deg 330deg,#bd718b 330deg 360deg)}
 @media(max-width:380px){.adult-task-legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.adult-task-legend span{font-size:10px;min-height:38px}}
+
+/* Adult wheel labels are placed inside their own sectors */
+.adult-task-legend{display:none!important}
+.adult-wheel{isolation:isolate}
+.adult-wheel-label{position:absolute;z-index:1;left:50%;top:50%;width:58px;margin-left:-29px;margin-top:-7px;color:#fff9fc;font:700 8px/1.12 "DM Sans",sans-serif;text-align:center;text-shadow:0 1px 3px rgba(25,5,18,.9);overflow-wrap:anywhere;pointer-events:none}
+.adult-wheel-label-0{transform:rotate(0deg) translateY(-104px)}
+.adult-wheel-label-1{transform:rotate(30deg) translateY(-104px) rotate(-30deg)}
+.adult-wheel-label-2{transform:rotate(60deg) translateY(-104px) rotate(-60deg)}
+.adult-wheel-label-3{transform:rotate(90deg) translateY(-104px) rotate(-90deg)}
+.adult-wheel-label-4{transform:rotate(120deg) translateY(-104px) rotate(-120deg)}
+.adult-wheel-label-5{transform:rotate(150deg) translateY(-104px) rotate(-150deg)}
+.adult-wheel-label-6{transform:rotate(180deg) translateY(-104px) rotate(-180deg)}
+.adult-wheel-label-7{transform:rotate(210deg) translateY(-104px) rotate(-210deg)}
+.adult-wheel-label-8{transform:rotate(240deg) translateY(-104px) rotate(-240deg)}
+.adult-wheel-label-9{transform:rotate(270deg) translateY(-104px) rotate(-270deg)}
+.adult-wheel-label-10{transform:rotate(300deg) translateY(-104px) rotate(-300deg)}
+.adult-wheel-label-11{transform:rotate(330deg) translateY(-104px) rotate(-330deg)}
+@media(max-width:380px){.adult-wheel-label{width:49px;margin-left:-24.5px;font-size:7px}.adult-wheel-label-0{transform:rotate(0deg) translateY(-88px)}.adult-wheel-label-1{transform:rotate(30deg) translateY(-88px) rotate(-30deg)}.adult-wheel-label-2{transform:rotate(60deg) translateY(-88px) rotate(-60deg)}.adult-wheel-label-3{transform:rotate(90deg) translateY(-88px) rotate(-90deg)}.adult-wheel-label-4{transform:rotate(120deg) translateY(-88px) rotate(-120deg)}.adult-wheel-label-5{transform:rotate(150deg) translateY(-88px) rotate(-150deg)}.adult-wheel-label-6{transform:rotate(180deg) translateY(-88px) rotate(-180deg)}.adult-wheel-label-7{transform:rotate(210deg) translateY(-88px) rotate(-210deg)}.adult-wheel-label-8{transform:rotate(240deg) translateY(-88px) rotate(-240deg)}.adult-wheel-label-9{transform:rotate(270deg) translateY(-88px) rotate(-270deg)}.adult-wheel-label-10{transform:rotate(300deg) translateY(-88px) rotate(-300deg)}.adult-wheel-label-11{transform:rotate(330deg) translateY(-88px) rotate(-330deg)}}
