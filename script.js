@@ -837,7 +837,6 @@ if(atmosphere){
     {q:"Что я больше всего люблю делать, когда мы вместе?",a:["Гулять","Смотреть фильмы","Целовать тебя","Играть"],c:2},
     {q:"Какой твой подарок мне особенно запомнился?",a:["Часы","Арома-диффузор в машину","Кошелёк","Наушники"],c:1},
     {q:"Что я делаю, когда начинаю по тебе скучать?",a:["Пересматриваю фото","Звоню друзьям","Пишу тебе","Жду встречи молча"],c:2},
-    {q:"Что я делаю, когда начинаю по тебе скучать?",a:["Пересматриваю фото","Звоню друзьям","Пишу тебе","Жду встречи молча"],c:2}
   ];
   const questionNode=document.getElementById("quizQuestion"),options=document.getElementById("quizOptions");
   const progress=document.getElementById("quizProgressText"),bar=document.getElementById("quizProgressBar");
