@@ -257,6 +257,8 @@
         <button type="button" class="games-tab" id="tabClick" role="tab" aria-selected="false" aria-controls="heart-click">15 секунд любви</button>
         <button type="button" class="games-tab" id="tabPuzzle" role="tab" aria-selected="false" aria-controls="puzzle">Пазл</button>
         <button type="button" class="games-tab" id="tabCatch" role="tab" aria-selected="false" aria-controls="heart-game">Поймай сердечки</button>
+        <button type="button" class="games-tab" id="tabDate" role="tab" aria-selected="false" aria-controls="date-game">Свидание мечты</button>
+        <button type="button" class="games-tab" id="tabStar" role="tab" aria-selected="false" aria-controls="star-game">Лови звёзды</button>
       </div>
       <div class="games-content">
 <section class="arcade-section section-wrap" id="heart-rain">
@@ -388,6 +390,33 @@
         <button class="heart-game-reset" id="heartGameReset" type="button">Начать заново ↻</button>
       </div>
     </section>
+<section class="arcade-section section-wrap" id="date-game" hidden>
+  <div class="section-kicker">13 / НАШЕ СВИДАНИЕ</div>
+  <div class="arcade-card mini-game-card">
+    <p class="script-word">Выбирай, как проведём время</p>
+    <h2>Свидание <em>мечты.</em></h2>
+    <p class="arcade-copy">Собери свой идеальный вечер из трёх маленьких выборов. В конце получится ваш план ♥</p>
+    <div class="date-step" id="dateStep">
+      <p class="date-step-count" id="dateStepCount">ШАГ 1 ИЗ 3</p>
+      <h3 id="dateQuestion">Куда отправимся?</h3>
+      <div class="date-options" id="dateOptions"></div>
+    </div>
+    <div class="date-result" id="dateResult" hidden>
+      <span>ВАШ ПЛАН НА ВЕЧЕР</span><h3 id="dateResultTitle">Идеальное свидание</h3><p id="dateResultText"></p>
+      <button class="rain-start" type="button" id="dateAgain">Собрать другой вечер ♥</button>
+    </div>
+  </div>
+</section>
+<section class="arcade-section section-wrap" id="star-game" hidden>
+  <div class="section-kicker">14 / ЗВЁЗДНЫЙ ЧЕЛЛЕНДЖ</div>
+  <div class="arcade-card mini-game-card">
+    <p class="script-word">Проверим реакцию</p>
+    <h2>Лови <em>звёзды!</em></h2>
+    <p class="arcade-copy">Нажимай на появляющиеся звёздочки. У тебя 20 секунд — постарайся поймать как можно больше!</p>
+    <div class="mini-hud"><div><small>ВРЕМЯ</small><strong id="starTime">20</strong></div><div><small>ПОЙМАНО</small><strong id="starScore">0</strong></div><div><small>РЕКОРД</small><strong id="starBest">0</strong></div></div>
+    <div class="star-stage" id="starStage"><button type="button" id="starTarget" aria-label="Поймать звёздочку" hidden>✦</button><div class="star-overlay" id="starOverlay"><p id="starMessage">Готова ловить звёзды?</p><button class="rain-start" id="starStart" type="button">Начать ♥</button></div></div>
+  </div>
+</section>
       </div>
     </section>
 <section class="scratch-section section-wrap" id="scratch">
