@@ -259,6 +259,7 @@
         <button type="button" class="games-tab" id="tabCatch" role="tab" aria-selected="false" aria-controls="heart-game">Поймай сердечки</button>
         <button type="button" class="games-tab" id="tabDate" role="tab" aria-selected="false" aria-controls="date-game">Свидание мечты</button>
         <button type="button" class="games-tab" id="tabQuiz" role="tab" aria-selected="false" aria-controls="about-me-quiz">Как хорошо ты меня знаешь?</button>
+        <button type="button" class="games-tab" id="tabWheel" role="tab" aria-selected="false" aria-controls="tender-wheel">Колесо нежностей</button>
       </div>
       <div class="games-content">
 <section class="arcade-section section-wrap" id="heart-rain">
@@ -424,6 +425,26 @@
     </div>
   </div>
 </section>
+<section class="arcade-section section-wrap" id="tender-wheel" hidden>
+  <div class="section-kicker">15 / НЕМНОГО НЕЖНОСТИ</div>
+  <div class="arcade-card mini-game-card tender-wheel-card">
+    <p class="script-word">Крути и узнавай</p>
+    <h2>Колесо <em>нежностей.</em></h2>
+    <p class="arcade-copy">Нажми на кнопку — колесо выберет маленькое нежное задание. Можно выполнить его сейчас или оставить на нашу следующую встречу ♥</p>
+    <div class="tender-wheel-wrap"><span class="tender-wheel-pointer" aria-hidden="true"></span>
+      <div class="tender-wheel" id="tenderWheel" role="img" aria-label="Колесо с восемью нежными заданиями">
+        <span class="wheel-label wheel-label-0">Обнять</span><span class="wheel-label wheel-label-1">Поцелуй</span>
+        <span class="wheel-label wheel-label-2">Комплимент</span><span class="wheel-label wheel-label-3">За руки</span>
+        <span class="wheel-label wheel-label-4">Танец</span><span class="wheel-label wheel-label-5">Признание</span>
+        <span class="wheel-label wheel-label-6">Улыбка</span><span class="wheel-label wheel-label-7">Желание</span>
+        <span class="wheel-center" aria-hidden="true">♥</span>
+      </div>
+    </div>
+    <button class="rain-start tender-spin" id="tenderSpin" type="button">Крутить колесо ♥</button>
+    <div class="tender-result" id="tenderResult" role="status" aria-live="polite">Посмотрим, что выпадет?</div>
+    <p class="tender-note">Главное — чтобы вам обоим было приятно. Любое задание можно пропустить или заменить ♥</p>
+  </div>
+</section>
       </div>
     </section>
 <section class="scratch-section section-wrap" id="scratch">
@@ -500,7 +521,8 @@
     </div>
   </nav>
   <script src="script.js?v=quiz35-20261219"></script>
-  <script src="nav.js?v=navroute09"></script>
+  <script src="nav.js?v=navroute10"></script>
+  <script src="wheel.js?v=tenderwheel01"></script>
   <script src="heart-game.js?v=touchfix02"></script>
   <script src="scratch.js?v=scratchsilver05"></script>
   
