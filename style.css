@@ -2249,3 +2249,26 @@ html{scroll-padding-top:12px!important}
 .adult-wheel-label-10{transform:rotate(300deg) translateY(-104px) rotate(-300deg)}
 .adult-wheel-label-11{transform:rotate(330deg) translateY(-104px) rotate(-330deg)}
 @media(max-width:380px){.adult-wheel-label{width:49px;margin-left:-24.5px;font-size:7px}.adult-wheel-label-0{transform:rotate(0deg) translateY(-88px)}.adult-wheel-label-1{transform:rotate(30deg) translateY(-88px) rotate(-30deg)}.adult-wheel-label-2{transform:rotate(60deg) translateY(-88px) rotate(-60deg)}.adult-wheel-label-3{transform:rotate(90deg) translateY(-88px) rotate(-90deg)}.adult-wheel-label-4{transform:rotate(120deg) translateY(-88px) rotate(-120deg)}.adult-wheel-label-5{transform:rotate(150deg) translateY(-88px) rotate(-150deg)}.adult-wheel-label-6{transform:rotate(180deg) translateY(-88px) rotate(-180deg)}.adult-wheel-label-7{transform:rotate(210deg) translateY(-88px) rotate(-210deg)}.adult-wheel-label-8{transform:rotate(240deg) translateY(-88px) rotate(-240deg)}.adult-wheel-label-9{transform:rotate(270deg) translateY(-88px) rotate(-270deg)}.adult-wheel-label-10{transform:rotate(300deg) translateY(-88px) rotate(-300deg)}.adult-wheel-label-11{transform:rotate(330deg) translateY(-88px) rotate(-330deg)}}
+
+
+/* Memory trap duel */
+.trap-card{text-align:center}
+.trap-scoreboard{display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);align-items:center;gap:8px;margin:22px auto 18px;max-width:520px}
+.trap-player{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:14px 8px;border:1px solid rgba(243,191,208,.2);border-radius:16px;background:rgba(255,255,255,.035);transition:border-color .2s,background .2s,box-shadow .2s}
+.trap-player.is-current{border-color:rgba(243,191,208,.75);background:rgba(232,169,188,.12);box-shadow:0 0 22px rgba(232,169,188,.1)}
+.trap-player small,.trap-meta{color:#c9aebd;font:700 9px "DM Sans",sans-serif;letter-spacing:1.4px}
+.trap-player strong{max-width:100%;overflow-wrap:anywhere;color:#ffe8f0;font:500 21px Georgia,serif}
+.trap-player b{color:#f3bfd0;font-size:12px}
+.trap-player span{color:#e99bb7;font-size:13px;letter-spacing:2px}
+.trap-vs{color:#e8a9bc;font:700 12px "DM Sans",sans-serif}
+.trap-meta{display:flex;justify-content:space-between;gap:10px;max-width:520px;margin:0 auto 12px}
+.trap-sequence{display:grid;place-items:center;min-height:70px;max-width:520px;margin:0 auto 14px;padding:12px;border:1px solid rgba(243,191,208,.22);border-radius:15px;background:rgba(255,255,255,.035);color:#f7dce7;font:400 18px/1.4 Georgia,serif}
+.trap-pads{display:grid;grid-template-columns:repeat(2,minmax(0,112px));justify-content:center;gap:12px;margin:18px auto;max-width:250px}
+.trap-pad{width:100%;aspect-ratio:1;border:3px solid rgba(255,255,255,.24);border-radius:23px;opacity:.72;cursor:pointer;touch-action:manipulation;transition:transform .12s,opacity .12s,filter .12s,box-shadow .12s}
+.trap-pad-0{background:#d979a0}.trap-pad-1{background:#65a9c5}.trap-pad-2{background:#d7ad59}.trap-pad-3{background:#9c79bd}
+.trap-pad.is-lit{opacity:1;transform:scale(.94);filter:brightness(1.45);box-shadow:0 0 28px currentColor}
+.trap-pad:disabled{cursor:default}
+.trap-status{min-height:42px;max-width:520px;margin:10px auto 18px;color:var(--muted);font-size:13px;line-height:1.6}
+.trap-next{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin:5px;padding:12px 22px;border:1px solid rgba(243,191,208,.38);border-radius:999px;background:rgba(232,169,188,.12);color:#ffe8f0;font:600 13px "DM Sans",sans-serif;cursor:pointer}
+.trap-next[hidden]{display:none}
+@media(max-width:520px){.trap-scoreboard{gap:5px}.trap-player{padding:12px 5px}.trap-player strong{font-size:18px}.trap-meta{font-size:8px}.trap-pads{gap:10px;max-width:224px}.trap-pad{border-radius:19px}}
