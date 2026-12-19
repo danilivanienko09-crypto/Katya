@@ -261,6 +261,8 @@
         <button type="button" class="games-tab" id="tabQuiz" role="tab" aria-selected="false" aria-controls="about-me-quiz">Как хорошо ты меня знаешь?</button>
         <button type="button" class="games-tab" id="tabWheel" role="tab" aria-selected="false" aria-controls="tender-wheel">Колесо нежностей</button>
         <button type="button" class="games-tab" id="tabTrap" role="tab" aria-selected="false" aria-controls="trap-game">Ловушка</button>
+        <button type="button" class="games-tab" id="tabPong" role="tab" aria-selected="false" aria-controls="heart-pong">Heart Pong</button>
+        <button type="button" class="games-tab" id="tabTtt" role="tab" aria-selected="false" aria-controls="tic-tac-toe">Крестики-нолики</button>
         <button type="button" class="games-tab" id="tabAdultWheel" role="tab" aria-selected="false" aria-controls="adult-wheel">Колесо 18+</button>
       </div>
       <div class="games-content">
@@ -500,6 +502,39 @@
     <button class="trap-next" id="trapRestart" type="button" hidden>Сыграть ещё раз ↻</button>
   </div>
 </section>
+<section class="arcade-section section-wrap" id="heart-pong" hidden>
+  <div class="section-kicker">18 / ДУЭЛЬ НА ДВОИХ</div>
+  <div class="arcade-card mini-game-card pong-card">
+    <p class="script-word">Кто заберёт победу?</p>
+    <h2>Heart <em>Pong.</em></h2>
+    <p class="arcade-copy">Классическая аркадная дуэль: отбивайте светящееся сердечко и не пропускайте его за свою линию. На телефоне каждый управляет своей половиной поля касанием.</p>
+    <div class="pong-score"><div><small>ДАНЯ</small><strong id="pongScore0">0</strong></div><span>♥</span><div><small>КАТЯ</small><strong id="pongScore1">0</strong></div></div>
+    <div class="pong-toolbar"><label>До победы <select id="pongTarget"><option value="5">5 очков</option><option value="7" selected>7 очков</option><option value="10">10 очков</option></select></label><button type="button" class="pong-fullscreen" id="pongFullscreen">⛶ На весь экран</button></div>
+    <div class="pong-stage" id="pongStage">
+      <canvas id="pongCanvas" aria-label="Heart Pong: игра на двоих"></canvas>
+      <div class="pong-overlay" id="pongOverlay"><strong id="pongOverlayTitle">Готовы к дуэли?</strong><p id="pongOverlayText">Даня — левая половина поля, Катя — правая. Двигайте пальцем вверх и вниз, чтобы отбивать сердечко.</p><button class="rain-start" type="button" id="pongStart">Начать матч ♥</button></div>
+      <button type="button" class="pong-exit" id="pongExit" hidden>× Выйти из полноэкранного режима</button>
+    </div>
+    <p class="arcade-status" id="pongStatus" role="status" aria-live="polite">На компьютере также работают W/S и ↑/↓.</p>
+  </div>
+</section>
+<section class="arcade-section section-wrap" id="tic-tac-toe" hidden>
+  <div class="section-kicker">19 / D ♥ K</div>
+  <div class="arcade-card mini-game-card ttt-card">
+    <p class="script-word">Маленькая дуэль</p>
+    <h2>Крестики-<em>нолики.</em></h2>
+    <p class="arcade-copy">Играйте вдвоём на одном телефоне. Даня ставит сердечки, Катя — звёздочки. Кто первым соберёт три в ряд?</p>
+    <div class="ttt-scoreboard">
+      <div><small>ДАНЯ · ♥</small><strong id="tttScore0">0</strong></div><span>VS</span><div><small>КАТЯ · ✦</small><strong id="tttScore1">0</strong></div>
+    </div>
+    <div class="ttt-turn" id="tttTurn" aria-live="polite">ХОД ДАНИ · ♥</div>
+    <div class="ttt-board" id="tttBoard" role="group" aria-label="Поле крестики-нолики">
+      <button type="button" class="ttt-cell" data-cell="0" aria-label="Клетка 1"></button><button type="button" class="ttt-cell" data-cell="1" aria-label="Клетка 2"></button><button type="button" class="ttt-cell" data-cell="2" aria-label="Клетка 3"></button><button type="button" class="ttt-cell" data-cell="3" aria-label="Клетка 4"></button><button type="button" class="ttt-cell" data-cell="4" aria-label="Клетка 5"></button><button type="button" class="ttt-cell" data-cell="5" aria-label="Клетка 6"></button><button type="button" class="ttt-cell" data-cell="6" aria-label="Клетка 7"></button><button type="button" class="ttt-cell" data-cell="7" aria-label="Клетка 8"></button><button type="button" class="ttt-cell" data-cell="8" aria-label="Клетка 9"></button>
+    </div>
+    <p class="arcade-status" id="tttStatus" role="status" aria-live="polite">Первый ход за Даней ♥</p>
+    <div class="ttt-actions"><button type="button" class="rain-start" id="tttAgain">Новый раунд ↻</button><button type="button" class="ttt-reset" id="tttReset">Сбросить счёт</button></div>
+  </div>
+</section>
       </div>
     </section>
 <section class="scratch-section section-wrap" id="scratch">
@@ -581,6 +616,7 @@
   <script src="adult-wheel.js?v=adult-spicy-10-20261219"></script>
   <script src="heart-game.js?v=longer-game-20261219"></script>
   <script src="trap-game.js?v=trap-signal-visibility-20261219"></script>
+  <script src="new-arcade.js?v=heart-pong-ttt-20261219"></script>
   <script src="scratch.js?v=scratchsilver05"></script>
   
 </body>
