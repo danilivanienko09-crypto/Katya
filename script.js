@@ -894,8 +894,8 @@ if(atmosphere){
 
 /* Games hub tab switching */
 (() => {
-  const ids=["heart-rain","love-dash","love-memory","heart-click","puzzle","heart-game","date-game","about-me-quiz"];
-  const tabs=["tabRain","tabDash","tabMemory","tabClick","tabPuzzle","tabCatch","tabDate","tabQuiz"].map(id=>document.getElementById(id));
+  const ids=["heart-rain","love-dash","love-memory","heart-click","puzzle","heart-game","date-game","about-me-quiz","tender-wheel"];
+  const tabs=["tabRain","tabDash","tabMemory","tabClick","tabPuzzle","tabCatch","tabDate","tabQuiz","tabWheel"].map(id=>document.getElementById(id));
   const panels=ids.map(id=>document.getElementById(id));
   if(tabs.some(x=>!x)||panels.some(x=>!x))return;
   function show(index){
