@@ -260,6 +260,7 @@
         <button type="button" class="games-tab" id="tabDate" role="tab" aria-selected="false" aria-controls="date-game">Свидание мечты</button>
         <button type="button" class="games-tab" id="tabQuiz" role="tab" aria-selected="false" aria-controls="about-me-quiz">Как хорошо ты меня знаешь?</button>
         <button type="button" class="games-tab" id="tabWheel" role="tab" aria-selected="false" aria-controls="tender-wheel">Колесо нежностей</button>
+        <button type="button" class="games-tab" id="tabTrap" role="tab" aria-selected="false" aria-controls="trap-game">Ловушка</button>
         <button type="button" class="games-tab" id="tabAdultWheel" role="tab" aria-selected="false" aria-controls="adult-wheel">Колесо 18+</button>
       </div>
       <div class="games-content">
@@ -474,6 +475,31 @@
     <p class="adult-note">Любое задание — только по взаимному желанию. Можно пропустить, остановиться или заменить его в любой момент.</p>
   </div>
 </section>
+<section class="arcade-section section-wrap" id="trap-game" hidden>
+  <div class="section-kicker">17 / БИТВА НА ПАМЯТЬ</div>
+  <div class="arcade-card mini-game-card trap-card">
+    <p class="script-word">Не попадись в ловушку</p>
+    <h2>Ловушка <em>памяти.</em></h2>
+    <p class="arcade-copy">Запоминайте последовательность цветных сигналов и повторяйте её без ошибок. Каждый следующий уровень длиннее. У каждого по три попытки — кто наберёт больше очков, тот и победил ♥</p>
+    <div class="trap-scoreboard">
+      <div class="trap-player is-current" id="trapPlayerCard0"><small>ИГРОК 1</small><strong id="trapPlayerName0">Даня</strong><b id="trapPlayerScore0">0 очков</b><span id="trapPlayerLives0">♥ ♥ ♥</span></div>
+      <div class="trap-vs">VS</div>
+      <div class="trap-player" id="trapPlayerCard1"><small>ИГРОК 2</small><strong id="trapPlayerName1">Катя</strong><b id="trapPlayerScore1">0 очков</b><span id="trapPlayerLives1">♥ ♥ ♥</span></div>
+    </div>
+    <div class="trap-meta"><span id="trapRound">МАТЧ: 1 ИЗ 3</span><span id="trapTurn">ХОД ДАНИ</span></div>
+    <div class="trap-sequence" id="trapSequence" aria-live="polite">Готовы проверить память?</div>
+    <div class="trap-pads" id="trapPads" aria-label="Цветные кнопки для повторения последовательности">
+      <button type="button" class="trap-pad trap-pad-0" data-pad="0" aria-label="Розовый"></button>
+      <button type="button" class="trap-pad trap-pad-1" data-pad="1" aria-label="Голубой"></button>
+      <button type="button" class="trap-pad trap-pad-2" data-pad="2" aria-label="Жёлтый"></button>
+      <button type="button" class="trap-pad trap-pad-3" data-pad="3" aria-label="Фиолетовый"></button>
+    </div>
+    <p class="trap-status" id="trapStatus" role="status" aria-live="polite">Каждый игрок играет по очереди. Побеждает тот, кто наберёт больше очков за свой ход.</p>
+    <button class="rain-start" id="trapStart" type="button">Начать матч ♥</button>
+    <button class="trap-next" id="trapNext" type="button" hidden>Передать ход ♥</button>
+    <button class="trap-next" id="trapRestart" type="button" hidden>Сыграть ещё раз ↻</button>
+  </div>
+</section>
       </div>
     </section>
 <section class="scratch-section section-wrap" id="scratch">
@@ -554,6 +580,7 @@
   <script src="wheel.js?v=wheel-crossbrowser-20261219"></script>
   <script src="adult-wheel.js?v=adult-spicy-10-20261219"></script>
   <script src="heart-game.js?v=longer-game-20261219"></script>
+  <script src="trap-game.js?v=trap-duel-20261219"></script>
   <script src="scratch.js?v=scratchsilver05"></script>
   
 </body>
