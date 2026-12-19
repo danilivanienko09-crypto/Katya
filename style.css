@@ -2154,3 +2154,31 @@ html{scroll-padding-top:12px!important}
 .quiz-result h3{font:400 clamp(24px,6vw,32px) Georgia,serif;margin:0 0 12px}
 .quiz-result p{color:var(--muted);font-size:15px;line-height:1.7;margin:0 0 22px}
 @media(max-width:520px){.quiz-options{grid-template-columns:1fr;gap:8px}.quiz-option{min-height:52px;text-align:center}}
+
+
+/* Mobile section selector: keep the chevron snug beside the current title. */
+.quick-nav .nav-launcher{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:7px!important;
+}
+.quick-nav .nav-launcher-copy{
+  display:flex!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:0!important;
+}
+.quick-nav .nav-launcher-copy strong{
+  display:inline-block!important;
+  width:auto!important;
+}
+.quick-nav .nav-launcher-arrow{
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  margin:0!important;
+  line-height:1!important;
+  transform:translateY(-1px)!important;
+}
