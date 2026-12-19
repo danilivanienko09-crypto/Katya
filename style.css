@@ -2205,7 +2205,7 @@ html{scroll-padding-top:12px!important}
 .adult-wheel-card{text-align:center}
 .adult-wheel-wrap{position:relative;width:min(310px,78vw);aspect-ratio:1;margin:28px auto 22px}
 .adult-wheel-pointer{position:absolute;z-index:3;top:-7px;left:50%;width:0;height:0;transform:translateX(-50%);border-left:12px solid transparent;border-right:12px solid transparent;border-top:23px solid #f5d5df;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
-.adult-wheel{position:relative;width:100%;height:100%;border:5px solid rgba(245,220,230,.78);border-radius:50%;overflow:hidden;background:conic-gradient(from -30deg,#6e344f 0deg 60deg,#a65b76 60deg 120deg,#4d2a42 120deg 180deg,#bd718b 180deg 240deg,#6e344f 240deg 300deg,#a65b76 300deg 360deg);box-shadow:0 12px 35px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.18);transition:transform 4.5s cubic-bezier(.12,.72,.12,1);will-change:transform}
+.adult-wheel{position:relative;width:100%;height:100%;border:5px solid rgba(245,220,230,.78);border-radius:50%;overflow:hidden;background:conic-gradient(from -15deg,#6e344f 0deg 30deg,#a65b76 30deg 60deg,#4d2a42 60deg 90deg,#bd718b 90deg 120deg,#6e344f 120deg 150deg,#a65b76 150deg 180deg,#4d2a42 180deg 210deg,#bd718b 210deg 240deg,#6e344f 240deg 270deg,#a65b76 270deg 300deg,#4d2a42 300deg 330deg,#bd718b 330deg 360deg);box-shadow:0 12px 35px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.18);transition:transform 4.5s cubic-bezier(.12,.72,.12,1);will-change:transform}
 .adult-label{position:absolute;left:50%;top:50%;width:43%;margin-left:-21.5%;margin-top:-9px;color:#fff8fa;font:600 10px "DM Sans",sans-serif;line-height:1.15;text-align:center;text-shadow:0 1px 3px rgba(30,8,22,.55);transform-origin:50% 9px}
 .adult-label-0{transform:rotate(0deg) translateY(-106px)}.adult-label-1{transform:rotate(60deg) translateY(-106px)}.adult-label-2{transform:rotate(120deg) translateY(-106px)}.adult-label-3{transform:rotate(180deg) translateY(-106px)}.adult-label-4{transform:rotate(240deg) translateY(-106px)}.adult-label-5{transform:rotate(300deg) translateY(-106px)}
 .adult-center{position:absolute;z-index:2;left:50%;top:50%;display:grid;place-items:center;width:48px;height:48px;transform:translate(-50%,-50%);border:3px solid rgba(255,255,255,.8);border-radius:50%;background:#351c2d;color:#f6c6d6;font-size:23px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
@@ -2225,3 +2225,9 @@ html{scroll-padding-top:12px!important}
 .games-content>#adult-wheel:not([hidden]){display:block!important}
 .games-content>#tender-wheel[hidden],
 .games-content>#adult-wheel[hidden]{display:none!important}
+
+/* Adult wheel: keep the wheel clean and put readable task themes below it */
+.adult-task-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px auto 22px;max-width:560px}
+.adult-task-legend span{display:flex;align-items:center;justify-content:center;min-height:42px;padding:7px 5px;border:1px solid rgba(245,210,225,.25);border-radius:12px;background:rgba(255,255,255,.045);color:#f7dce7;font:600 11px/1.25 "DM Sans",sans-serif;text-align:center;overflow-wrap:anywhere}
+.adult-wheel{background:conic-gradient(from -15deg,#6e344f 0deg 30deg,#a65b76 30deg 60deg,#4d2a42 60deg 90deg,#bd718b 90deg 120deg,#6e344f 120deg 150deg,#a65b76 150deg 180deg,#4d2a42 180deg 210deg,#bd718b 210deg 240deg,#6e344f 240deg 270deg,#a65b76 270deg 300deg,#4d2a42 300deg 330deg,#bd718b 330deg 360deg)}
+@media(max-width:380px){.adult-task-legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.adult-task-legend span{font-size:10px;min-height:38px}}
