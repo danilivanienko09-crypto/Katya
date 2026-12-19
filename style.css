@@ -3328,3 +3328,60 @@ body nav.quick-nav .nav-launcher-arrow {color:#e8a9bc!important}
  #tic-tac-toe .ttt-actions{flex-direction:column!important}
  #tic-tac-toe .ttt-actions button{width:min(100%,260px)!important}
 }
+
+
+/* Heart Pong: deliberate mobile layout for narrow Safari screens */
+#heart-pong .pong-score{
+ display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+ align-items:center!important;justify-items:center!important;
+ width:100%!important;max-width:360px!important;margin:18px auto!important;
+ gap:12px!important;text-align:center!important;
+}
+#heart-pong .pong-score>div{
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;gap:4px!important;min-width:0!important;
+}
+#heart-pong .pong-score small{display:block!important;white-space:nowrap!important;font-size:10px!important}
+#heart-pong .pong-score strong{display:block!important;font-size:28px!important;line-height:1.1!important}
+#heart-pong .pong-toolbar{
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ align-items:center!important;justify-content:stretch!important;
+ gap:10px!important;width:100%!important;margin:18px auto!important;
+}
+#heart-pong .pong-toolbar label{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:6px!important;min-width:0!important;text-align:left!important;
+}
+#heart-pong .pong-toolbar select{
+ display:block!important;width:100%!important;min-width:0!important;min-height:44px!important;
+ box-sizing:border-box!important;padding:10px 30px 10px 12px!important;
+ border:1px solid rgba(232,169,188,.32)!important;border-radius:12px!important;
+ background:#211c23!important;color:#f2e7eb!important;
+ font:500 14px "DM Sans",sans-serif!important;appearance:auto!important;-webkit-appearance:menulist!important;
+}
+#heart-pong .pong-fullscreen{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;min-width:0!important;min-height:44px!important;
+ box-sizing:border-box!important;padding:10px 12px!important;
+ white-space:normal!important;text-align:center!important;
+ background:#211c23!important;color:#f2e7eb!important;
+ font:500 13px "DM Sans",sans-serif!important;
+}
+#heart-pong .pong-stage{
+ width:100%!important;min-height:260px!important;height:clamp(260px,65vw,380px)!important;
+ box-sizing:border-box!important;user-select:none!important;-webkit-user-select:none!important;
+ -webkit-touch-callout:none!important;touch-action:none!important;
+}
+#heart-pong #pongCanvas{
+ width:100%!important;height:100%!important;display:block!important;
+ user-select:none!important;-webkit-user-select:none!important;touch-action:none!important;
+}
+#heart-pong .pong-stage button{user-select:none!important;-webkit-user-select:none!important;-webkit-touch-callout:none!important}
+#heart-pong .pong-overlay p{user-select:none!important;-webkit-user-select:none!important}
+#heart-pong .arcade-status{font-size:12px!important;line-height:1.5!important}
+@media(max-width:420px){
+ #heart-pong .pong-toolbar{grid-template-columns:1fr!important}
+ #heart-pong .pong-toolbar label{max-width:none!important}
+ #heart-pong .pong-fullscreen{min-height:46px!important}
+ #heart-pong .pong-stage{height:270px!important;min-height:270px!important}
+}
