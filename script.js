@@ -155,18 +155,32 @@ if(atmosphere){
     const imageUrl = photos[activePhoto].src;
     board.replaceChildren();
     order.forEach((piece, slot) => {
-      const tile = document.createElement("button");
       const sourceX = piece % size;
       const sourceY = Math.floor(piece / size);
+      const tile = document.createElement("button");
       tile.type = "button";
       tile.className = "puzzle-piece" + (selected === slot ? " selected" : "");
       tile.setAttribute("aria-label", "Фрагмент " + (piece + 1) + (selected === slot ? ", выбран" : ""));
-      tile.style.backgroundImage = 'url("' + imageUrl + '")';
-      tile.style.backgroundSize = "300% 300%";
-      tile.style.backgroundPosition = (sourceX * 50) + "% " + (sourceY * 50) + "%";
-      tile.style.backgroundRepeat = "no-repeat";
-      tile.style.visibility = previewOpen ? "hidden" : "visible";
+      tile.style.overflow = "hidden";
+      tile.style.position = "relative";
+      tile.style.padding = "0";
+      tile.style.background = "#211923";
       tile.draggable = false;
+
+      const image = document.createElement("img");
+      image.src = imageUrl;
+      image.alt = "";
+      image.draggable = false;
+      image.style.position = "absolute";
+      image.style.maxWidth = "none";
+      image.style.width = "300%";
+      image.style.height = "300%";
+      image.style.objectFit = "fill";
+      image.style.left = (-sourceX * 100) + "%";
+      image.style.top = (-sourceY * 100) + "%";
+      image.style.pointerEvents = "none";
+      image.style.visibility = previewOpen ? "hidden" : "visible";
+      tile.appendChild(image);
       tile.addEventListener("click", () => choose(slot));
       board.appendChild(tile);
     });
