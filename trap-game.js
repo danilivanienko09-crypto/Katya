@@ -4,7 +4,7 @@
   const $=id=>document.getElementById(id);
   const pads=[...root.querySelectorAll(".trap-pad")];
   const names=["Даня","Катя"];
-  let scores=[0,0],round=1,player=0,lives=3,sequence=[],inputIndex=0,locked=true,phase="idle",wins=[0,0],timer=null;
+  let scores=[0,0],round=1,player=0,lives=3,sequence=[],inputIndex=0,locked=true,phase="idle",wins=[0,0],timer=null,retry=false;
   const wait=ms=>new Promise(resolve=>{timer=setTimeout(resolve,ms);});
   function clearTimer(){if(timer)clearTimeout(timer);timer=null;}
   function paint(){
@@ -52,7 +52,7 @@
       setStatus(names[player]+" ошиб"+(player===0?"ся":"лась")+" и теряет ход. Очки: "+scores[player]+".");
       $("trapStart").hidden=true;$("trapNext").hidden=false;$("trapNext").textContent=player===0?"Передать ход Кате ♥":"Подвести итог раунда ♥";
     }else{
-      phase="ready";
+      phase="ready";retry=true;
       $("trapSequence").textContent="Не получилось!";
       setStatus("Осталось попыток: "+lives+". Попробуй ещё раз — комбинация начинается заново.");
       $("trapStart").hidden=false;$("trapStart").textContent="Повторить комбинацию";
@@ -69,7 +69,7 @@
     if(chosen!==sequence[inputIndex]){wrong();return;}
     inputIndex++;
     if(inputIndex===sequence.length){
-      scores[player]++;paint();phase="ready";enablePads(false);
+      scores[player]++;paint();phase="ready";retry=false;enablePads(false);
       $("trapSequence").textContent="Верно! +1 очко ♥";
       setStatus("Отлично! Следующая комбинация будет длиннее.");
       $("trapStart").hidden=false;$("trapStart").textContent="Следующий уровень";
@@ -81,7 +81,7 @@
   }));
   $("trapStart").addEventListener("click",()=>{
     if(phase==="idle"){scores=[0,0];wins=[0,0];round=1;player=0;beginTurn();}
-    else if(phase==="ready"){if(sequence.length===0)startSequence();else nextLevel();}
+    else if(phase==="ready"){if(retry)showSequence();else if(sequence.length===0)startSequence();else nextLevel();}
   });
   $("trapNext").addEventListener("click",()=>{
     if(player===0){player=1;beginTurn();return;}
@@ -99,7 +99,7 @@
     round++;player=0;beginTurn();
   });
   $("trapRestart").addEventListener("click",()=>{
-    phase="idle";scores=[0,0];wins=[0,0];round=1;player=0;lives=3;sequence=[];paint();
+    phase="idle";scores=[0,0];wins=[0,0];round=1;player=0;lives=3;sequence=[];retry=false;paint();
     $("trapStart").hidden=false;$("trapStart").textContent="Начать матч ♥";
     $("trapNext").hidden=true;$("trapRestart").hidden=true;
     $("trapSequence").textContent="Готовы проверить память?";
