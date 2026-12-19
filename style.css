@@ -2792,3 +2792,51 @@ body{font-family:"DM Sans",Arial,sans-serif}
  .sky-section .script-word{margin-top:28px!important}
  .star-sky{height:300px!important}
 }
+
+
+/* ── Seamless page flow: unify section backgrounds and remove divider fades ── */
+:root{--page-bg:#171719}
+html,body{background:var(--page-bg)!important}
+body{background-color:var(--page-bg)!important}
+body>main,main,.page-content{background:var(--page-bg)!important}
+body>section,
+main>section,
+section.hero,
+section.counter-section,
+section.intro,
+section.moments,
+section.timeline-section,
+section.sky-section,
+section.hug-section,
+section.games-hub,
+section.arcade-section,
+section.puzzle-section,
+section.heart-game-section,
+section.scratch-section,
+section.letter-section,
+section.ending{
+ background-color:var(--page-bg)!important;
+}
+.timeline-section,.sky-section,.cinema-moments,.ending{
+ background:var(--page-bg)!important;
+}
+.hero{
+ background:radial-gradient(ellipse at 72% 36%,rgba(112,67,82,.10),transparent 42%),var(--page-bg)!important;
+}
+.hero::after{display:none!important}
+body .moments::before,
+body .moments::after,
+.cinema-moments::before,
+.cinema-moments::after,
+.sky-section::before{
+ opacity:0!important;
+}
+.sky-section{background:var(--page-bg)!important}
+.counter-card,.photo-card,.cinema-quote,.letter,.arcade-card,.puzzle-shell{
+ background:#222124!important;
+}
+@media(max-width:700px){
+ .moments,.timeline-section,.sky-section,.hug-section,.scratch-section,.letter-section,.ending{
+  background:var(--page-bg)!important;
+ }
+}
