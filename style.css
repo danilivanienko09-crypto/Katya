@@ -3247,3 +3247,36 @@ body nav.quick-nav .nav-launcher-arrow {color:#e8a9bc!important}
     left:50%!important;right:auto!important;transform:translateX(-50%)!important;
   }
 }
+
+/* Heart Pong + Tic Tac Toe arcade */
+.pong-score,.ttt-scoreboard{display:flex;align-items:center;justify-content:center;gap:26px;margin:18px 0;color:#e8a9bc;text-align:center}
+.pong-score>div,.ttt-scoreboard>div{display:grid;gap:3px;min-width:76px}
+.pong-score small,.ttt-scoreboard small{font:600 9px "DM Sans",sans-serif;letter-spacing:1.8px;color:#bdaab2}
+.pong-score strong,.ttt-scoreboard strong{font:600 30px "Playfair Display",serif;color:#f5e9e9}
+.pong-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0}
+.pong-toolbar label{font:500 12px "DM Sans",sans-serif;color:#cbbcc2}
+.pong-toolbar select,.pong-fullscreen,.ttt-reset{border:1px solid rgba(232,169,188,.28);border-radius:999px;background:#211c23;color:#f2e7eb;padding:10px 14px;font:500 12px "DM Sans",sans-serif}
+.pong-stage{position:relative;overflow:hidden;border:1px solid rgba(232,169,188,.25);border-radius:18px;background:radial-gradient(ellipse at center,#342331 0%,#17151a 72%);min-height:250px;touch-action:none}
+#pongCanvas{display:block;width:100%;height:clamp(240px,48vw,390px);touch-action:none}
+.pong-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px;text-align:center;background:rgba(17,15,19,.78);backdrop-filter:blur(7px);color:#f5e9ec}
+.pong-overlay[hidden]{display:none}
+.pong-overlay strong{font:600 26px "Playfair Display",serif}
+.pong-overlay p{max-width:440px;font:13px/1.6 "DM Sans",sans-serif;color:#c9bbc1}
+.pong-exit{position:absolute;top:12px;right:12px;z-index:3;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 13px;background:rgba(24,20,26,.88);color:#fff;font:12px "DM Sans",sans-serif}
+.pong-stage.is-fullscreen{position:fixed;inset:0;z-index:99999;width:100vw;height:100dvh;border:0;border-radius:0;background:#100e13}
+.pong-stage.is-fullscreen #pongCanvas{width:100%;height:100%;max-height:none}
+.pong-stage.is-fullscreen .pong-exit{display:block}
+.pong-stage.is-fullscreen .pong-overlay{z-index:2}
+.pong-status{margin-top:12px}
+.ttt-turn{margin:18px auto 12px;text-align:center;color:#e8a9bc;font:600 11px "DM Sans",sans-serif;letter-spacing:2px}
+.ttt-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;width:min(100%,340px);margin:0 auto}
+.ttt-cell{aspect-ratio:1;border:1px solid rgba(232,169,188,.25);border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(232,169,188,.025));color:#e8a9bc;font:600 clamp(32px,9vw,54px) "Playfair Display",serif;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.ttt-cell:active{transform:scale(.96)}
+.ttt-cell:disabled{cursor:default}
+.ttt-cell.is-winner{background:rgba(232,169,188,.18);border-color:#e8a9bc}
+.ttt-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.ttt-reset{background:transparent}
+@media(orientation:landscape) and (max-height:520px){
+ .pong-stage.is-fullscreen #pongCanvas{height:100dvh}
+}
+@media(max-width:520px){.pong-toolbar{justify-content:center}.pong-fullscreen{flex:1}.pong-stage{min-height:230px}}
