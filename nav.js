@@ -1,7 +1,7 @@
 (() => {
   const nav = document.querySelector(".quick-nav");
-  if (!nav || nav.dataset.ready === "v8") return;
-  nav.dataset.ready = "v8";
+  if (!nav || nav.dataset.ready === "v9") return;
+  nav.dataset.ready = "v9";
 
   const launcher = nav.querySelector(".nav-launcher");
   const panel = nav.querySelector(".nav-panel");
