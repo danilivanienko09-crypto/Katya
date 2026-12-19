@@ -3463,3 +3463,14 @@ html.pong-lock,body.pong-lock{overflow:hidden!important;overscroll-behavior:none
   #heart-pong .pong-toolbar label{flex:1 1 auto!important;min-width:0!important}
   #heart-pong .pong-fullscreen{flex:0 0 44px!important;width:44px!important}
 }
+
+
+/* Compact icon-only fullscreen exit control */
+#heart-pong .pong-fullscreen-host .pong-exit,
+#heart-pong .pong-stage.is-fullscreen .pong-exit{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:42px!important;min-width:42px!important;height:42px!important;min-height:42px!important;
+  padding:0!important;border:1px solid rgba(232,169,188,.48)!important;border-radius:50%!important;
+  font-size:25px!important;line-height:1!important;font-weight:400!important;
+  white-space:nowrap!important;box-sizing:border-box!important;
+}
