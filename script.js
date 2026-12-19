@@ -892,17 +892,29 @@ if(atmosphere){
   render();
 })();
 
-/* Games hub tab switching */
+/* Games hub tab switching — one source of truth for every browser */
 (() => {
   const ids=["heart-rain","love-dash","love-memory","heart-click","puzzle","heart-game","date-game","about-me-quiz","tender-wheel","adult-wheel"];
-  const tabs=["tabRain","tabDash","tabMemory","tabClick","tabPuzzle","tabCatch","tabDate","tabQuiz","tabWheel","tabAdultWheel"].map(id=>document.getElementById(id));
+  const tabIds=["tabRain","tabDash","tabMemory","tabClick","tabPuzzle","tabCatch","tabDate","tabQuiz","tabWheel","tabAdultWheel"];
+  const tabs=tabIds.map(id=>document.getElementById(id));
   const panels=ids.map(id=>document.getElementById(id));
   if(tabs.some(x=>!x)||panels.some(x=>!x))return;
   function show(index){
-    panels.forEach((panel,i)=>panel.hidden=i!==index);
-    tabs.forEach((tab,i)=>{tab.classList.toggle("is-active",i===index);tab.setAttribute("aria-selected",String(i===index));});
-    requestAnimationFrame(()=>window.dispatchEvent(new Event("resize")));
+    if(index<0||index>=panels.length)return;
+    panels.forEach((panel,i)=>{
+      const active=i===index;
+      panel.hidden=!active;
+      panel.setAttribute("aria-hidden",String(!active));
+    });
+    tabs.forEach((tab,i)=>{
+      const active=i===index;
+      tab.classList.toggle("is-active",active);
+      tab.setAttribute("aria-selected",String(active));
+    });
+    window.dispatchEvent(new Event("resize"));
   }
-  tabs.forEach((tab,i)=>tab.addEventListener("click",()=>show(i)));
+  tabs.forEach((tab,i)=>{
+    tab.addEventListener("click",event=>{event.preventDefault();show(i);});
+  });
   show(0);
 })();
