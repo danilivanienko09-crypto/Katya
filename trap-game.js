@@ -6,7 +6,7 @@
   const pads=[...root.querySelectorAll(".trap-pad")];
   const players=["Даня","Катя"];
   const colors=["Розовый","Голубой","Жёлтый","Фиолетовый"];
-  let player=0,round=1,scores=[0,0],roundScores=[0,0],wins=[0,0],lives=3,level=0,sequence=[],step=0,phase="idle",busy=false,timer=null,seconds=12;
+  let player=0,round=1,scores=[0,0],roundScores=[0,0],wins=[0,0],lives=3,level=0,sequence=[],step=0,phase="idle",busy=false,timer=null,seconds=12,retry=false;
   const wait=ms=>new Promise(resolve=>{timer=setTimeout(resolve,ms);});
   function stopTimer(){if(timer){clearTimeout(timer);timer=null;}}
   function status(s){$("trapStatus").textContent=s;}
@@ -51,7 +51,7 @@
     },1000);
   }
   function mistake(reason){
-    stopTimer();phase="ready";busy=false;padsEnabled(false);lives--;showScores();
+    stopTimer();phase="ready";retry=true;busy=false;padsEnabled(false);lives--;showScores();
     if(lives<=0){
       phase="turnover";
       $("trapSequence").textContent="ЛОВУШКА СРАБОТАЛА";
@@ -69,7 +69,7 @@
     playSequence();
   }
   function startPlayer(){
-    stopTimer();lives=3;level=0;sequence=[];roundScores[player]=0;phase="ready";busy=false;
+    stopTimer();lives=3;level=0;sequence=[];retry=false;roundScores[player]=0;phase="ready";busy=false;
     $("trapTimer").textContent="—";$("trapLevel").textContent="УРОВЕНЬ 0";
     $("trapSequence").textContent="Ход "+players[player];
     status("Нажми «Начать уровень». Сначала запомни цвета, затем повтори их.");
@@ -88,7 +88,7 @@
       $("trapSequence").textContent=wins[0]===wins[1]?"НИЧЬЯ! ♥":"ПОБЕДА: "+players[wins[0]>wins[1]?0:1].toUpperCase()+" ♥";
       return;
     }
-    round++;player=0;buttons({next:true});$("trapNext").textContent="Следующий раунд →";
+    round++;player=0;phase="between";buttons({next:true});$("trapNext").textContent="Начать следующий раунд →";
   }
   pads.forEach(p=>p.addEventListener("click",async()=>{
     if(phase!=="input"||busy)return;
@@ -98,7 +98,7 @@
     if(n!==sequence[step]){mistake("Неверный цвет.");return;}
     step++;
     if(step===sequence.length){
-      stopTimer();phase="ready";busy=false;padsEnabled(false);
+      stopTimer();phase="ready";retry=false;busy=false;padsEnabled(false);
       roundScores[player]++;scores[player]++;showScores();
       $("trapSequence").textContent="ПРАВИЛЬНО! +1 ОЧКО ♥";
       status("Отлично! Следующий уровень будет сложнее — комбинация станет длиннее.");
@@ -112,19 +112,19 @@
   $("trapStart").addEventListener("click",()=>{
     if(phase==="idle"){scores=[0,0];roundScores=[0,0];wins=[0,0];round=1;player=0;phase="ready";startPlayer();}
     else if(phase==="ready"){
-      if(level===0){sequence=[0,0,0].map(()=>Math.floor(Math.random()*4));level=0;}
-      if(lives<3){playSequence();return;}
+      if(retry){retry=false;playSequence();return;}
+      if(level===0){sequence=[0,0,0].map(()=>Math.floor(Math.random()*4));level=1;$("trapLevel").textContent="УРОВЕНЬ 1";playSequence();return;}
       nextLevel();
     }
   });
   $("trapNext").addEventListener("click",()=>{
     if(phase==="turnover"&&player===0){player=1;startPlayer();return;}
     if(phase==="turnover"&&player===1){finishRound();return;}
+    if(phase==="between"){player=0;startPlayer();return;}
     if(phase==="finished")return;
-    if(phase==="ready"&&round>1){player=0;startPlayer();}
   });
   $("trapRestart").addEventListener("click",()=>{
-    stopTimer();phase="idle";player=0;round=1;scores=[0,0];roundScores=[0,0];wins=[0,0];lives=3;level=0;sequence=[];padsEnabled(false);
+    stopTimer();phase="idle";player=0;round=1;scores=[0,0];roundScores=[0,0];wins=[0,0];lives=3;level=0;sequence=[];retry=false;padsEnabled(false);
     $("trapSequence").textContent="Готовы к дуэли?";
     $("trapTimer").textContent="—";$("trapLevel").textContent="УРОВЕНЬ 0";
     $("trapTurn").textContent="ХОД ДАНИ";$("trapRound").textContent="РАУНД 1 / 3";
