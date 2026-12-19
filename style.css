@@ -2930,3 +2930,20 @@ body .moments::after,
  .quick-nav{top:calc(env(safe-area-inset-top) + 8px)!important;right:14px!important}
  .quick-nav .nav-launcher{height:38px!important;min-height:38px!important;padding:0 12px!important}
 }
+
+
+/* Fix nav centering inherited from the old bottom dock */
+.quick-nav{
+ position:fixed!important;
+ top:calc(env(safe-area-inset-top) + 10px)!important;
+ right:18px!important;left:auto!important;bottom:auto!important;
+ width:max-content!important;max-width:calc(100vw - 150px)!important;
+ transform:none!important;margin:0!important;
+}
+@media(max-width:700px){
+ .quick-nav{
+  top:calc(env(safe-area-inset-top) + 8px)!important;
+  right:14px!important;left:auto!important;bottom:auto!important;
+  transform:none!important;
+ }
+}
