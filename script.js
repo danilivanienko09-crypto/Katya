@@ -898,15 +898,17 @@ if(atmosphere){
   const tabIds=["tabRain","tabDash","tabMemory","tabClick","tabPuzzle","tabCatch","tabDate","tabQuiz","tabWheel","tabAdultWheel"];
   const tabs=tabIds.map(id=>document.getElementById(id));
   const panels=ids.map(id=>document.getElementById(id));
-  if(tabs.some(x=>!x)||panels.some(x=>!x))return;
   function show(index){
-    if(index<0||index>=panels.length)return;
+    if(index<0||index>=panels.length||!panels[index])return;
     panels.forEach((panel,i)=>{
+      if(!panel)return;
       const active=i===index;
       panel.hidden=!active;
       panel.setAttribute("aria-hidden",String(!active));
+      panel.style.setProperty("display",active?"block":"none","important");
     });
     tabs.forEach((tab,i)=>{
+      if(!tab)return;
       const active=i===index;
       tab.classList.toggle("is-active",active);
       tab.setAttribute("aria-selected",String(active));
@@ -914,7 +916,7 @@ if(atmosphere){
     window.dispatchEvent(new Event("resize"));
   }
   tabs.forEach((tab,i)=>{
-    tab.addEventListener("click",event=>{event.preventDefault();show(i);});
+    if(tab)tab.addEventListener("click",event=>{event.preventDefault();show(i);});
   });
   show(0);
 })();
