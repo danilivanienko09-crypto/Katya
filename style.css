@@ -3210,3 +3210,40 @@ nav.quick-nav .nav-item b{font-weight:500!important}
     min-width:min(205px,calc(100vw - 40px))!important;
   }
 }
+
+
+/* Navigation contrast: a calm opaque surface keeps the fixed label readable over page text */
+nav.quick-nav .nav-launcher,
+body nav.quick-nav .nav-launcher {
+  min-height:40px!important;height:40px!important;
+  padding:0 16px!important;gap:10px!important;
+  border:1px solid rgba(232,169,188,.30)!important;
+  border-radius:999px!important;
+  background:rgba(28,25,30,.94)!important;
+  background-color:rgba(28,25,30,.94)!important;
+  box-shadow:0 8px 26px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.035)!important;
+  backdrop-filter:blur(16px)!important;
+  -webkit-backdrop-filter:blur(16px)!important;
+  color:#f4e9ec!important;
+}
+nav.quick-nav .nav-launcher-copy strong,
+body nav.quick-nav .nav-launcher-copy strong {
+  color:#f4e9ec!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.45)!important;
+}
+nav.quick-nav .nav-launcher-arrow,
+body nav.quick-nav .nav-launcher-arrow {color:#e8a9bc!important}
+@media(max-width:700px){
+  body nav.quick-nav {
+    left:50%!important;right:auto!important;
+    transform:translateX(-50%)!important;
+    max-width:calc(100vw - 130px)!important;
+  }
+  body nav.quick-nav .nav-launcher {
+    height:38px!important;min-height:38px!important;
+    padding:0 15px!important;
+  }
+  body nav.quick-nav .nav-panel {
+    left:50%!important;right:auto!important;transform:translateX(-50%)!important;
+  }
+}
