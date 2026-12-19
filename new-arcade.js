@@ -6,6 +6,11 @@
   let W=800,H=420,raf=0,running=false,score=[0,0],target=7;
   const paddle={w:12,h:92,left:H/2-46,right:H/2-46},ball={x:W/2,y:H/2,vx:5,vy:2.8,r:10};
   const overlay=$("pongOverlay"),start=$("pongStart"),status=$("pongStatus");
+  const fullscreenGlyph='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  $("pongFullscreen").innerHTML=fullscreenGlyph;
+  $("pongExit").innerHTML=fullscreenGlyph;
+  $("pongFullscreen").setAttribute("aria-label","Развернуть игру");
+  $("pongExit").setAttribute("aria-label","Свернуть игру");
   function resize(){const full=stage.classList.contains("is-fullscreen");W=Math.max(300,stage.clientWidth);H=Math.max(220,stage.clientHeight);canvas.width=Math.round(W*devicePixelRatio);canvas.height=Math.round(H*devicePixelRatio);ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);paddle.h=Math.max(64,Math.min(110,H*.23));paddle.w=12;paddle.left=Math.min(H-paddle.h,Math.max(0,paddle.left));paddle.right=Math.min(H-paddle.h,Math.max(0,paddle.right));draw();}
   function resetBall(dir){ball.x=W/2;ball.y=H/2;ball.vx=dir*(4.4+Math.random()*1.3);ball.vy=(Math.random()-.5)*5;}
   function draw(){if(!ctx)return;ctx.clearRect(0,0,W,H);ctx.strokeStyle="rgba(232,169,188,.22)";ctx.setLineDash([7,10]);ctx.beginPath();ctx.moveTo(W/2,0);ctx.lineTo(W/2,H);ctx.stroke();ctx.setLineDash([]);
