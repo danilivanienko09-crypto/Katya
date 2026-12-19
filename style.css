@@ -2398,3 +2398,88 @@ html{scroll-padding-top:12px!important}
  #trap-game .trap-pads{grid-template-columns:88px 88px!important;grid-template-rows:88px 88px!important;width:188px!important;min-width:188px!important;max-width:188px!important;min-height:188px!important}
  #trap-game .trap-pads .trap-pad{width:88px!important;min-width:88px!important;max-width:88px!important;height:88px!important;min-height:88px!important;max-height:88px!important}
 }
+
+
+/* ── Refined dark minimalism: restrained romantic accents ── */
+:root{
+ --bg:#111316;
+ --bg-deep:#0b0d10;
+ --cream:#eeeae5;
+ --muted:#aaa6a3;
+ --pink:#bd8798;
+ --pink-bright:#d3a2af;
+ --line:rgba(238,234,229,.13);
+}
+body{background:var(--bg);color:var(--cream)}
+.grain{opacity:.055}
+.topbar{background:linear-gradient(180deg,rgba(11,13,16,.72),transparent)}
+.brand span,.hero h1 em,h1 em,h2 em,.section-kicker,.eyebrow{color:var(--pink)}
+.top-link{color:#c1b9b6}
+.hero{
+ background:
+ radial-gradient(ellipse at 72% 36%,rgba(112,67,82,.22),transparent 42%),
+ linear-gradient(135deg,#111316 0%,#1a171b 55%,#111316 100%);
+}
+.hero::after{background:linear-gradient(to bottom,transparent,var(--bg))}
+.orbit{border-color:rgba(211,162,175,.075)}
+.orbit-two{border-color:rgba(211,162,175,.045)}
+.floating-heart{opacity:.22}
+.heart-one,.heart-two{color:#c18b9b}
+.primary-btn{
+ border-color:rgba(189,135,152,.48);
+ background:rgba(189,135,152,.055);
+ color:var(--cream);
+}
+.primary-btn:hover{background:#bd8798;color:#111316}
+.intro-note,.photo-card,.counter-card,.letter,.puzzle-shell,
+.puzzle-win,.sky-inner,.cinema-frame,.cinema-quote{
+ background-color:#191b20;
+ border-color:var(--line);
+ box-shadow:0 16px 48px rgba(0,0,0,.18);
+}
+.photo-card,.counter-card,.letter,.puzzle-shell{
+ border-radius:18px;
+}
+.photo-card:hover .main-photo{transform:scale(1.015)}
+.photo-caption,.timeline-item p,.section-heading p,.hero-copy,
+.gallery-note,.puzzle-hint,.puzzle-status,.counter-card>p{color:var(--muted)}
+.timeline-dot{background:#bd8798;box-shadow:0 0 0 5px rgba(189,135,152,.10)}
+.timeline-item.future .timeline-dot{background:#55515a}
+.counter strong{color:var(--cream)}
+.counter span{color:var(--muted)}
+.letter{background:linear-gradient(145deg,#1b1c21,#17181c)}
+.letter-top,.letter-sign span{color:var(--pink)}
+.ending{background:linear-gradient(145deg,#17181c,#101114)}
+.ending-stars{opacity:.35}
+.big-heart{color:#bd8798;filter:none}
+.back-top{background:#25232a;border-color:var(--line)}
+.puzzle-piece{border-color:rgba(238,234,229,.12)}
+.puzzle-piece.selected,.puzzle-piece.drag-over{outline-color:#bd8798}
+.puzzle-btn{background:#25232a;border-color:rgba(189,135,152,.35);color:var(--cream)}
+.puzzle-btn:hover{background:#bd8798;color:#111316}
+.sky-section{background:radial-gradient(ellipse at center,#1c1c23 0%,#111316 72%)}
+.sky-star:hover,.sky-star:focus-visible{filter:drop-shadow(0 0 8px rgba(211,162,175,.55))}
+.star-message{background:#1b1d22;border-color:var(--line)}
+.cinema-moments{background:#111316}
+.cinema-moments:before,.cinema-moments:after{opacity:.25}
+.cinema-heading h2 em,.cinema-quote p em{color:var(--pink)}
+.cinema-divider i{background:var(--pink)}
+.cinema-divider span{background:rgba(189,135,152,.3)}
+.cinema-quote{border:1px solid var(--line);border-radius:18px}
+.cinema-quote:before{color:rgba(189,135,152,.3)}
+.gallery-photo::after{background:linear-gradient(180deg,transparent,rgba(10,11,14,.34))}
+.gallery-heart,.frame-heart{opacity:.35}
+.lightbox{background:rgba(5,6,8,.96)}
+.lightbox-close,.lightbox-nav{background:rgba(35,35,41,.82);border:1px solid var(--line)}
+/* Game controls keep their own vivid colors and clear contrast. */
+#trap-game .trap-pads .trap-pad-0{background:#d979a0!important}
+#trap-game .trap-pads .trap-pad-1{background:#65a9c5!important}
+#trap-game .trap-pads .trap-pad-2{background:#d7ad59!important}
+#trap-game .trap-pads .trap-pad-3{background:#9c79bd!important}
+@media(max-width:600px){
+ .hero{min-height:88svh;padding-inline:22px}
+ .hero-copy{font-size:14px;line-height:1.75}
+ .section-wrap{width:min(100% - 36px,1060px)}
+ .intro,.moments,.timeline-section,.counter-section,.letter-section{padding-top:76px;padding-bottom:82px}
+ .floating-heart{opacity:.14}
+}
