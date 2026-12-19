@@ -2597,3 +2597,101 @@ body{background:#eeeae2!important;color:#252923!important;font-family:"DM Sans",
  #adult-wheel .adult-wheel-wrap{width:min(88vw,440px)!important}
  #adult-wheel .adult-wheel-label{font-size:clamp(8px,2.1vw,10px)!important}
 }
+
+
+/* ── Balanced romance: warm midnight editorial ── */
+:root{
+ --bg:#171719;--bg-deep:#111113;--cream:#eee9e4;--muted:#b2aaa5;
+ --pink:#b98791;--pink-bright:#c99aa3;--line:rgba(238,233,228,.14);
+}
+html,body{background:#171719!important;color:#eee9e4!important}
+body{font-family:"DM Sans",Arial,sans-serif}
+.grain{opacity:.035}
+.topbar{background:rgba(23,23,25,.91)!important;border-bottom:1px solid rgba(238,233,228,.08);backdrop-filter:blur(16px)}
+.brand,.brand span,.top-link{color:#eee9e4!important}
+.hero{
+ background:
+ radial-gradient(ellipse at 75% 34%,rgba(142,91,105,.16),transparent 42%),
+ linear-gradient(135deg,#171719 0%,#201d20 58%,#171719 100%)!important;
+ color:#eee9e4!important;
+}
+.hero::after{background:linear-gradient(to bottom,transparent,#171719)!important}
+.hero h1,.intro h2,.section-heading h2,.timeline-section h2,.counter-card h2{color:#eee9e4!important}
+.hero h1 em,.intro h2 em,.section-heading h2 em,.section-kicker,.eyebrow,.script-word{color:#c0929c!important}
+.hero-copy,.section-heading p,.timeline-item p,.gallery-note,.puzzle-hint,.counter-card>p{color:#b2aaa5!important}
+.scroll-note{color:#a79e99!important}
+.orbit{border-color:rgba(201,154,163,.10)}
+.floating-heart{opacity:.10!important;color:#c0929c!important}
+.primary-btn,.puzzle-btn,.games-tab{
+ background:rgba(201,154,163,.09)!important;color:#eee9e4!important;
+ border:1px solid rgba(201,154,163,.34)!important;border-radius:999px!important;
+}
+.primary-btn:hover,.puzzle-btn:hover,.games-tab.is-active{
+ background:#b98791!important;border-color:#b98791!important;color:#171719!important;
+}
+.section-wrap{width:min(1120px,92vw)!important}
+.intro,.moments,.timeline-section,.counter-section,.letter-section{color:#eee9e4!important}
+.photo-card,.counter-card,.letter,.intro-note,.puzzle-shell,.puzzle-win,.star-message,
+.cinema-quote{
+ background:#222124!important;color:#eee9e4!important;
+ border:1px solid rgba(238,233,228,.12)!important;border-radius:14px!important;
+ box-shadow:0 14px 36px rgba(0,0,0,.18)!important;
+}
+.photo-card{overflow:hidden}
+.photo-caption{color:#eee9e4!important;background:linear-gradient(transparent,rgba(8,8,10,.72))}
+.timeline-dot{background:#b98791;box-shadow:0 0 0 5px rgba(185,135,145,.10)}
+.timeline-item.future .timeline-dot{background:#625c60}
+.counter strong{color:#eee9e4!important}
+.counter span,.counter-card>p,.photo-caption{color:#b2aaa5!important}
+.letter{background:linear-gradient(145deg,#242226,#1e1d20)!important}
+.letter p,.letter h2{color:#eee9e4!important}
+.letter-top,.letter-sign span{color:#c0929c!important}
+.ending{background:linear-gradient(145deg,#242124,#151517)!important;color:#eee9e4!important}
+.ending h2,.ending p{color:#eee9e4!important}
+.big-heart{color:#b98791!important;filter:none!important}
+.back-top{background:#29272a!important;color:#eee9e4!important;border:1px solid var(--line)}
+.sky-section{background:#202125!important;color:#eee9e4!important}
+.sky-inner h2,.sky-intro{color:#eee9e4!important}
+.sky-star{filter:none}
+.cinema-moments{background:#1b1a1d!important;color:#eee9e4!important}
+.cinema-heading h2,.cinema-quote p{color:#eee9e4!important}
+.cinema-heading h2 em,.cinema-quote p em{color:#c0929c!important}
+.cinema-quote{background:#242226!important;border-radius:14px!important}
+.cinema-ending{color:#eee9e4!important}
+.games-hub{background:transparent!important}
+.games-heading h2,.games-heading h2 em{color:#eee9e4!important}
+.games-switcher{background:#211f22!important;border:1px solid rgba(238,233,228,.13)!important;border-radius:18px!important}
+.games-tab{background:transparent!important;color:#c7bfba!important;border-color:transparent!important}
+.games-tab.is-active{background:#b98791!important;color:#171719!important}
+.arcade-card,.mini-game-card,.adult-wheel-card{
+ max-width:none!important;width:100%!important;box-sizing:border-box!important;
+ background:#222124!important;color:#eee9e4!important;
+ border:1px solid rgba(238,233,228,.13)!important;border-radius:16px!important;
+ box-shadow:0 16px 38px rgba(0,0,0,.20)!important;
+}
+.arcade-card h2,.arcade-card h2 em{color:#eee9e4!important}
+.arcade-card h2 em{color:#c0929c!important}
+.arcade-copy{color:#b2aaa5!important;font:400 15px/1.7 "DM Sans",Arial,sans-serif!important}
+.script-word{font:600 11px/1.4 "DM Sans",Arial,sans-serif!important;letter-spacing:1.8px;text-transform:uppercase;font-style:normal!important}
+.rain-start,.adult-spin,.trap-card .trap-next{
+ background:#b98791!important;color:#171719!important;border:1px solid #b98791!important;border-radius:999px!important;
+}
+.adult-result{background:#29262a!important;color:#eee9e4!important;border:1px solid rgba(238,233,228,.14)!important;border-radius:12px!important;font:500 16px/1.55 "DM Sans",Arial,sans-serif!important}
+.adult-note,.trap-status{color:#b2aaa5!important}
+#adult-wheel.section-wrap{width:min(1120px,94vw)!important;max-width:none!important}
+#adult-wheel .adult-wheel-card{padding:clamp(18px,4vw,42px)!important}
+#adult-wheel .adult-wheel-wrap{width:min(520px,88vw)!important;max-width:100%!important;aspect-ratio:1/1!important;margin:30px auto 26px!important}
+#adult-wheel .adult-wheel{width:100%!important;height:100%!important}
+#adult-wheel .adult-center{background:#29262a!important;border-color:#eee9e4!important;color:#b98791!important}
+#trap-game .trap-pads .trap-pad-0{background:#d979a0!important}
+#trap-game .trap-pads .trap-pad-1{background:#65a9c5!important}
+#trap-game .trap-pads .trap-pad-2{background:#d7ad59!important}
+#trap-game .trap-pads .trap-pad-3{background:#9c79bd!important}
+@media(max-width:600px){
+ .section-wrap{width:94vw!important}
+ .hero{min-height:84svh;padding-inline:22px}
+ .hero-copy{font-size:14px;line-height:1.75}
+ .arcade-card,.mini-game-card{padding:18px 14px!important}
+ #adult-wheel.section-wrap{width:96vw!important}
+ #adult-wheel .adult-wheel-wrap{width:min(88vw,440px)!important}
+}
