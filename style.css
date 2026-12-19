@@ -2947,3 +2947,88 @@ body .moments::after,
   transform:none!important;
  }
 }
+
+
+/* HEADER REDESIGN — quiet editorial navigation */
+.topbar{
+  position:absolute!important;
+  top:0!important;left:0!important;right:0!important;
+  z-index:1001!important;
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  height:82px!important;padding:0 clamp(22px,6vw,82px)!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  pointer-events:none!important;
+}
+.topbar .brand{
+  pointer-events:auto!important;
+  display:inline-flex!important;align-items:center!important;gap:7px!important;
+  min-height:0!important;height:auto!important;padding:0!important;
+  color:rgba(248,237,239,.9)!important;
+  font-family:"Playfair Display",serif!important;
+  font-size:21px!important;font-weight:500!important;letter-spacing:2.5px!important;
+  text-shadow:0 2px 18px rgba(0,0,0,.2)!important;
+  transition:opacity .25s ease!important;
+}
+.topbar .brand:hover{opacity:.72!important}
+.topbar .brand span{font-size:13px!important;color:#e8a9bc!important}
+.topbar .top-link{display:none!important}
+
+/* The section switcher is a discreet text control, not a second header bar. */
+.quick-nav{
+  position:fixed!important;z-index:1100!important;
+  top:20px!important;left:50%!important;right:auto!important;bottom:auto!important;
+  width:max-content!important;max-width:calc(100vw - 150px)!important;
+  transform:translateX(-50%)!important;margin:0!important;
+}
+.quick-nav .nav-launcher{
+  min-height:38px!important;height:38px!important;
+  display:flex!important;align-items:center!important;gap:12px!important;
+  padding:0 4px!important;border:0!important;border-radius:0!important;
+  color:rgba(248,237,239,.88)!important;background:transparent!important;
+  box-shadow:none!important;backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  transition:color .2s ease,opacity .2s ease!important;
+}
+.quick-nav .nav-launcher:hover{color:#f3bfd0!important}
+.quick-nav .nav-launcher-copy strong{
+  font-family:"DM Sans",sans-serif!important;font-size:11px!important;
+  font-weight:500!important;letter-spacing:1.6px!important;text-transform:uppercase!important;
+}
+.quick-nav .nav-launcher-arrow{
+  color:#e8a9bc!important;font-size:15px!important;
+  transition:transform .22s ease!important;
+}
+.quick-nav .nav-launcher[aria-expanded="true"] .nav-launcher-arrow{transform:rotate(180deg)!important}
+.quick-nav .nav-panel{
+  top:calc(100% + 13px)!important;left:50%!important;right:auto!important;
+  transform:translateX(-50%)!important;
+  min-width:205px!important;padding:9px!important;
+  border:1px solid rgba(232,169,188,.18)!important;border-radius:14px!important;
+  background:rgba(29,22,31,.94)!important;
+  box-shadow:0 18px 48px rgba(0,0,0,.32)!important;
+  backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;
+}
+.quick-nav .nav-item{
+  display:block!important;padding:11px 13px!important;border-radius:8px!important;
+  color:rgba(245,238,233,.78)!important;font-size:12px!important;
+  letter-spacing:.2px!important;transition:background .2s ease,color .2s ease!important;
+}
+.quick-nav .nav-item b{font-weight:500!important}
+.quick-nav .nav-item:hover,.quick-nav .nav-item:focus-visible{
+  color:#f3bfd0!important;background:rgba(232,169,188,.09)!important;
+}
+@media(max-width:700px){
+  .topbar{height:66px!important;padding:0 19px!important}
+  .topbar .brand{font-size:17px!important;letter-spacing:1.8px!important}
+  .quick-nav{
+    top:calc(env(safe-area-inset-top) + 11px)!important;
+    left:auto!important;right:17px!important;transform:none!important;
+    max-width:calc(100vw - 125px)!important;
+  }
+  .quick-nav .nav-launcher{height:36px!important;min-height:36px!important;gap:8px!important}
+  .quick-nav .nav-launcher-copy strong{font-size:10px!important;letter-spacing:1.1px!important}
+  .quick-nav .nav-panel{left:auto!important;right:0!important;transform:none!important;min-width:190px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .quick-nav .nav-launcher-arrow,.quick-nav .nav-item,.topbar .brand{transition:none!important}
+}
