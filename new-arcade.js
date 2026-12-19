@@ -29,7 +29,12 @@
   function enterFull(){stage.classList.add("is-fullscreen");const portrait=window.matchMedia("(orientation: portrait)").matches;stage.classList.toggle("is-rotated",portrait);$("pongExit").hidden=false;document.documentElement.classList.add("pong-lock");document.body.classList.add("pong-lock");setTimeout(resize,80);setTimeout(resize,350);}
   function exitFull(){stage.classList.remove("is-fullscreen","is-rotated");$("pongExit").hidden=true;document.documentElement.classList.remove("pong-lock");document.body.classList.remove("pong-lock");resize();}
     $("pongFullscreen").addEventListener("click",enterFull);$("pongExit").addEventListener("click",exitFull);window.addEventListener("resize",()=>{if(stage.classList.contains("is-fullscreen")){const portrait=window.matchMedia("(orientation: portrait)").matches;stage.classList.toggle("is-rotated",portrait);}resize();});
-  window.addEventListener("orientationchange",()=>{if(stage.classList.contains("is-fullscreen"))stage.classList.toggle("is-rotated",window.matchMedia("(orientation: portrait)").matches);setTimeout(resize,250);});resize();
+  const refreshWhenVisible=()=>{if(stage.getBoundingClientRect().width>0){resize();draw();}};
+  if("ResizeObserver" in window){const ro=new ResizeObserver(()=>refreshWhenVisible());ro.observe(stage);}
+  document.addEventListener("visibilitychange",refreshWhenVisible);
+  window.addEventListener("orientationchange",()=>{if(stage.classList.contains("is-fullscreen"))stage.classList.toggle("is-rotated",window.matchMedia("(orientation: portrait)").matches);setTimeout(refreshWhenVisible,250);});
+  window.addEventListener("pageshow",()=>setTimeout(refreshWhenVisible,80));
+  resize();setTimeout(refreshWhenVisible,250);setTimeout(refreshWhenVisible,900);
  }
  const board=$("tttBoard");
  if(board&&!board.dataset.ready){
