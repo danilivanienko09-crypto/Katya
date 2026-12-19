@@ -3385,3 +3385,27 @@ body nav.quick-nav .nav-launcher-arrow {color:#e8a9bc!important}
  #heart-pong .pong-fullscreen{min-height:46px!important}
  #heart-pong .pong-stage{height:270px!important;min-height:270px!important}
 }
+
+
+/* Safari/iOS arcade refresh: stable grid sizing and CSS fullscreen */
+html.pong-lock,body.pong-lock{overflow:hidden!important;overscroll-behavior:none!important}
+#heart-pong .pong-score{display:grid!important;grid-template-columns:1fr auto 1fr!important;align-items:center!important;justify-items:center!important;gap:12px!important;width:100%!important;max-width:380px!important;margin:20px auto!important}
+#heart-pong .pong-score>div{display:flex!important;flex-direction:column!important;align-items:center!important;gap:5px!important}
+#heart-pong .pong-score small{display:block!important;white-space:nowrap!important}
+#heart-pong .pong-score strong{display:block!important;font-size:30px!important;line-height:1.1!important}
+#heart-pong .pong-toolbar{display:grid!important;grid-template-columns:1fr!important;gap:12px!important;width:100%!important;margin:18px auto!important}
+#heart-pong .pong-toolbar label{display:flex!important;flex-direction:column!important;gap:7px!important;width:100%!important}
+#heart-pong .pong-toolbar select{width:100%!important;min-height:48px!important;box-sizing:border-box!important;border:1px solid rgba(232,169,188,.4)!important;border-radius:14px!important;background:#211c23!important;color:#f2e7eb!important;padding:12px 14px!important;font:500 15px "DM Sans",sans-serif!important}
+#heart-pong .pong-fullscreen{display:flex!important;width:100%!important;min-height:50px!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;border:1px solid rgba(232,169,188,.4)!important;border-radius:999px!important;background:#211c23!important;color:#f2e7eb!important;padding:12px!important;font:500 15px "DM Sans",sans-serif!important}
+#heart-pong .pong-stage{position:relative!important;width:100%!important;height:280px!important;min-height:280px!important;overflow:hidden!important;touch-action:none!important;-webkit-user-select:none!important;user-select:none!important}
+#heart-pong #pongCanvas{display:block!important;width:100%!important;height:100%!important;touch-action:none!important}
+#heart-pong .pong-stage.is-fullscreen{position:fixed!important;z-index:2147483646!important;inset:0!important;width:100vw!important;height:100dvh!important;min-height:100dvh!important;margin:0!important;border:0!important;border-radius:0!important;transform:none!important}
+#heart-pong .pong-stage.is-fullscreen.is-rotated{width:100dvh!important;height:100vw!important;min-height:0!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;inset:auto!important;transform:translate(-50%,-50%) rotate(90deg)!important;transform-origin:center center!important}
+#heart-pong .pong-stage.is-fullscreen #pongCanvas{width:100%!important;height:100%!important}
+#heart-pong .pong-stage.is-fullscreen .pong-exit{position:absolute!important;top:calc(env(safe-area-inset-top) + 12px)!important;right:calc(env(safe-area-inset-right) + 12px)!important;z-index:2147483647!important;min-height:42px!important;padding:10px 14px!important;background:rgba(24,20,26,.94)!important;color:white!important}
+#heart-pong .pong-stage.is-fullscreen.is-rotated .pong-exit{top:12px!important;right:12px!important}
+#tic-tac-toe .ttt-scoreboard{display:grid!important;grid-template-columns:1fr auto 1fr!important;align-items:center!important;justify-items:center!important;gap:12px!important;width:100%!important;max-width:380px!important;margin:22px auto!important}
+#tic-tac-toe .ttt-board{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(3,minmax(0,1fr))!important;width:min(100%,320px)!important;aspect-ratio:1/1!important;margin:16px auto!important;gap:8px!important}
+#tic-tac-toe .ttt-board .ttt-cell{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:1/1!important;box-sizing:border-box!important;padding:0!important;border:1px solid rgba(232,169,188,.35)!important;border-radius:14px!important;background:rgba(232,169,188,.06)!important;color:#e8a9bc!important;font:600 clamp(34px,10vw,52px)/1 "Playfair Display",serif!important;-webkit-appearance:none!important;appearance:none!important}
+#tic-tac-toe .ttt-actions{display:flex!important;flex-direction:column!important;align-items:center!important;gap:10px!important}
+#tic-tac-toe .ttt-actions button{width:min(100%,260px)!important;min-height:46px!important;margin:0!important}
