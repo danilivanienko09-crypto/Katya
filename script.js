@@ -816,10 +816,59 @@ if(atmosphere){
   render();
 })();
 
+/* Personal quiz: how well Katya knows him */
+(() => {
+  const root=document.getElementById("about-me-quiz");
+  if(!root)return;
+  const questions=[
+    {q:"Какая моя любимая еда?",a:["Пицца","Пельмени","Суши","Бургеры"],c:1},
+    {q:"Какой напиток я люблю больше всего?",a:["Кофе","Кола","Red Bull","Чай"],c:2},
+    {q:"Какой мой любимый цвет?",a:["Чёрный","Белый","Красный","Синий"],c:0},
+    {q:"Чем я люблю заниматься в свободное время?",a:["Играть в футбол","Смотреть TikTok","Читать книги","Готовить"],c:1},
+    {q:"Какая моя любимая музыкальная группа?",a:["Король и Шут","The Matrixx","Linkin Park","Кино"],c:1},
+    {q:"Чего я больше всего боюсь?",a:["Высоты","Темноты","Потерять тебя","Пауков"],c:2},
+    {q:"В какой город я хочу поехать вместе с тобой?",a:["Москва","Санкт-Петербург","Сочи","Казань"],c:1},
+    {q:"Что делает меня по-настоящему счастливым?",a:["Новая покупка","Выходной","Ты","Победа в игре"],c:2}
+  ];
+  const questionNode=document.getElementById("quizQuestion"),options=document.getElementById("quizOptions");
+  const progress=document.getElementById("quizProgressText"),bar=document.getElementById("quizProgressBar");
+  const questionArea=document.getElementById("quizQuestionArea"),result=document.getElementById("quizResult");
+  let index=0,score=0,locked=false;
+  function render(){
+    locked=false;result.hidden=true;questionArea.hidden=false;
+    const item=questions[index];
+    progress.textContent="ВОПРОС "+(index+1)+" ИЗ "+questions.length;
+    bar.style.width=((index/questions.length)*100)+"%";
+    questionNode.textContent=item.q;options.replaceChildren();
+    item.a.forEach((answer,i)=>{
+      const button=document.createElement("button");button.type="button";button.className="quiz-option";button.textContent=answer;
+      button.addEventListener("click",()=>{
+        if(locked)return;locked=true;
+        const correct=i===item.c;if(correct)score++;
+        button.classList.add(correct?"is-correct":"is-wrong");
+        Array.from(options.children).forEach((el,n)=>{el.disabled=true;if(n===item.c)el.classList.add("is-correct");});
+        window.setTimeout(()=>{index++;if(index<questions.length)render();else finish();},650);
+      });
+      options.appendChild(button);
+    });
+  }
+  function finish(){
+    questionArea.hidden=true;result.hidden=false;bar.style.width="100%";
+    document.getElementById("quizScore").textContent=score+" / "+questions.length;
+    const title=document.getElementById("quizResultTitle"),copy=document.getElementById("quizResultText");
+    if(score===questions.length){title.textContent="Ты знаешь меня на все 100%!";copy.textContent="Вот это да! Ты замечаешь даже маленькие детали обо мне. Люблю тебя ♥";}
+    else if(score>=5){title.textContent="Ты очень хорошо меня знаешь!";copy.textContent="Почти всё правильно! Но у меня ещё остались секреты, которые тебе предстоит узнать ♥";}
+    else if(score>=3){title.textContent="Нам есть что вспомнить!";copy.textContent="Некоторые ответы оказались непростыми. Зато теперь ты знаешь обо мне чуточку больше ♥";}
+    else{title.textContent="Это только начало!";copy.textContent="Не расстраивайся. Впереди ещё много моментов, чтобы узнать друг друга лучше ♥";}
+  }
+  document.getElementById("quizAgain").addEventListener("click",()=>{index=0;score=0;render();});
+  render();
+})();
+
 /* Games hub tab switching */
 (() => {
-  const ids=["heart-rain","love-dash","love-memory","heart-click","puzzle","heart-game","date-game"];
-  const tabs=["tabRain","tabDash","tabMemory","tabClick","tabPuzzle","tabCatch","tabDate"].map(id=>document.getElementById(id));
+  const ids=["heart-rain","love-dash","love-memory","heart-click","puzzle","heart-game","date-game","about-me-quiz"];
+  const tabs=["tabRain","tabDash","tabMemory","tabClick","tabPuzzle","tabCatch","tabDate","tabQuiz"].map(id=>document.getElementById(id));
   const panels=ids.map(id=>document.getElementById(id));
   if(tabs.some(x=>!x)||panels.some(x=>!x))return;
   function show(index){
