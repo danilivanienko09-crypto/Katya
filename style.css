@@ -2219,3 +2219,9 @@ html{scroll-padding-top:12px!important}
 .tender-wheel-wrap,.adult-wheel-wrap{display:block!important;position:relative!important;flex:0 0 auto!important;aspect-ratio:1/1!important;overflow:visible!important}
 .tender-wheel,.adult-wheel{display:block!important;position:relative!important;width:100%!important;height:100%!important;aspect-ratio:1/1!important;border-radius:50%!important;overflow:hidden!important;transform-origin:50% 50%!important}
 .tender-result,.adult-result{position:relative!important;transform:none!important;rotate:none!important;writing-mode:horizontal-tb!important;}
+
+/* Consistent game panel visibility across Safari and Chromium */
+.games-content>#tender-wheel:not([hidden]),
+.games-content>#adult-wheel:not([hidden]){display:block!important}
+.games-content>#tender-wheel[hidden],
+.games-content>#adult-wheel[hidden]{display:none!important}
