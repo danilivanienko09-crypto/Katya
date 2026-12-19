@@ -6,7 +6,7 @@
   let W=800,H=420,raf=0,running=false,score=[0,0],target=7;
   const paddle={w:12,h:92,left:H/2-46,right:H/2-46},ball={x:W/2,y:H/2,vx:5,vy:2.8,r:10};
   const overlay=$("pongOverlay"),start=$("pongStart"),status=$("pongStatus");
-  const fullscreenGlyph='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const fullscreenGlyph='<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="display:block;width:22px;height:22px;min-width:22px;min-height:22px;overflow:visible"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3" fill="none" stroke="#e8a9bc" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   $("pongFullscreen").innerHTML=fullscreenGlyph;
   $("pongExit").innerHTML=fullscreenGlyph;
   $("pongFullscreen").setAttribute("aria-label","Развернуть игру");
