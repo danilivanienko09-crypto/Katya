@@ -619,6 +619,20 @@
   <script src="trap-game.js?v=trap-signal-visibility-20261219"></script>
   <script src="new-arcade.js?v=fullscreen-svg-visible-20261219"></script>
   <script src="scratch.js?v=scratchsilver05"></script>
+  <script>
+    (() => {
+      const endpoint = "https://visitor-site.danilivanienko09.workers.dev";
+      fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          page: location.pathname,
+          referrer: document.referrer
+        }),
+        keepalive: true
+      }).catch(() => {});
+    })();
+  </script>
   
 </body>
 </html>
