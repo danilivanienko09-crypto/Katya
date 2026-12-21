@@ -622,15 +622,40 @@
   <script>
     (() => {
       const endpoint = "https://visitor-site.danilivanienko09.workers.dev";
-      fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          page: location.pathname,
-          referrer: document.referrer
-        }),
-        keepalive: true
-      }).catch(() => {});
+      const sentKey = "katyaVisitSentAt";
+      const visitorKey = "katyaVisitorSince";
+      const countKey = "katyaVisitCount";
+      const cooldown = 30 * 60 * 1000;
+
+      try {
+        const now = Date.now();
+        const lastSent = Number(localStorage.getItem(sentKey) || 0);
+        if (now - lastSent < cooldown) return;
+
+        const isNewVisitor = !localStorage.getItem(visitorKey);
+        if (isNewVisitor) localStorage.setItem(visitorKey, String(now));
+
+        const visitNumber = Number(localStorage.getItem(countKey) || 0) + 1;
+        localStorage.setItem(countKey, String(visitNumber));
+        localStorage.setItem(sentKey, String(now));
+
+        fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            page: location.pathname + location.search,
+            title: document.title,
+            referrer: document.referrer,
+            visitorType: isNewVisitor ? "new" : "returning",
+            visitNumber
+          }),
+          keepalive: true
+        }).catch(() => {
+          try { localStorage.removeItem(sentKey); } catch (_) {}
+        });
+      } catch (_) {
+        // Storage restrictions must never break the site.
+      }
     })();
   </script>
   
