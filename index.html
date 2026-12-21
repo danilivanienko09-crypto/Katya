@@ -627,7 +627,7 @@
 
       try {
         const isNewVisitor = !localStorage.getItem(visitorKey);
-        if (isNewVisitor) localStorage.setItem(visitorKey, String(now));
+        if (isNewVisitor) localStorage.setItem(visitorKey, String(Date.now()));
 
         const visitNumber = Number(localStorage.getItem(countKey) || 0) + 1;
         localStorage.setItem(countKey, String(visitNumber));
