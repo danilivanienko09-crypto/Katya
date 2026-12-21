@@ -622,16 +622,10 @@
   <script>
     (() => {
       const endpoint = "https://visitor-site.danilivanienko09.workers.dev";
-      const sentKey = "katyaVisitSentAtV2";
       const visitorKey = "katyaVisitorSince";
       const countKey = "katyaVisitCount";
-      const cooldown = 30 * 60 * 1000;
 
       try {
-        const now = Date.now();
-        const lastSent = Number(localStorage.getItem(sentKey) || 0);
-        if (now - lastSent < cooldown) return;
-
         const isNewVisitor = !localStorage.getItem(visitorKey);
         if (isNewVisitor) localStorage.setItem(visitorKey, String(now));
 
@@ -648,11 +642,7 @@
             visitNumber
           }),
           keepalive: true
-        }).then(response => {
-          if (response.ok) localStorage.setItem(sentKey, String(now));
-        }).catch(() => {
-          try { localStorage.removeItem(sentKey); } catch (_) {}
-        });
+        }).catch(() => {});
       } catch (_) {
         // Storage restrictions must never break the site.
       }
