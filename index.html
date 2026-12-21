@@ -622,7 +622,7 @@
   <script>
     (() => {
       const endpoint = "https://visitor-site.danilivanienko09.workers.dev";
-      const sentKey = "katyaVisitSentAt";
+      const sentKey = "katyaVisitSentAtV2";
       const visitorKey = "katyaVisitorSince";
       const countKey = "katyaVisitCount";
       const cooldown = 30 * 60 * 1000;
@@ -637,8 +637,6 @@
 
         const visitNumber = Number(localStorage.getItem(countKey) || 0) + 1;
         localStorage.setItem(countKey, String(visitNumber));
-        localStorage.setItem(sentKey, String(now));
-
         fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -650,6 +648,8 @@
             visitNumber
           }),
           keepalive: true
+        }).then(response => {
+          if (response.ok) localStorage.setItem(sentKey, String(now));
         }).catch(() => {
           try { localStorage.removeItem(sentKey); } catch (_) {}
         });
