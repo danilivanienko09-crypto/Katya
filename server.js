@@ -19,7 +19,7 @@ const types = {
   ".woff":"font/woff", ".woff2":"font/woff2"
 };
 
-const loginPage = \`<!doctype html>
+const loginPage = `<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#09090d"><title></title>
 <style>
@@ -48,7 +48,7 @@ form.shake{animation:shake .34s;border-color:#e98a9b}
 <script>
 const form=document.getElementById("gate"),input=document.getElementById("pass"),button=form.querySelector("button");
 form.addEventListener("submit",async e=>{e.preventDefault();button.disabled=true;try{const r=await fetch("/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:input.value})});if(r.ok){location.replace("/");return}form.classList.remove("shake");void form.offsetWidth;form.classList.add("shake");input.value="";input.focus()}catch{form.classList.remove("shake");void form.offsetWidth;form.classList.add("shake")}finally{button.disabled=false}});
-</script></body></html>\`;
+</script></body></html>`;
 
 function sign(value) {
   return crypto.createHmac("sha256", SESSION_SECRET).update(value).digest("base64url");
