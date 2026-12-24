@@ -27,6 +27,10 @@
   ];
   let index=0,score=0,locked=false;
   const question=$("guessQuestion"),options=$("guessOptions"),feedback=$("guessFeedback"),next=$("guessNext");
+  const answerHint=document.createElement("p");
+  answerHint.className="guess-answer-hint";
+  answerHint.setAttribute("aria-live","polite");
+  options.parentNode.insertBefore(answerHint,options);
   function render(){
     locked=false;
     $("guessQuestionArea").hidden=false;$("guessResult").hidden=true;
@@ -36,6 +40,9 @@
     $("guessProgressPercent").textContent=percent+"%";
     $("guessProgressBar").style.width=(index/questions.length*100)+"%";
     feedback.hidden=true;next.hidden=true;options.innerHTML="";
+    answerHint.textContent=Array.isArray(questions[index].c)
+      ?"В этом вопросе два подходящих ответа — выбери только один."
+      :"Один правильный ответ.";
     questions[index].a.forEach((answer,i)=>{
       const button=document.createElement("button");
       button.type="button";button.className="guess-option";button.textContent=answer;
@@ -49,7 +56,7 @@
     if(correct)score++;
     [...options.children].forEach((button,i)=>{
       button.disabled=true;
-      if(Array.isArray(q.c)?q.c.includes(i):i===q.c)button.classList.add("is-correct");
+      if(i===choice&&correct)button.classList.add("is-correct");
       if(i===choice&&!correct)button.classList.add("is-wrong");
     });
     feedback.hidden=false;
