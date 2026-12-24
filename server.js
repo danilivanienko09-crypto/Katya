@@ -47,7 +47,9 @@ form.shake{animation:shake .34s;border-color:#e98a9b}
 </form></main>
 <script>
 const form=document.getElementById("gate"),input=document.getElementById("pass"),button=form.querySelector("button");
-form.addEventListener("submit",async e=>{e.preventDefault();button.disabled=true;try{const r=await fetch("/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:input.value})});if(r.ok){location.replace("/");return}form.classList.remove("shake");void form.offsetWidth;form.classList.add("shake");input.value="";input.focus()}catch{form.classList.remove("shake");void form.offsetWidth;form.classList.add("shake")}finally{button.disabled=false}});
+async function resume(token){const r=await fetch("/resume",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token})});if(r.ok){location.replace("/?open=1");return true}sessionStorage.removeItem("katya_tab_token");return false}
+const saved=sessionStorage.getItem("katya_tab_token");if(saved)resume(saved).catch(()=>sessionStorage.removeItem("katya_tab_token"));
+form.addEventListener("submit",async e=>{e.preventDefault();button.disabled=true;try{const r=await fetch("/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:input.value})});if(r.ok){const data=await r.json();sessionStorage.setItem("katya_tab_token",data.token);await resume(data.token);return}form.classList.remove("shake");void form.offsetWidth;form.classList.add("shake");input.value="";input.focus()}catch{form.classList.remove("shake");void form.offsetWidth;form.classList.add("shake")}finally{button.disabled=false}});
 </script></body></html>`;
 
 function sign(value) {
@@ -57,15 +59,17 @@ function makeSession() {
   const payload = String(Date.now() + SESSION_SECONDS * 1000);
   return payload + "." + sign(payload);
 }
-function hasSession(req) {
+function validSessionToken(token) {
   if (!SESSION_SECRET) return false;
-  const item = (req.headers.cookie || "").split(";").map(v => v.trim()).find(v => v.startsWith(COOKIE_NAME + "="));
-  if (!item) return false;
-  const token = decodeURIComponent(item.slice(COOKIE_NAME.length + 1));
-  const parts = token.split(".");
+  const parts = String(token).split(".");
   if (parts.length !== 2 || !/^\d+$/.test(parts[0])) return false;
   const expected = sign(parts[0]), a = Buffer.from(parts[1]), b = Buffer.from(expected);
   return a.length === b.length && crypto.timingSafeEqual(a,b) && Number(parts[0]) > Date.now();
+}
+function hasSession(req) {
+  const item = (req.headers.cookie || "").split(";").map(v => v.trim()).find(v => v.startsWith(COOKIE_NAME + "="));
+  if (!item) return false;
+  try { return validSessionToken(decodeURIComponent(item.slice(COOKIE_NAME.length + 1))); } catch { return false; }
 }
 function send(res,status,body,headers={}) {
   res.writeHead(status,{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff",...headers});
@@ -75,6 +79,17 @@ const attempts = new Map();
 
 const server = http.createServer((req,res) => {
   const url = new URL(req.url,"http://localhost");
+  if (url.pathname === "/resume" && req.method === "POST") {
+    let body = "";
+    req.on("data",chunk => { body += chunk; if (body.length > 4096) req.destroy(); });
+    req.on("end",() => {
+      let token = "";
+      try { token = JSON.parse(body).token || ""; } catch {}
+      if (!validSessionToken(token)) return send(res,401,"");
+      return send(res,200,"",{"Set-Cookie":COOKIE_NAME+"="+encodeURIComponent(token)+"; HttpOnly; Secure; SameSite=Lax; Path=/"});
+    });
+    return;
+  }
   if (url.pathname === "/login" && req.method === "POST") {
     if (!PASSWORD) return send(res,503,"");
     const ip = req.socket.remoteAddress || "unknown", now = Date.now();
@@ -89,12 +104,15 @@ const server = http.createServer((req,res) => {
       const ok = a.length === b.length && crypto.timingSafeEqual(a,b);
       if (!ok) { recent.push(now); attempts.set(ip,recent); return send(res,401,""); }
       attempts.delete(ip);
-      return send(res,200,"",{"Set-Cookie":COOKIE_NAME+"="+encodeURIComponent(makeSession())+"; HttpOnly; Secure; SameSite=Lax; Path=/"});
+      return send(res,200,JSON.stringify({token:makeSession()}),{"Content-Type":"application/json; charset=utf-8"});
     });
     return;
   }
 
   if (!PASSWORD || !SESSION_SECRET) return send(res,503,"Site password is not configured.");
+  if ((url.pathname === "/" || url.pathname === "/index.html") && url.searchParams.get("open") !== "1") {
+    return send(res,200,loginPage,{"Content-Type":"text/html; charset=utf-8"});
+  }
   if (!hasSession(req)) {
     if (req.method !== "GET" && req.method !== "HEAD") return send(res,401,"");
     return send(res,200,loginPage,{"Content-Type":"text/html; charset=utf-8"});
