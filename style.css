@@ -3594,3 +3594,12 @@ html.pong-lock,body.pong-lock{overflow:hidden!important;overscroll-behavior:none
   width:100%!important;
 }
 #guess-choice .guess-progress-top span{display:inline-block!important;white-space:nowrap!important}
+
+#guess-choice .guess-answer-hint{
+  margin:18px 0 10px!important;
+  color:rgba(245,238,233,.68)!important;
+  font-size:13px!important;
+  line-height:1.45!important;
+  text-align:center!important;
+  letter-spacing:.02em!important;
+}
