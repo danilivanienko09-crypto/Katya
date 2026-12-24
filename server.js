@@ -50,7 +50,7 @@ const server = http.createServer((req, res) => {
 
   if (!authorized(req)) {
     res.writeHead(401, {
-      "WWW-Authenticate": 'Basic realm="Наш сайт", charset="UTF-8"',
+      "WWW-Authenticate": 'Basic realm="Private site", charset="UTF-8"',
       "Content-Type":"text/plain; charset=utf-8"
     });
     return res.end("Для просмотра сайта нужен пароль.");
