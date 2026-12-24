@@ -259,6 +259,7 @@
         <button type="button" class="games-tab" id="tabCatch" role="tab" aria-selected="false" aria-controls="heart-game">Поймай сердечки</button>
         <button type="button" class="games-tab" id="tabDate" role="tab" aria-selected="false" aria-controls="date-game">Свидание мечты</button>
         <button type="button" class="games-tab" id="tabQuiz" role="tab" aria-selected="false" aria-controls="about-me-quiz">Как хорошо ты меня знаешь?</button>
+        <button type="button" class="games-tab" id="tabGuess" role="tab" aria-selected="false" aria-controls="guess-choice">Угадай мой выбор</button>
         <button type="button" class="games-tab" id="tabWheel" role="tab" aria-selected="false" aria-controls="tender-wheel">Колесо нежностей</button>
         <button type="button" class="games-tab" id="tabTrap" role="tab" aria-selected="false" aria-controls="trap-game">Ловушка</button>
         <button type="button" class="games-tab" id="tabPong" role="tab" aria-selected="false" aria-controls="heart-pong">Heart Pong</button>
@@ -426,6 +427,26 @@
     <div class="quiz-result" id="quizResult" hidden>
       <span>ТВОЙ РЕЗУЛЬТАТ</span><strong id="quizScore">0 / 35</strong><h3 id="quizResultTitle">Ты меня знаешь!</h3><p id="quizResultText"></p>
       <button class="rain-start" type="button" id="quizAgain">Пройти ещё раз ♥</button>
+    </div>
+  </div>
+</section>
+<section class="arcade-section section-wrap" id="guess-choice" hidden>
+  <div class="section-kicker">15 / УГАДАЙ МОЙ ВЫБОР</div>
+  <div class="arcade-card mini-game-card guess-choice-card">
+    <p class="script-word">Посмотрим, насколько ты меня чувствуешь</p>
+    <h2>Угадай, что <em>я выберу?</em></h2>
+    <p class="arcade-copy">20 вопросов обо мне, моих привычках и о нас. Выбирай то, что, как тебе кажется, выбрал бы я. В конце узнаешь свой результат ♥</p>
+    <div class="guess-progress"><div class="guess-progress-top"><span id="guessProgressText">ВОПРОС 1 ИЗ 20</span><span id="guessProgressPercent">5%</span></div><div class="guess-progress-track"><i id="guessProgressBar"></i></div></div>
+    <div id="guessQuestionArea">
+      <h3 class="guess-question" id="guessQuestion"></h3>
+      <div class="guess-options" id="guessOptions"></div>
+      <p class="guess-feedback" id="guessFeedback" role="status" aria-live="polite" hidden></p>
+      <button class="rain-start guess-next" id="guessNext" type="button" hidden>Следующий вопрос →</button>
+    </div>
+    <div class="guess-result" id="guessResult" hidden>
+      <span>ТВОЙ РЕЗУЛЬТАТ</span><strong id="guessScore">0 / 20</strong><h3 id="guessResultTitle">Ты хорошо меня знаешь!</h3><p id="guessResultText"></p>
+      <div class="guess-love-note">«Ты — самый дорогой мне человек. Рядом с тобой я по-настоящему счастлив». <span>♥</span></div>
+      <button class="rain-start" id="guessAgain" type="button">Попробовать ещё раз ♥</button>
     </div>
   </div>
 </section>
@@ -618,6 +639,7 @@
   <script src="heart-game.js?v=longer-game-20261219"></script>
   <script src="trap-game.js?v=trap-signal-visibility-20261219"></script>
   <script src="new-arcade.js?v=fullscreen-svg-visible-20261219"></script>
+  <script src="guess-choice.js?v=1"></script>
   <script src="scratch.js?v=scratchsilver05"></script>
   <script>
     (() => {
