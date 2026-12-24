@@ -1,0 +1,9 @@
+{
+  "name": "katya-private-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Password-protected private site",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
