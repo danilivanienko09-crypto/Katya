@@ -63,7 +63,7 @@ function hasSession(req) {
   if (!item) return false;
   const token = decodeURIComponent(item.slice(COOKIE_NAME.length + 1));
   const parts = token.split(".");
-  if (parts.length !== 2 || !/^\\d+$/.test(parts[0])) return false;
+  if (parts.length !== 2 || !/^\d+$/.test(parts[0])) return false;
   const expected = sign(parts[0]), a = Buffer.from(parts[1]), b = Buffer.from(expected);
   return a.length === b.length && crypto.timingSafeEqual(a,b) && Number(parts[0]) > Date.now();
 }
