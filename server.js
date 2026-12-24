@@ -89,7 +89,7 @@ const server = http.createServer((req,res) => {
       const ok = a.length === b.length && crypto.timingSafeEqual(a,b);
       if (!ok) { recent.push(now); attempts.set(ip,recent); return send(res,401,""); }
       attempts.delete(ip);
-      return send(res,200,"",{"Set-Cookie":COOKIE_NAME+"="+encodeURIComponent(makeSession())+"; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age="+SESSION_SECONDS});
+      return send(res,200,"",{"Set-Cookie":COOKIE_NAME+"="+encodeURIComponent(makeSession())+"; HttpOnly; Secure; SameSite=Lax; Path=/});
     });
     return;
   }
