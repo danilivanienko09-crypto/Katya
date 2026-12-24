@@ -34,19 +34,24 @@ form{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 20px;border:1p
 form:focus-within{border-color:#d6a5c9aa;box-shadow:0 0 0 4px #d6a5c91c}
 input{min-width:0;flex:1;border:0;outline:0;background:transparent;color:#fff;font-size:18px;letter-spacing:.18em;padding:12px 0}
 input::placeholder{color:#ffffff38;letter-spacing:.25em}
-button{width:48px;height:48px;flex:none;border:0;border-radius:14px;color:#21131e;background:linear-gradient(135deg,#f3d9eb,#c99abf);display:grid;place-items:center;cursor:pointer;box-shadow:0 5px 20px #d9a8cc30;transition:transform .18s,filter .18s}
+button{width:48px;height:48px;flex:none;border:0;border-radius:14px;display:grid;place-items:center;cursor:pointer;transition:transform .18s,filter .18s}
 button:active{transform:scale(.94)}button:disabled{opacity:.65}
 button svg{width:22px;height:22px}
+.toggle-visibility{width:38px;height:42px;border-radius:12px;background:transparent;color:#ffffff99;box-shadow:none;padding:0}
+.toggle-visibility:hover{color:#fff;background:#ffffff0d}
+.submit-btn{color:#21131e;background:linear-gradient(135deg,#f3d9eb,#c99abf);box-shadow:0 5px 20px #d9a8cc30}
 form.shake{animation:shake .34s;border-color:#e98a9b}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body><div class="stars"></div><main class="panel"><form id="gate" autocomplete="on">
-<input id="pass" type="password" autocomplete="current-password" aria-label=" " placeholder="••••••••" required>
-<button aria-label=" " type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 6l6 6-6 6"/></svg></button>
+<input id="pass" type="password" autocomplete="current-password" aria-label="Пароль" placeholder="••••••••" required>
+<button class="toggle-visibility" id="togglePass" type="button" aria-label="Показать пароль" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg></button>
+<button class="submit-btn" type="submit" aria-label="Войти"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 6l6 6-6 6"/></svg></button>
 </form></main>
 <script>
-const form=document.getElementById("gate"),input=document.getElementById("pass"),button=form.querySelector("button");
+const form=document.getElementById("gate"),input=document.getElementById("pass"),button=form.querySelector(".submit-btn"),toggle=document.getElementById("togglePass");
+toggle.addEventListener("click",()=>{const show=input.type==="password";input.type=show?"text":"password";toggle.setAttribute("aria-label",show?"Скрыть пароль":"Показать пароль");toggle.setAttribute("aria-pressed",String(show));toggle.innerHTML=show?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 6.2A10.8 10.8 0 0 1 12 6c6 0 9.5 6 9.5 6a16 16 0 0 1-3 3.5"/><path d="M6.2 6.2C3.8 7.8 2.5 12 2.5 12s3.5 6 9.5 6c1.2 0 2.3-.3 3.3-.7"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg>';});
 async function resume(token){const r=await fetch("/resume",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token})});if(r.ok){location.replace("/?open=1");return true}sessionStorage.removeItem("katya_tab_token");return false}
 const saved=sessionStorage.getItem("katya_tab_token");if(saved)resume(saved).catch(()=>sessionStorage.removeItem("katya_tab_token"));
 form.addEventListener("submit",async e=>{e.preventDefault();button.disabled=true;try{const r=await fetch("/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:input.value})});if(r.ok){const data=await r.json();sessionStorage.setItem("katya_tab_token",data.token);await resume(data.token);return}form.classList.remove("shake");void form.offsetWidth;form.classList.add("shake");input.value="";input.focus()}catch{form.classList.remove("shake");void form.offsetWidth;form.classList.add("shake")}finally{button.disabled=false}});
